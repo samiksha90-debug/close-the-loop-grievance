@@ -331,12 +331,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="../assets/api.js"></script>
   <script>
     (function () {
       var fileInput = document.getElementById('supporting-docs');
       var helperText = document.getElementById('upload-helper-text');
       var form = document.getElementById('file-grievance-form');
       var feedback = document.getElementById('submit-feedback');
+      var deptSelect = document.getElementById('department-select');
+      var catSelect = document.getElementById('category-select');
 
       if (fileInput && helperText) {
         fileInput.addEventListener('change', function () {
@@ -346,10 +349,56 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       }
 
+      if (globalThis.IncursionAPI && deptSelect && catSelect) {
+        globalThis.IncursionAPI.getDistricts().then(function (districts) {
+          if (!districts || !districts.length) return;
+          var districtId = districts[0].district_id;
+          form.dataset.districtId = districtId;
+          return globalThis.IncursionAPI.getDepartments(districtId);
+        }).then(function (depts) {
+          if (!depts || !depts.length) return;
+          deptSelect.innerHTML = depts.map(function (d) {
+            return '<option value="' + d.department_id + '">' + d.department_name + '</option>';
+          }).join('');
+          return globalThis.IncursionAPI.getCategories(depts[0].department_id);
+        }).then(function (cats) {
+          if (!cats) return;
+          catSelect.innerHTML = '<option value="">Select Category</option>' + cats.map(function (c) {
+            return '<option value="' + c.category_id + '">' + c.category_name + '</option>';
+          }).join('');
+        }).catch(function () { /* Fallback to static options when offline */ });
+      }
+
       if (form && feedback) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          feedback.hidden = false;
+          var title = document.getElementById('complaint-title-input').value;
+          var desc = document.getElementById('description-input').value;
+          var districtId = form.dataset.districtId;
+          if (!globalThis.IncursionAPI || !globalThis.IncursionAPI.getToken() || !districtId) {
+            feedback.textContent = 'Please sign in via the Citizen Login page to submit to the API.';
+            feedback.hidden = false;
+            return;
+          }
+          globalThis.IncursionAPI.createGrievance({
+            district_id: districtId,
+            department_id: deptSelect.value,
+            category_id: catSelect.value,
+            subject: title,
+            description: desc,
+            priority: 'NORMAL'
+          }).then(function (created) {
+            if (fileInput && fileInput.files && fileInput.files.length > 0) {
+              return globalThis.IncursionAPI.uploadEvidence(created.grievance_id, fileInput.files[0], 'DOCUMENT').then(function () { return created; });
+            }
+            return created;
+          }).then(function (created) {
+            feedback.textContent = 'Grievance #' + created.tracking_number + ' submitted successfully.';
+            feedback.hidden = false;
+          }).catch(function (err) {
+            feedback.textContent = 'Submission failed: ' + err.message;
+            feedback.hidden = false;
+          });
         });
       }
     })();

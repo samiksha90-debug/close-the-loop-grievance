@@ -277,6 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   </div>
 
+  <script src="../assets/api.js"></script>
   <script>
     (function () {
       var openBtn = document.getElementById('officer-menu-open');
@@ -290,7 +291,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var saveBtn = document.getElementById('save-sla-btn');
       var banner = document.getElementById('sla-save-banner');
       var dismiss = document.getElementById('sla-dismiss');
-      saveBtn.addEventListener('click', function () { banner.hidden = false; });
+      var stdInput = document.getElementById('std-sla-m');
+      var critInput = document.getElementById('crit-sla-m');
+      saveBtn.addEventListener('click', function () {
+        var resHours = parseInt(stdInput ? stdInput.value : '48', 10) || 48;
+        var warnHours = parseInt(critInput ? critInput.value : '24', 10) || 24;
+        if (!window.IncursionAPI || !window.IncursionAPI.getToken()) {
+          banner.hidden = false;
+          return;
+        }
+        window.IncursionAPI.createSlaPolicy({
+          response_hours: Math.max(1, Math.floor(resHours / 4)),
+          resolution_hours: resHours,
+          escalation_warning_hours: warnHours,
+          use_working_days: false
+        }).then(function () {
+          banner.hidden = false;
+        }).catch(function (err) {
+          window.alert(err.message);
+        });
+      });
       dismiss.addEventListener('click', function () { banner.hidden = true; });
     })();
   </script>

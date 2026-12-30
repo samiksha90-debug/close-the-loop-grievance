@@ -479,23 +479,68 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       var otpTargetEmail = document.getElementById('otp-target-email');
       var loginEmailInput = document.getElementById('login-email');
+      var loginPwdInput = document.getElementById('login-password');
+      var regNameInput = document.getElementById('reg-name');
       var regEmailInput = document.getElementById('reg-email');
+      var regPwdInput = document.getElementById('reg-password');
+      var regConfirmInput = document.getElementById('reg-confirm-password');
+
+      function showAuthMessage(panel, message, isError) {
+        var box = panel.querySelector('.incursion-auth-msg');
+        if (!box) {
+          box = document.createElement('div');
+          box.className = 'incursion-auth-msg rounded-md px-3 py-2 text-body-sm';
+          panel.prepend(box);
+        }
+        box.className = 'incursion-auth-msg rounded-md px-3 py-2 text-body-sm ' +
+          (isError ? 'bg-overdue-container text-on-overdue-container' : 'bg-resolved-container text-on-resolved-container');
+        box.textContent = message;
+      }
 
       panelLogin.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (otpTargetEmail && loginEmailInput && loginEmailInput.value.trim()) {
-          otpTargetEmail.textContent = loginEmailInput.value.trim();
+        var email = loginEmailInput ? loginEmailInput.value.trim() : '';
+        var password = loginPwdInput ? loginPwdInput.value : '';
+        if (!email || !password) {
+          showAuthMessage(panelLogin, 'Email and password are required.', true);
+          return;
         }
-        setMode('otp');
-        if (otpDigits[0]) otpDigits[0].focus();
+        var loginCall = currentRole === 'citizen'
+          ? window.IncursionAPI.loginCitizen(email, password)
+          : window.IncursionAPI.loginStaff(email, password);
+        loginCall.then(function (res) {
+          if (res.role === 'CITIZEN') {
+            window.location.href = '/portal/citizen/citizen_home_dashboard.html';
+          } else if (res.role === 'OFFICER') {
+            window.location.href = '/portal/officer/grievance_management%20(1).html';
+          } else if (res.role === 'ADMIN') {
+            window.location.href = '/portal/admin/admin_dashboard.html';
+          }
+        }).catch(function (err) {
+          showAuthMessage(panelLogin, err.message, true);
+        });
       });
+
       panelReg.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (otpTargetEmail && regEmailInput && regEmailInput.value.trim()) {
-          otpTargetEmail.textContent = regEmailInput.value.trim();
+        var fullName = regNameInput ? regNameInput.value.trim() : '';
+        var email = regEmailInput ? regEmailInput.value.trim() : '';
+        var password = regPwdInput ? regPwdInput.value : '';
+        var confirm = regConfirmInput ? regConfirmInput.value : '';
+        if (!fullName || !email || password.length < 8) {
+          showAuthMessage(panelReg, 'Full name, valid email, and 8+ char password required.', true);
+          return;
         }
-        setMode('otp');
-        if (otpDigits[0]) otpDigits[0].focus();
+        if (password !== confirm) {
+          showAuthMessage(panelReg, 'Passwords do not match.', true);
+          return;
+        }
+        window.IncursionAPI.registerCitizen(fullName, email, password).then(function () {
+          showAuthMessage(panelReg, 'Registration successful! You may now sign in.', false);
+          setMode('login');
+        }).catch(function (err) {
+          showAuthMessage(panelReg, err.message, true);
+        });
       });
 
       if (togglePwd && pwdInput) {
@@ -505,6 +550,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     })();
   </script>
+  <script src="assets/api.js"></script>
 
 
 </body></html>

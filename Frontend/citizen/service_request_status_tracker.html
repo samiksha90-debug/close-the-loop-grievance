@@ -321,16 +321,89 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </p>
         </div>
         <div class="flex items-center gap-gutter-sm">
-          <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Thank you! Loop closed and rated 5/5.&#39;" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <button id="btn-confirm-closure" type="button" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
             <span data-design-text-token="label-md">Confirm Closure</span>
           </button>
-          <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Reopen request flagged for Nodal Officer review.&#39;" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+          <button id="btn-reopen-dispute" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
             <span data-design-text-token="label-md">Reopen</span>
           </button>
         </div>
       </aside>
+  <script src="../assets/api.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('track-search-form');
+      var input = document.getElementById('grievance-id-input');
+      var idLabel = document.getElementById('tracked-id-label');
+      var statusBadge = document.getElementById('tracked-status-badge');
+      var timeline = document.getElementById('status-timeline');
+      var confirmText = document.getElementById('status-confirmation-text');
+      var btnAccept = document.getElementById('btn-confirm-closure');
+      var btnDispute = document.getElementById('btn-reopen-dispute');
+      var activePendingResolutionId = null;
+
+      function loadGrievance(tracking) {
+        if (!window.IncursionAPI || !window.IncursionAPI.getToken()) return;
+        window.IncursionAPI.trackGrievance(tracking).then(function (gr) {
+          if (idLabel) idLabel.textContent = '#' + gr.tracking_number;
+          if (statusBadge) statusBadge.textContent = gr.status;
+          return Promise.all([
+            window.IncursionAPI.getGrievanceHistory(gr.grievance_id),
+            window.IncursionAPI.listResolutions(gr.grievance_id),
+          ]).then(function (results) {
+            var history = results[0] || [];
+            var resolutions = results[1] || [];
+            if (timeline && history.length) {
+              timeline.innerHTML = history.map(function (h) {
+                return '<li class="flex items-stretch gap-gutter-md"><div class="pb-gutter-md flex flex-col gap-0.5">' +
+                  '<span class="font-headline text-title-md text-light-on-surface">' + h.new_status + '</span>' +
+                  '<span class="font-body text-body-sm text-light-on-surface-variant">' + new Date(h.changed_at).toLocaleString() + '</span>' +
+                  '</div></li>';
+              }).join('');
+            }
+            var pending = resolutions.find(function (r) { return r.citizen_response === 'PENDING'; });
+            activePendingResolutionId = pending ? pending.resolution_id : null;
+            if (confirmText) {
+              confirmText.textContent = pending
+                ? 'A resolution has been submitted. Please confirm closure or dispute to reopen.'
+                : 'Current status: ' + gr.status;
+            }
+          });
+        }).catch(function (err) {
+          if (confirmText) confirmText.textContent = err.message;
+        });
+      }
+
+      if (form && input) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          loadGrievance(input.value);
+        });
+      }
+      if (btnAccept) {
+        btnAccept.addEventListener('click', function () {
+          if (!activePendingResolutionId) return;
+          window.IncursionAPI.respondResolution(activePendingResolutionId, 'ACCEPTED').then(function () {
+            if (confirmText) confirmText.textContent = 'Resolution accepted. Grievance closed.';
+            if (statusBadge) statusBadge.textContent = 'CLOSED';
+            activePendingResolutionId = null;
+          }).catch(function (err) { if (confirmText) confirmText.textContent = err.message; });
+        });
+      }
+      if (btnDispute) {
+        btnDispute.addEventListener('click', function () {
+          if (!activePendingResolutionId) return;
+          window.IncursionAPI.respondResolution(activePendingResolutionId, 'DISPUTED', 'Reopened by citizen').then(function () {
+            if (confirmText) confirmText.textContent = 'Resolution disputed. Grievance returned for investigation.';
+            if (statusBadge) statusBadge.textContent = 'DISPUTED';
+            activePendingResolutionId = null;
+          }).catch(function (err) { if (confirmText) confirmText.textContent = err.message; });
+        });
+      }
+    })();
+  </script>
 
     </main>
 
