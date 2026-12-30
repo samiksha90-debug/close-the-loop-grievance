@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports &amp; Analytics — Close the Loop Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'resolved': '#15803D',
+        'on-resolved': '#FFFFFF',
+        'resolved-container': '#DCFCE7',
+        'on-resolved-container': '#166534',
+        'pending': '#C2410C',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#FFEDD5',
+        'on-pending-container': '#9A3412',
+        'overdue': '#B91C1C',
+        'on-overdue': '#FFFFFF',
+        'overdue-container': '#FEE2E2',
+        'on-overdue-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'saffron-accent': '#FF9933',
+        'india-green': '#138808',
+        'light-primary': '#0D2B5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-secondary': '#0058BB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002E68',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#00210A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7FB',
+        'light-on-background': '#181C1F',
+        'light-surface': '#F4F7FB',
+        'light-surface-dim': '#D7DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F8',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E5E8EC',
+        'light-surface-container-highest': '#E0E3E7',
+        'light-on-surface': '#181C1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EEF1F5',
+        'light-inverse-primary': '#AEC6FF',
+        'light-shadow': '#0D2B5B',
+        'light-scrim': '#000000',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#122F5F',
+        'dark-primary-container': '#0D2B5B',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#ADC7FF',
+        'dark-on-secondary': '#002E68',
+        'dark-secondary-container': '#026BE0',
+        'dark-on-secondary-container': '#F2F4FF',
+        'dark-tertiary': '#79DB8D',
+        'dark-on-tertiary': '#003916',
+        'dark-tertiary-container': '#003514',
+        'dark-on-tertiary-container': '#C5FFCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E7',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#363A3D',
+        'dark-surface-container-lowest': '#0B0F12',
+        'dark-surface-container-low': '#181C1F',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262A2E',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E7',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E7',
+        'dark-inverse-on-surface': '#2D3134',
+        'dark-inverse-primary': '#455E90',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Admin Portal Top App Bar -->
+    <header class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <button id="officer-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open Admin Portal menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">menu</span>
+      </button>
+
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Reports &amp; Analytics</h1>
+
+      <a href="../officer-dashboard/OfficerDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Admin Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30">
+        <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      </a>
+    </header>
+
+    <!-- Slide-Over Admin Navigation Drawer -->
+    <div id="officer-drawer-backdrop" hidden class="fixed inset-0 bg-light-scrim/50 z-30 max-w-md mx-auto">
+      <nav aria-label="Admin portal navigation" class="w-72 min-h-[884px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-lg shadow-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+        <div class="flex items-center justify-between pb-gutter-md border-b border-light-on-primary/20">
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
+            <span class="font-body text-label-sm text-light-primary-container">Admin Portal</span>
+          </div>
+          <button id="officer-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-primary hover:bg-light-secondary/30">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <ul class="flex flex-col gap-1.5 flex-1">
+          <li><a href="../officer-dashboard/OfficerDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span><span>Admin Dashboard</span></a></li>
+          <li><a href="../blockchain-ledger/BlockchainLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span><span>Blockchain Ledger</span></a></li>
+          <li><a href="ReportsAnalytics.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span><span>Reports &amp; Analytics</span></a></li>
+          <li><a href="../audit-logs-settings/AuditLogsSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span><span>Audit Logs &amp; Settings</span></a></li>
+        </ul>
+
+        <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-md flex flex-col gap-gutter-md pb-gutter-xl">
+
+      <!-- Reports / Settings Sub-Tabs -->
+      <div role="tablist" aria-label="Analytics sections" class="grid grid-cols-2 border-b border-light-outline-variant/60">
+        <a href="ReportsAnalytics.html" role="tab" aria-selected="true" class="pb-2.5 text-center border-b-2 border-light-primary text-light-primary font-headline text-title-md">
+          <span data-design-text-token="title-md">Reports</span>
+        </a>
+        <a href="../audit-logs-settings/AuditLogsSettings.html" role="tab" aria-selected="false" class="pb-2.5 text-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-body text-title-md">
+          <span data-design-text-token="title-md">Settings</span>
+        </a>
+      </div>
+
+      <!-- Date & Department Filters -->
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center gap-2">
+          <div role="group" aria-label="Select reporting timeframe" class="flex items-center gap-1 bg-light-surface-container p-1 rounded-lg flex-1">
+            <button type="button" data-range="30d" aria-pressed="true" class="range-btn flex-1 py-1.5 px-2 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm transition-colors">30D</button>
+            <button type="button" data-range="90d" aria-pressed="false" class="range-btn flex-1 py-1.5 px-2 rounded-md text-light-on-surface-variant font-body text-label-sm transition-colors">90D</button>
+            <button type="button" data-range="1y" aria-pressed="false" class="range-btn flex-1 py-1.5 px-2 rounded-md text-light-on-surface-variant font-body text-label-sm transition-colors">2026</button>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-body text-label-sm shrink-0">Demo</span>
+        </div>
+        <select id="dept-filter" aria-label="Filter by department" class="w-full rounded-md border border-light-outline-variant/80 bg-light-surface-container-lowest px-3 py-2 font-body text-label-md text-light-on-surface focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          <option value="all">All Departments</option>
+          <option value="pw">Public Works</option>
+          <option value="health">Health Department</option>
+          <option value="edu">Education Department</option>
+          <option value="rev">Revenue &amp; Land</option>
+        </select>
+      </div>
+
+      <!-- 6 KPI Cards (2-column grid on mobile) -->
+      <div class="grid grid-cols-2 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Total Grievances</span>
+          <span id="kpi-total" class="font-headline text-headline-md text-light-on-surface tabular-nums">1,248</span>
+          <span id="kpi-total-delta" class="font-body text-label-sm text-resolved tabular-nums">+12% vs prior</span>
+        </div>
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Resolved Cases</span>
+          <span id="kpi-resolved" class="font-headline text-headline-md text-resolved tabular-nums">892</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant">Verified closures</span>
+        </div>
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Resolution Rate</span>
+          <span id="kpi-rate" class="font-headline text-headline-md text-light-on-surface tabular-nums">72%</span>
+          <span class="font-body text-label-sm text-resolved tabular-nums">+4.5% gain</span>
+        </div>
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Avg. Resolution</span>
+          <span id="kpi-avg-time" class="font-headline text-headline-md text-light-on-surface tabular-nums">4.2 days</span>
+          <span id="kpi-avg-delta" class="font-body text-label-sm text-resolved tabular-nums">−18% faster</span>
+        </div>
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">Pending / Overdue</span>
+          <span id="kpi-pending" class="font-headline text-headline-md text-light-on-surface tabular-nums">356 / 62</span>
+          <span class="font-body text-label-sm text-overdue tabular-nums">62 past 15d SLA</span>
+        </div>
+        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-0.5">
+          <span class="font-body text-label-sm text-light-on-surface-variant">SLA Compliance</span>
+          <span id="kpi-sla" class="font-headline text-headline-md text-light-on-surface tabular-nums">88%</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">Target: 85%</span>
+        </div>
+      </div>
+
+      <!-- Monthly Submissions vs. Resolutions Line Chart -->
+      <section aria-labelledby="monthly-trend-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="monthly-trend-heading" class="font-headline text-title-md text-light-on-surface">Submissions vs. Resolved</h2>
+          <div class="flex items-center gap-2.5 text-label-sm">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary"></span>In</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-resolved"></span>Out</span>
+          </div>
+        </div>
+        <svg id="mobile-line-svg" viewBox="0 0 320 140" class="w-full h-36" role="img" aria-label="Monthly submissions vs resolutions line chart"></svg>
+      </section>
+
+      <!-- Grievance Status Donut Card -->
+      <section aria-labelledby="resolution-rate-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="resolution-rate-heading" class="font-headline text-title-md text-light-on-surface">Grievance Status</h2>
+          <span id="donut-period-badge" class="font-body text-label-sm text-light-on-surface-variant">Last 30 Days</span>
+        </div>
+
+        <div class="flex items-center justify-around gap-gutter-md">
+          <div class="relative w-28 h-28 flex items-center justify-center shrink-0">
+            <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Grievance status donut chart">
+              <circle cx="60" cy="60" r="46" fill="none" class="text-pending-container" stroke="currentColor" stroke-width="14"></circle>
+              <circle id="donut-arc" cx="60" cy="60" r="46" fill="none" class="text-resolved transition-all duration-300" stroke="currentColor" stroke-width="14" stroke-dasharray="208.1 289.0" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <span id="donut-pct" class="absolute font-headline text-headline-lg text-light-on-surface tabular-nums">72%</span>
+          </div>
+
+          <ul class="flex flex-col gap-1.5">
+            <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-resolved shrink-0"></span><span id="legend-resolved" class="font-body text-label-sm tabular-nums">Resolved (892)</span></li>
+            <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-light-secondary shrink-0"></span><span id="legend-progress" class="font-body text-label-sm tabular-nums">In Progress (184)</span></li>
+            <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-pending shrink-0"></span><span id="legend-pending" class="font-body text-label-sm tabular-nums">Pending (110)</span></li>
+            <li class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-overdue shrink-0"></span><span id="legend-overdue" class="font-body text-label-sm tabular-nums">Overdue (62)</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Department-wise Performance -->
+      <section aria-labelledby="top-depts-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="top-depts-heading" class="font-headline text-title-md text-light-on-surface">Department Performance</h2>
+          <span class="font-body text-label-sm text-light-on-surface-variant">By volume</span>
+        </div>
+        <div id="dept-bars" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <!-- Resolution Trend -->
+      <section aria-labelledby="res-trend-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="res-trend-heading" class="font-headline text-title-md text-light-on-surface">Resolution Time Trend</h2>
+          <span class="px-2 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm tabular-nums">SLA: 5.0d</span>
+        </div>
+        <div id="mobile-trend-bars" class="grid grid-cols-6 gap-2 items-end h-28 pt-2"></div>
+      </section>
+
+      <!-- Pending Grievance Ageing -->
+      <section aria-labelledby="ageing-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-sm">
+        <h2 id="ageing-heading" class="font-headline text-title-md text-light-on-surface">Pending Grievance Ageing</h2>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="rounded-md bg-light-surface-container-low p-2.5 flex items-center justify-between">
+            <span class="font-body text-label-sm">0–3d</span>
+            <span class="font-headline text-label-lg text-resolved tabular-nums">142</span>
+          </div>
+          <div class="rounded-md bg-light-surface-container-low p-2.5 flex items-center justify-between">
+            <span class="font-body text-label-sm">4–7d</span>
+            <span class="font-headline text-label-lg text-light-secondary tabular-nums">98</span>
+          </div>
+          <div class="rounded-md bg-pending-container/50 p-2.5 flex items-center justify-between">
+            <span class="font-body text-label-sm text-on-pending-container">8–14d</span>
+            <span class="font-headline text-label-lg text-on-pending-container tabular-nums">54</span>
+          </div>
+          <div class="rounded-md bg-overdue-container/60 p-2.5 flex items-center justify-between">
+            <span class="font-body text-label-sm text-on-overdue-container">15+d</span>
+            <span class="font-headline text-label-lg text-overdue tabular-nums">62</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Verification & Blockchain Summaries -->
+      <div class="grid grid-cols-1 gap-gutter-sm">
+        <section aria-labelledby="ai-insights-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center justify-between gap-2">
+          <div>
+            <h2 id="ai-insights-heading" class="font-headline text-title-md text-light-on-surface">AI Verification Insights</h2>
+            <p class="font-body text-label-sm text-light-on-surface-variant">94.2% auto-verified • 38 duplicates flagged</p>
+          </div>
+          <a href="../audit-logs-settings/AuditLogsSettings.html" class="font-body text-label-md text-light-secondary shrink-0">Audit Logs</a>
+        </section>
+
+        <section aria-labelledby="bc-summary-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center justify-between gap-2">
+          <div>
+            <h2 id="bc-summary-heading" class="font-headline text-title-md text-light-on-surface">Blockchain Integrity</h2>
+            <p class="font-body text-label-sm text-resolved">100% Chain Valid • 0 tamper alerts</p>
+          </div>
+          <a href="../blockchain-ledger/BlockchainLedger.html" class="font-body text-label-md text-light-secondary shrink-0">Inspect</a>
+        </section>
+      </div>
+
+      <!-- Export PDF & CSV Actions -->
+      <div class="flex flex-col gap-2">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button id="export-pdf-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-secondary shadow-sm">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">picture_as_pdf</span>
+            <span>Export PDF</span>
+          </button>
+          <button id="export-csv-btn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-primary font-body text-label-md hover:bg-light-surface-container-low shadow-sm">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">table_view</span>
+            <span>Export CSV</span>
+          </button>
+        </div>
+        <div id="export-feedback" hidden class="rounded-md bg-resolved-container text-on-resolved-container px-3 py-2 font-body text-label-sm flex items-center gap-2">
+          <span class="material-symbols-outlined text-headline-sm shrink-0" aria-hidden="true">check_circle</span>
+          <span id="export-feedback-text">Report snapshot prepared.</span>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var openBtn = document.getElementById('officer-menu-open');
+      var closeBtn = document.getElementById('officer-menu-close');
+      var drawer = document.getElementById('officer-drawer-backdrop');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.hidden = true; });
+      }
+
+      var DATASETS = {
+        '30d': {
+          label: 'Last 30 Days', total: 1248, delta: '+12% vs prior', resolved: 892, progress: 184, pending: 110, overdue: 62,
+          rate: 72, sla: '88%', avgTime: '4.2 days', avgDelta: '−18% faster',
+          depts: [
+            { id: 'pw', name: 'Public Works', pct: 38, count: 474, color: 'bg-resolved' },
+            { id: 'health', name: 'Health', pct: 29, count: 362, color: 'bg-light-secondary' },
+            { id: 'edu', name: 'Education', pct: 21, count: 262, color: 'bg-light-primary' },
+            { id: 'rev', name: 'Revenue & Land', pct: 12, count: 150, color: 'bg-pending' }
+          ],
+          months: [
+            { m: 'Jul', sub: 185, res: 142, days: 5.4 },
+            { m: 'Aug', sub: 210, res: 168, days: 5.1 },
+            { m: 'Sep', sub: 240, res: 196, days: 4.8 },
+            { m: 'Oct', sub: 205, res: 170, days: 4.6 },
+            { m: 'Nov', sub: 260, res: 204, days: 4.4 },
+            { m: 'Dec', sub: 248, res: 198, days: 4.2 }
+          ]
+        },
+        '90d': {
+          label: 'Last 90 Days', total: 3610, delta: '+8% vs prior', resolved: 2708, progress: 482, pending: 260, overdue: 160,
+          rate: 75, sla: '86%', avgTime: '4.5 days', avgDelta: '−11% faster',
+          depts: [
+            { id: 'pw', name: 'Public Works', pct: 41, count: 1480, color: 'bg-resolved' },
+            { id: 'health', name: 'Health', pct: 27, count: 975, color: 'bg-light-secondary' },
+            { id: 'edu', name: 'Education', pct: 19, count: 686, color: 'bg-light-primary' },
+            { id: 'rev', name: 'Revenue & Land', pct: 13, count: 469, color: 'bg-pending' }
+          ],
+          months: [
+            { m: 'Jul', sub: 520, res: 400, days: 5.6 },
+            { m: 'Aug', sub: 580, res: 450, days: 5.2 },
+            { m: 'Sep', sub: 640, res: 510, days: 4.9 },
+            { m: 'Oct', sub: 610, res: 485, days: 4.7 },
+            { m: 'Nov', sub: 690, res: 540, days: 4.6 },
+            { m: 'Dec', sub: 670, res: 530, days: 4.5 }
+          ]
+        },
+        '1y': {
+          label: 'Full Year 2026', total: 14820, delta: '+19% YoY', resolved: 12004, progress: 1410, pending: 900, overdue: 506,
+          rate: 81, sla: '91%', avgTime: '3.9 days', avgDelta: '−24% YoY',
+          depts: [
+            { id: 'pw', name: 'Public Works', pct: 36, count: 5335, color: 'bg-resolved' },
+            { id: 'health', name: 'Health', pct: 31, count: 4594, color: 'bg-light-secondary' },
+            { id: 'edu', name: 'Education', pct: 20, count: 2964, color: 'bg-light-primary' },
+            { id: 'rev', name: 'Revenue & Land', pct: 13, count: 1927, color: 'bg-pending' }
+          ],
+          months: [
+            { m: 'Jul', sub: 1120, res: 940, days: 4.8 },
+            { m: 'Aug', sub: 1240, res: 1020, days: 4.5 },
+            { m: 'Sep', sub: 1310, res: 1080, days: 4.3 },
+            { m: 'Oct', sub: 1190, res: 980, days: 4.1 },
+            { m: 'Nov', sub: 1380, res: 1140, days: 4.0 },
+            { m: 'Dec', sub: 1350, res: 1130, days: 3.9 }
+          ]
+        }
+      };
+
+      var currentRange = '30d';
+      var currentDept = 'all';
+      var circumference = 289.0;
+
+      function renderMobile() {
+        var base = DATASETS[currentRange];
+        var scale = 1;
+        if (currentDept !== 'all') {
+          var found = base.depts.find(function (x) { return x.id === currentDept; });
+          if (found) scale = found.pct / 100;
+        }
+
+        var total = Math.round(base.total * scale);
+        var resolved = Math.round(base.resolved * scale);
+        var progress = Math.round(base.progress * scale);
+        var pending = Math.round(base.pending * scale);
+        var overdue = Math.round(base.overdue * scale);
+
+        document.querySelectorAll('.range-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-range') === currentRange;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'range-btn flex-1 py-1.5 px-2 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm transition-colors'
+            : 'range-btn flex-1 py-1.5 px-2 rounded-md text-light-on-surface-variant font-body text-label-sm transition-colors';
+        });
+
+        document.getElementById('kpi-total').textContent = total.toLocaleString();
+        document.getElementById('kpi-total-delta').textContent = base.delta;
+        document.getElementById('kpi-resolved').textContent = resolved.toLocaleString();
+        document.getElementById('kpi-rate').textContent = base.rate + '%';
+        document.getElementById('kpi-avg-time').textContent = base.avgTime;
+        document.getElementById('kpi-avg-delta').textContent = base.avgDelta;
+        document.getElementById('kpi-pending').textContent = (progress + pending) + ' / ' + overdue;
+        document.getElementById('kpi-sla').textContent = base.sla;
+        document.getElementById('donut-period-badge').textContent = base.label;
+
+        document.getElementById('donut-pct').textContent = base.rate + '%';
+        document.getElementById('donut-arc').setAttribute('stroke-dasharray', ((base.rate / 100) * circumference).toFixed(1) + ' ' + circumference);
+        document.getElementById('legend-resolved').textContent = 'Resolved (' + resolved.toLocaleString() + ')';
+        document.getElementById('legend-progress').textContent = 'In Progress (' + progress.toLocaleString() + ')';
+        document.getElementById('legend-pending').textContent = 'Pending (' + pending.toLocaleString() + ')';
+        document.getElementById('legend-overdue').textContent = 'Overdue (' + overdue.toLocaleString() + ')';
+
+        var deptList = currentDept === 'all' ? base.depts : base.depts.filter(function (x) { return x.id === currentDept; });
+        document.getElementById('dept-bars').innerHTML = deptList.map(function (dept) {
+          return '<div class="flex flex-col gap-1">' +
+            '<div class="flex items-center justify-between">' +
+              '<span class="font-body text-body-sm text-light-on-surface">' + dept.name + '</span>' +
+              '<span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">' + dept.pct + '% (' + dept.count.toLocaleString() + ')</span>' +
+            '</div>' +
+            '<div class="h-2.5 w-full rounded-full bg-light-surface-container overflow-hidden">' +
+              '<div class="h-full rounded-full ' + dept.color + '" style="width: ' + dept.pct + '%;"></div>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+
+        var months = base.months.map(function (m) {
+          return { m: m.m, sub: Math.round(m.sub * scale), res: Math.round(m.res * scale), days: m.days };
+        });
+        var maxV = Math.max.apply(null, months.map(function (m) { return m.sub; })) * 1.15;
+        var svg = document.getElementById('mobile-line-svg');
+        var xs = [26, 79, 132, 185, 238, 292];
+        var yTop = 14, yBot = 112, h = yBot - yTop;
+        var gridHtml = [0, 0.5, 1].map(function (t) {
+          var y = (yBot - t * h).toFixed(1);
+          return '<line x1="16" y1="' + y + '" x2="304" y2="' + y + '" stroke="currentColor" class="text-light-outline-variant/40" stroke-width="1" stroke-dasharray="3 3"></line>';
+        }).join('');
+        var subPts = months.map(function (m, i) { return xs[i] + ',' + (yBot - (m.sub / maxV) * h).toFixed(1); }).join(' ');
+        var resPts = months.map(function (m, i) { return xs[i] + ',' + (yBot - (m.res / maxV) * h).toFixed(1); }).join(' ');
+        var dotsHtml = months.map(function (m, i) {
+          var ys = (yBot - (m.sub / maxV) * h).toFixed(1);
+          var yr = (yBot - (m.res / maxV) * h).toFixed(1);
+          return '<circle cx="' + xs[i] + '" cy="' + ys + '" r="3.5" class="fill-light-secondary"></circle>' +
+                 '<circle cx="' + xs[i] + '" cy="' + yr + '" r="3.5" class="fill-resolved"></circle>' +
+                 '<text x="' + xs[i] + '" y="132" text-anchor="middle" class="fill-light-on-surface-variant text-[10px] font-body">' + m.m + '</text>';
+        }).join('');
+        svg.innerHTML = gridHtml +
+          '<polyline fill="none" stroke="currentColor" class="text-light-secondary" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + subPts + '"></polyline>' +
+          '<polyline fill="none" stroke="currentColor" class="text-resolved" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + resPts + '"></polyline>' +
+          dotsHtml;
+
+        document.getElementById('mobile-trend-bars').innerHTML = months.map(function (m) {
+          var barH = Math.max(14, Math.round((m.days / 6.5) * 68));
+          var cls = m.days <= 5.0 ? 'bg-resolved' : 'bg-pending';
+          return '<div class="flex flex-col items-center gap-1 h-full justify-end">' +
+            '<span class="font-body text-label-sm text-light-on-surface tabular-nums">' + m.days.toFixed(1) + 'd</span>' +
+            '<div class="w-4 rounded-t ' + cls + '" style="height:' + barH + 'px"></div>' +
+            '<span class="font-body text-label-sm text-light-on-surface-variant">' + m.m + '</span>' +
+          '</div>';
+        }).join('');
+      }
+
+      document.querySelectorAll('.range-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentRange = btn.getAttribute('data-range');
+          renderMobile();
+        });
+      });
+
+      document.getElementById('dept-filter').addEventListener('change', function (e) {
+        currentDept = e.target.value;
+        renderMobile();
+      });
+
+      var feedback = document.getElementById('export-feedback');
+      var feedbackText = document.getElementById('export-feedback-text');
+      document.getElementById('export-pdf-btn').addEventListener('click', function () {
+        feedbackText.textContent = 'PDF Report prepared for ' + DATASETS[currentRange].label + '.';
+        feedback.hidden = false;
+      });
+      document.getElementById('export-csv-btn').addEventListener('click', function () {
+        feedbackText.textContent = 'CSV Dataset prepared for ' + DATASETS[currentRange].label + '.';
+        feedback.hidden = false;
+      });
+
+      renderMobile();
+    })();
+  </script>
+
+
+
+</body></html>

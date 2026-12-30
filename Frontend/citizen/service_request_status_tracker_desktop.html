@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blockchain Ledger (Desktop) — Close the Loop Officer Portal</title>
+  <title>Service Request Status Tracker (Desktop) — Close the Loop</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Persistent Desktop Officer Sidebar -->
+    <!-- Persistent Desktop Citizen Sidebar -->
     <aside class="w-64 min-h-[1024px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-xl shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex items-center gap-3 pb-gutter-md border-b border-light-on-primary/20">
         <div class="w-10 h-10 rounded-md bg-light-surface-container-lowest p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -186,38 +186,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col min-w-0">
           <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
-          <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+          <span class="font-body text-label-sm text-light-primary-container">Citizen Portal</span>
         </div>
       </div>
 
-      <nav aria-label="Officer portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="../officer-dashboard-desktop/OfficerDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
-          <span>Dashboard</span>
+      <nav aria-label="Citizen portal navigation" class="flex-1 flex flex-col gap-1.5">
+        <a href="../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
+          <span>Home Dashboard</span>
         </a>
-        <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
-          <span>Grievance Management</span>
+        <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
+          <span>File Grievance</span>
         </a>
-        <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span>
-          <span>AI Verification</span>
+        <a href="TrackGrievanceDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+          <span>Track Grievance</span>
         </a>
-        <a href="BlockchainLedgerDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
-          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">link</span>
-          <span>Blockchain Ledger</span>
+        <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+            <span>Notifications</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">2</span>
         </a>
-        <a href="../reports-analytics-desktop/ReportsAnalyticsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
-          <span>Reports &amp; Analytics</span>
-        </a>
-        <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
-          <span>Audit Logs &amp; Settings</span>
+        <a href="../citizen-profile-desktop/CitizenProfileDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+          <span>My Profile</span>
         </a>
       </nav>
 
-      <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -228,243 +227,187 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Desktop Top Bar -->
       <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-xl py-gutter-md flex items-center justify-between sticky top-0 z-20">
-        <div class="flex flex-col">
-          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Blockchain Ledger</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Immutable SHA-256 hash-chain verification and tamper-detection audit</p>
-        </div>
-
         <div class="flex items-center gap-gutter-md">
-          <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" aria-label="Officer notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
-            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-overdue" aria-hidden="true"></span>
+          <a href="../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html" aria-label="Back to Citizen Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
           </a>
-          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60">
-            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">AO</div>
-            <div class="flex flex-col">
-              <span class="font-body text-label-md text-light-on-surface">Admin Officer</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Central Nodal Desk</span>
-            </div>
+          <div class="flex flex-col">
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Track Grievance</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verify live resolution milestones and blockchain record integrity</p>
           </div>
         </div>
+
+        <a href="../citizen-profile-desktop/CitizenProfileDesktop.html" class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60 hover:opacity-90">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUlE6KZ8sprfpRsg7eKtjXOtZCkSzN5-fmfmXKqn_HwBAFF0yiG49BQCfTyXvbG-5CHqwlkE3E2Ca3deFy2Tj23PkaSZ-FCAmkkrMq9NDtsbyDtVPs5Nqj_WsY03uXkHtJ61R_AlY0XH-7OfoQvR7fVaL0HvHtdUs5kkBnaHek29jKlxlf4qyD5FhitMzMSnVOHhFruIpIqln4k0I6quIHspk66HqrXXtFvjLaDlRnrDfBHE44PlZCw" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover border border-light-primary-container">
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-light-on-surface">Aarav Sharma</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Ward 14 • #CTZ-8492</span>
+          </div>
+        </a>
       </header>
 
       <!-- Main Content -->
-      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full mx-auto">
 
-        <!-- Explainer + Integrity Status Split -->
-        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
-          <section aria-labelledby="desktop-explainer-heading" class="col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="flex items-center justify-between gap-2">
-                <h2 id="desktop-explainer-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">How Blockchain Protects Grievance Records</h2>
-                <span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Demonstration Data</span>
+        <!-- Search Grievance Form -->
+        <form id="track-search-form" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md" role="search" aria-label="Search service request by ID">
+          <div class="relative flex-1 min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="grievance-id-input" type="text" value="#CLT20261234" placeholder="Enter Grievance ID (e.g. #CLT20261234)" aria-label="Grievance ID" class="w-full pl-11 pr-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus:ring-2 focus:ring-light-secondary">
+          </div>
+          <button type="submit" class="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary shrink-0">
+            <span>Search</span>
+          </button>
+        </form>
+
+        <!-- 2-Column Tracker Layout -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left: Status Timeline Card -->
+          <section aria-labelledby="tracker-grievance-title" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
+            <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/40">
+              <div class="flex items-start gap-gutter-md">
+                <div class="w-11 h-11 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <h2 id="tracker-grievance-title" class="font-headline text-headline-sm text-light-on-surface">
+                    Grievance <span id="tracked-id-label" class="font-mono text-mono-sm text-light-primary">#CLT20261234</span>
+                  </h2>
+                  <span id="tracked-status-badge" role="status" class="inline-flex items-center px-3 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm w-fit">
+                    <span>Resolved</span>
+                  </span>
+                </div>
               </div>
-              <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
-                Each grievance record is converted into a unique <strong class="text-light-on-surface">SHA-256 hash</strong> (digital fingerprint). Every new block stores the <strong class="text-light-on-surface">previous block&#39;s hash</strong>, forming a tamper-evident chain. If anyone edits an earlier record, its hash changes and breaks every link after it.
-              </p>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SLA: 48h</span>
             </div>
 
-            <!-- 5-Step Visual Flow -->
-            <div class="grid grid-cols-5 gap-2 pt-1">
-              <div class="rounded-md bg-light-surface-container-low p-2.5 text-center flex flex-col items-center gap-1">
-                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">description</span>
-                <span class="font-body text-label-sm text-light-on-surface">1. Grievance Record</span>
-              </div>
-              <div class="rounded-md bg-light-surface-container-low p-2.5 text-center flex flex-col items-center gap-1">
-                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">fingerprint</span>
-                <span class="font-body text-label-sm text-light-on-surface">2. SHA-256 Hash</span>
-              </div>
-              <div class="rounded-md bg-light-surface-container-low p-2.5 text-center flex flex-col items-center gap-1">
-                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">link</span>
-                <span class="font-body text-label-sm text-light-on-surface">3. Previous Link</span>
-              </div>
-              <div class="rounded-md bg-light-surface-container-low p-2.5 text-center flex flex-col items-center gap-1">
-                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">deployed_code</span>
-                <span class="font-body text-label-sm text-light-on-surface">4. New Block</span>
-              </div>
-              <div class="rounded-md bg-resolved-container/60 p-2.5 text-center flex flex-col items-center gap-1">
-                <span class="material-symbols-outlined text-headline-sm text-resolved" aria-hidden="true">verified_user</span>
-                <span class="font-body text-label-sm text-on-resolved-container">5. Integrity Check</span>
-              </div>
-            </div>
+            <!-- Vertical Progress Timeline -->
+            <ol id="status-timeline" aria-label="Service request progress timeline" class="flex flex-col">
+              <li class="flex items-stretch gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
+                </div>
+                <div class="pb-gutter-lg flex flex-col gap-0.5">
+                  <span class="font-headline text-title-md text-light-on-surface">Submitted</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 10:30 AM</span>
+                </div>
+              </li>
 
-            <!-- Visual Explanation: How Modification Breaks the Hash Chain -->
-            <div class="grid grid-cols-2 gap-gutter-sm">
-              <div class="rounded-md bg-resolved-container/40 border border-resolved/20 p-2.5 flex items-center gap-2">
-                <span class="material-symbols-outlined text-headline-sm text-resolved shrink-0" aria-hidden="true">link</span>
-                <span class="font-body text-label-sm text-on-resolved-container"><strong>Valid Chain:</strong> Prev Hash matches parent Curr Hash</span>
-              </div>
-              <div class="rounded-md bg-overdue-container/40 border border-overdue/20 p-2.5 flex items-center gap-2">
-                <span class="material-symbols-outlined text-headline-sm text-overdue shrink-0" aria-hidden="true">link_off</span>
-                <span class="font-body text-label-sm text-on-overdue-container"><strong>Tampered Block:</strong> Hash changes → breaks all following blocks</span>
-              </div>
-            </div>
+              <li class="flex items-stretch gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
+                </div>
+                <div class="pb-gutter-lg flex flex-col gap-0.5">
+                  <span class="font-headline text-title-md text-light-on-surface">Under Review</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 12:15 PM</span>
+                </div>
+              </li>
+
+              <li class="flex items-stretch gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
+                </div>
+                <div class="pb-gutter-lg flex flex-col gap-0.5">
+                  <span class="font-headline text-title-md text-light-on-surface">Action Taken</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 03:20 PM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <div class="flex flex-col items-center">
+                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-title-md text-light-on-surface">Resolved</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 04:10 PM</span>
+                </div>
+              </li>
+            </ol>
           </section>
 
-          <section aria-label="Ledger integrity status" class="col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-md">
-            <div class="flex items-center gap-gutter-md">
-              <div id="desktop-status-icon-wrap" class="w-14 h-14 rounded-full bg-resolved-container text-resolved flex items-center justify-center shrink-0">
-                <span id="desktop-status-icon" class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+          <!-- Right: Department Metadata, Blockchain Proof & Closure Feedback -->
+          <div class="col-span-5 flex flex-col gap-gutter-lg">
+            <section class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-title-md text-light-on-surface">Department &amp; Verification</h3>
+              <div class="rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">account_balance</span>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-sm text-light-on-surface-variant">Assigned Department</span>
+                  <span class="font-headline text-title-md text-light-on-surface">Public Works Dept.</span>
+                </div>
               </div>
-              <div class="flex flex-col gap-0.5">
-                <h2 id="desktop-status-title" class="font-headline text-headline-md text-resolved" data-design-text-token="headline-md">Chain Integrity: Valid</h2>
-                <p id="desktop-status-sub" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">4 / 4 demonstration blocks match parent hashes</p>
+              <div class="rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-headline-sm text-resolved shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+                  <div class="flex flex-col">
+                    <span class="font-body text-label-sm text-light-on-surface-variant">Blockchain Ledger Proof</span>
+                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">0x9f4e...7b2a</span>
+                  </div>
+                </div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">Immutable</span>
               </div>
-            </div>
+            </section>
 
-            <div class="flex items-center gap-gutter-sm">
-              <button id="verify-chain-btn" type="button" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified</span>
-                <span data-design-text-token="label-lg">Verify Integrity</span>
-              </button>
-              <button id="desktop-tamper-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-pending/40 bg-pending-container/50 text-on-pending-container font-body text-label-md hover:bg-pending-container transition-colors duration-state-change ease-state-change">
-                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">edit_off</span>
-                <span id="desktop-tamper-label">Simulate Edit on Block 2</span>
-              </button>
-            </div>
+            <aside id="status-confirmation-banner" aria-live="polite" class="bg-info-container/70 rounded-xl border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-on-info-container flex items-center justify-center shrink-0 shadow-sm">
+                  <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">thumb_up</span>
+                </div>
+                <p id="status-confirmation-text" class="font-body text-body-md text-on-info-container">
+                  Your complaint has been successfully resolved.
+                </p>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Thank you! Loop closed and rated 5/5.&#39;" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-secondary transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                  <span>Confirm Closure</span>
+                </button>
+                <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Reopen request flagged for Nodal Officer review.&#39;" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
+                  <span>Reopen</span>
+                </button>
+              </div>
+            </aside>
+          </div>
 
-            <div id="desktop-verify-banner" class="rounded-md bg-resolved-container/70 border border-resolved/20 p-gutter-md text-body-sm text-on-resolved-container">
-              Click <strong>Verify Integrity</strong> to audit all hashes, or <strong>Simulate Edit on Block 2</strong> to see how tampering breaks the chain.
-            </div>
-          </section>
         </div>
-
-        <!-- Visual Connected Blocks: Block 1 -> Block 2 -> Block 3 -> Block 4 -->
-        <section aria-label="Connected block chain diagram" class="flex flex-col gap-gutter-md">
-          <div class="flex items-center justify-between">
-            <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Connected Hash-Chain Diagram (Block 1 → Block 2 → Block 3 → Block 4)</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant">Simulated Demonstration Ledger</span>
-          </div>
-
-          <div id="desktop-chain-cards" class="grid grid-cols-4 gap-gutter-md"></div>
-        </section>
-
-        <!-- Immutable Hash Chain Table -->
-        <section aria-labelledby="hash-chain-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-sm overflow-hidden">
-          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex items-center justify-between">
-            <h2 id="hash-chain-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Block Hash Verification Table (Demo Data)</h2>
-            <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4 of 4 blocks shown</span>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60 text-label-md text-light-on-surface-variant">
-                  <th class="py-3 px-4 font-body">Block</th>
-                  <th class="py-3 px-4 font-body">Grievance ID</th>
-                  <th class="py-3 px-4 font-body">Timestamp</th>
-                  <th class="py-3 px-4 font-body">Previous Block Hash</th>
-                  <th class="py-3 px-4 font-body">Current Block Hash</th>
-                  <th class="py-3 px-4 font-body">Verification Status</th>
-                </tr>
-              </thead>
-              <tbody id="desktop-chain-tbody" class="divide-y divide-light-outline-variant/40 text-body-md"></tbody>
-            </table>
-          </div>
-        </section>
-
       </main>
     </div>
   </div>
 
   <script>
     (function () {
-      var blocks = [
-        { num: 'Block 1 (#101)', grievance: '#CLT-2026-1190', time: '26 Dec 2026, 10:15 AM', recHash: '4d88c31b...2x9', prevHash: '00000000...000', currHash: '7e02d11a...9p1' },
-        { num: 'Block 2 (#102)', grievance: '#CLT-2026-1198', time: '27 Dec 2026, 01:40 PM', recHash: '8a19f04c...3q7', prevHash: '7e02d11a...9p1', currHash: '9c1b4a02...4m8' },
-        { num: 'Block 3 (#103)', grievance: '#CLT-2026-1215', time: '28 Dec 2026, 11:05 AM', recHash: '2c74b81e...5v2', prevHash: '9c1b4a02...4m8', currHash: '5f92c71d...8r4' },
-        { num: 'Block 4 (#104)', grievance: '#CLT-2026-1234', time: '28 Dec 2026, 04:10 PM', recHash: '6e30d55a...1n6', prevHash: '5f92c71d...8r4', currHash: 'a3f5e8d9...7k2' }
-      ];
+      var form = document.getElementById('track-search-form');
+      var input = document.getElementById('grievance-id-input');
+      var idLabel = document.getElementById('tracked-id-label');
+      var statusBadge = document.getElementById('tracked-status-badge');
+      var bannerText = document.getElementById('status-confirmation-text');
 
-      var tampered = false;
-      var cardsEl = document.getElementById('desktop-chain-cards');
-      var tbodyEl = document.getElementById('desktop-chain-tbody');
-      var iconWrap = document.getElementById('desktop-status-icon-wrap');
-      var iconEl = document.getElementById('desktop-status-icon');
-      var titleEl = document.getElementById('desktop-status-title');
-      var subEl = document.getElementById('desktop-status-sub');
-      var bannerEl = document.getElementById('desktop-verify-banner');
-      var verifyBtn = document.getElementById('verify-chain-btn');
-      var tamperBtn = document.getElementById('desktop-tamper-btn');
-      var tamperLabel = document.getElementById('desktop-tamper-label');
-
-      function render() {
-        cardsEl.innerHTML = '';
-        tbodyEl.innerHTML = '';
-
-        blocks.forEach(function (b, idx) {
-          var isTamperOrigin = tampered && idx === 1;
-          var isBroken = tampered && idx >= 1;
-          var currHash = isTamperOrigin ? 'ff9900xx...tamper' : b.currHash;
-          var statusText = isTamperOrigin ? 'Record Altered' : (isBroken ? 'Link Broken' : 'Verified');
-          var badgeCls = isBroken ? 'bg-overdue-container text-on-overdue-container' : 'bg-resolved-container text-on-resolved-container';
-
-          var card = document.createElement('article');
-          card.className = 'bg-light-surface-container-lowest rounded-lg border p-gutter-md shadow-sm flex flex-col gap-2 ' + (isBroken ? 'border-overdue/60' : 'border-light-outline-variant/60');
-          card.innerHTML =
-            '<div class="flex items-center justify-between gap-2">' +
-              '<span class="font-headline text-title-md text-light-primary">' + b.num + '</span>' +
-              '<span class="px-2 py-0.5 rounded-full text-label-sm ' + badgeCls + '">' + statusText + '</span>' +
-            '</div>' +
-            '<div class="flex items-center justify-between text-label-sm">' +
-              '<span class="font-mono text-mono-sm text-light-secondary">' + b.grievance + '</span>' +
-              '<span class="text-light-on-surface-variant tabular-nums">' + b.time + '</span>' +
-            '</div>' +
-            '<div class="rounded bg-light-surface-container-low p-2 flex flex-col gap-1 text-label-sm">' +
-              '<div><span class="text-light-on-surface-variant">Prev:</span> <span class="font-mono text-mono-sm">' + b.prevHash + '</span></div>' +
-              '<div><span class="text-light-on-surface-variant">Curr:</span> <span class="font-mono text-mono-sm ' + (isBroken ? 'text-overdue' : 'text-resolved') + '">' + currHash + '</span></div>' +
-            '</div>';
-          cardsEl.appendChild(card);
-
-          var tr = document.createElement('tr');
-          tr.innerHTML =
-            '<td class="py-3 px-4 font-mono text-mono-sm text-light-primary tabular-nums">' + b.num + '</td>' +
-            '<td class="py-3 px-4 font-mono text-mono-sm text-light-secondary">' + b.grievance + '</td>' +
-            '<td class="py-3 px-4 text-body-sm text-light-on-surface-variant tabular-nums">' + b.time + '</td>' +
-            '<td class="py-3 px-4 font-mono text-mono-sm text-light-on-surface-variant">' + b.prevHash + '</td>' +
-            '<td class="py-3 px-4 font-mono text-mono-sm ' + (isBroken ? 'text-overdue' : 'text-resolved') + '">' + currHash + '</td>' +
-            '<td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full text-label-sm ' + badgeCls + '">' + statusText + '</span></td>';
-          tbodyEl.appendChild(tr);
+      if (form && input && idLabel) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var raw = (input.value || '').trim();
+          if (!raw) return;
+          var normalized = raw.charAt(0) === '#' ? raw.toUpperCase() : '#' + raw.toUpperCase();
+          idLabel.textContent = normalized;
+          if (statusBadge && bannerText) {
+            statusBadge.querySelector('span').textContent = 'Resolved';
+            bannerText.textContent = 'Your complaint ' + normalized + ' has been successfully resolved.';
+          }
         });
-
-        if (tampered) {
-          iconWrap.className = 'w-14 h-14 rounded-full bg-overdue-container text-overdue flex items-center justify-center shrink-0';
-          iconEl.textContent = 'gpp_bad';
-          titleEl.textContent = 'Chain Integrity: Broken';
-          titleEl.className = 'font-headline text-headline-md text-overdue';
-          subEl.textContent = 'Block 2 was modified; Blocks 3 & 4 parent hashes no longer match';
-          tamperLabel.textContent = 'Reset Demo Chain';
-        } else {
-          iconWrap.className = 'w-14 h-14 rounded-full bg-resolved-container text-resolved flex items-center justify-center shrink-0';
-          iconEl.textContent = 'verified_user';
-          titleEl.textContent = 'Chain Integrity: Valid';
-          titleEl.className = 'font-headline text-headline-md text-resolved';
-          subEl.textContent = '4 / 4 demonstration blocks match parent hashes';
-          tamperLabel.textContent = 'Simulate Edit on Block 2';
-        }
       }
-
-      verifyBtn.addEventListener('click', function () {
-        if (tampered) {
-          bannerEl.className = 'rounded-md bg-overdue-container border border-overdue/30 p-gutter-md text-body-sm text-on-overdue-container';
-          bannerEl.innerHTML = '<strong>Verification Failed:</strong> Block 2 (#102) hash changed to <span class="font-mono">ff9900xx...tamper</span>, breaking Blocks 3 and 4.';
-        } else {
-          bannerEl.className = 'rounded-md bg-resolved-container border border-resolved/30 p-gutter-md text-body-sm text-on-resolved-container';
-          bannerEl.innerHTML = '<strong>Verification Passed:</strong> All 4 demonstration blocks match their cryptographic SHA-256 parent hashes.';
-        }
-      });
-
-      tamperBtn.addEventListener('click', function () {
-        tampered = !tampered;
-        bannerEl.className = tampered
-          ? 'rounded-md bg-overdue-container/70 border border-overdue/20 p-gutter-md text-body-sm text-on-overdue-container'
-          : 'rounded-md bg-resolved-container/70 border border-resolved/20 p-gutter-md text-body-sm text-on-resolved-container';
-        bannerEl.textContent = tampered
-          ? 'Simulated edit applied to Block 2 (#102). Click Verify Integrity to inspect the failure.'
-          : 'Demo chain restored. Click Verify Integrity to confirm all hashes match.';
-        render();
-      });
-
-      render();
     })();
   </script>
 

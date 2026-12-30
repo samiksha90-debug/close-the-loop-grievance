@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard (Desktop) — Close the Loop Officer Portal</title>
+  <title>Audit Logs &amp; Settings (Desktop) — Close the Loop Admin Portal</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Persistent Desktop Officer Sidebar -->
+    <!-- Persistent Desktop Admin Sidebar -->
     <aside class="w-64 min-h-[1024px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-xl shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex items-center gap-3 pb-gutter-md border-b border-light-on-primary/20">
         <div class="w-10 h-10 rounded-md bg-light-surface-container-lowest p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -186,22 +186,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col min-w-0">
           <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
-          <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+          <span class="font-body text-label-sm text-light-primary-container">Admin Portal</span>
         </div>
       </div>
 
-      <nav aria-label="Officer portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="OfficerDashboardDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
-          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
-          <span>Grievance Management</span>
-        </a>
-        <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span>
-          <span>AI Verification</span>
+      <nav aria-label="Admin portal navigation" class="flex-1 flex flex-col gap-1.5">
+        <a href="../officer-dashboard-desktop/OfficerDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+          <span>Admin Dashboard</span>
         </a>
         <a href="../blockchain-ledger-desktop/BlockchainLedgerDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span>
@@ -211,13 +203,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
           <span>Reports &amp; Analytics</span>
         </a>
-        <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+        <a href="AuditLogsSettingsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
           <span>Audit Logs &amp; Settings</span>
         </a>
       </nav>
 
-      <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -229,230 +221,151 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Desktop Top Bar -->
       <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-xl py-gutter-md flex items-center justify-between sticky top-0 z-20">
         <div class="flex flex-col">
-          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Officer Dashboard</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Real-time grievance redressal &amp; data integrity overview</p>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Audit Logs &amp; Settings</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">User activity history and immutable verification events</p>
         </div>
 
-        <div class="flex items-center gap-gutter-md">
-          <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" aria-label="Officer notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
-            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-overdue" aria-hidden="true"></span>
-          </a>
-          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60">
-            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">AO</div>
-            <div class="flex flex-col">
-              <span class="font-body text-label-md text-light-on-surface">Admin Officer</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Central Nodal Desk</span>
-            </div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">AO</div>
+          <div class="flex flex-col">
+            <span class="font-body text-label-md text-light-on-surface">Admin Officer</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Central Nodal Desk</span>
           </div>
         </div>
       </header>
 
-      <!-- Main Dashboard Content -->
-      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-7xl w-full mx-auto">
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full mx-auto">
 
-        <!-- Civic Command Hero Banner -->
-        <section aria-label="Nodal command summary" class="rounded-xl bg-gradient-to-r from-light-primary via-light-primary to-light-secondary text-light-on-primary p-gutter-xl shadow-sm relative overflow-hidden flex items-center justify-between gap-gutter-lg">
-          <div class="flex flex-col gap-1.5 relative z-10">
-            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-light-on-primary/15 text-light-on-primary font-body text-label-sm w-fit">
-              <span class="w-2 h-2 rounded-full bg-india-green"></span>
-              <span>Live Civic Telemetry • 28 Dec 2026</span>
-            </span>
-            <h2 class="font-headline text-headline-lg text-light-on-primary" data-design-text-token="headline-lg">Central Nodal Grievance Command</h2>
-            <p class="font-body text-body-md text-light-primary-container max-w-xl">Monitor department SLAs, AI duplicate screening, and tamper-proof blockchain anchoring in real time.</p>
+        <!-- 3-Screen Sub-Navigation -->
+        <nav aria-label="Governance sections" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant/60 pb-gutter-sm">
+          <a href="AuditLogsSettingsDesktop.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+            <span>Audit Logs</span>
+          </a>
+          <a href="../system-sla-settings-desktop/SystemSLASettingsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
+            <span>System &amp; SLA Settings</span>
+          </a>
+          <a href="../role-permissions-desktop/RolePermissionsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">admin_panel_settings</span>
+            <span>Role Permissions</span>
+          </a>
+        </nav>
+
+        <!-- Audit Logs Feed -->
+        <section aria-labelledby="audit-feed-heading" class="flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md flex-wrap">
+            <h2 id="audit-feed-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">User Activity &amp; Verification History</h2>
+            <div class="flex items-center gap-3 flex-wrap">
+              <div role="group" aria-label="Filter by actor role" class="inline-flex items-center gap-1 bg-light-surface-container p-1 rounded-lg">
+                <button type="button" data-role-filter="all" aria-pressed="true" class="role-filter-btn px-3 py-1 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm">All</button>
+                <button type="button" data-role-filter="officer" aria-pressed="false" class="role-filter-btn px-3 py-1 rounded-md text-light-on-surface-variant font-body text-label-sm">Officer</button>
+                <button type="button" data-role-filter="admin" aria-pressed="false" class="role-filter-btn px-3 py-1 rounded-md text-light-on-surface-variant font-body text-label-sm">Admin</button>
+                <button type="button" data-role-filter="system" aria-pressed="false" class="role-filter-btn px-3 py-1 rounded-md text-light-on-surface-variant font-body text-label-sm">System</button>
+              </div>
+              <div class="relative w-64">
+                <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="audit-search" type="search" placeholder="Filter logs..." aria-label="Filter audit logs" class="w-full pl-9 pr-3 py-1.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-secondary">
+              </div>
+            </div>
           </div>
-          <div class="flex items-center gap-gutter-md shrink-0 relative z-10">
-            <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-md hover:bg-light-primary-container transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">priority_high</span>
-              <span>Escalate Overdue (72)</span>
-            </a>
-            <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-on-primary/15 border border-light-on-primary/30 text-light-on-primary font-body text-label-md hover:bg-light-on-primary/25 transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span>
-              <span>Run AI Audit</span>
-            </a>
-          </div>
-          <div class="absolute bottom-0 left-0 right-0 h-1 grid grid-cols-3" aria-hidden="true">
-            <div class="bg-saffron-accent"></div>
-            <div class="bg-light-surface-container-lowest"></div>
-            <div class="bg-india-green"></div>
-          </div>
-        </section>
 
-        <!-- 4-Column KPI Grid -->
-        <section aria-label="Portal grievance KPIs" class="grid grid-cols-4 gap-gutter-lg items-stretch">
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-full bg-info-container text-on-info-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">campaign</span>
-            </div>
-            <div class="flex flex-col min-w-0">
-              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1,248</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Total Grievances</span>
-              <span class="font-body text-label-sm text-light-secondary tabular-nums">+4.2% this week</span>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-full bg-resolved-container text-on-resolved-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
-            </div>
-            <div class="flex flex-col min-w-0">
-              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">892</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Resolved</span>
-              <span class="font-body text-label-sm text-resolved tabular-nums">71.5% closed</span>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-full bg-pending-container text-on-pending-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">schedule</span>
-            </div>
-            <div class="flex flex-col min-w-0">
-              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">356</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Pending</span>
-              <span class="font-body text-label-sm text-pending tabular-nums">Avg SLA 22h left</span>
-            </div>
-          </article>
-
-          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-            <div class="w-12 h-12 rounded-full bg-overdue-container text-on-overdue-container flex items-center justify-center shrink-0">
-              <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">warning</span>
-            </div>
-            <div class="flex flex-col min-w-0">
-              <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">72</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Overdue</span>
-              <span class="font-body text-label-sm text-overdue tabular-nums">Escalation active</span>
-            </div>
-          </article>
-        </section>
-
-        <!-- Two-Column Analytics & Critical Alerts -->
-        <div class="grid grid-cols-12 gap-gutter-lg items-stretch">
-
-          <!-- Department-wise Overview (7 cols) -->
-          <section aria-labelledby="dept-overview-heading" class="col-span-7 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col justify-between gap-gutter-lg">
-            <div class="flex items-center justify-between">
-              <h2 id="dept-overview-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Department-wise Overview</h2>
-              <a href="../reports-analytics-desktop/ReportsAnalyticsDesktop.html" class="font-body text-label-md text-light-secondary hover:underline">View Full Analytics →</a>
-            </div>
-
-            <div class="flex items-center justify-around gap-gutter-xl">
-              <div class="relative w-40 h-40 shrink-0 flex items-center justify-center">
-                <svg viewBox="0 0 120 120" class="w-full h-full" role="img" aria-label="Department grievance share donut chart">
-                  <circle cx="60" cy="60" r="44" fill="none" stroke="#E0E3E7" stroke-width="18"></circle>
-                  <circle cx="60" cy="60" r="44" fill="none" stroke="#0058BB" stroke-width="18" stroke-dasharray="96.8 276.5" stroke-dashoffset="0" transform="rotate(-90 60 60)"></circle>
-                  <circle cx="60" cy="60" r="44" fill="none" stroke="#15803D" stroke-width="18" stroke-dasharray="82.9 276.5" stroke-dashoffset="-96.8" transform="rotate(-90 60 60)"></circle>
-                  <circle cx="60" cy="60" r="44" fill="none" stroke="#C2410C" stroke-width="18" stroke-dasharray="55.3 276.5" stroke-dashoffset="-179.7" transform="rotate(-90 60 60)"></circle>
-                  <circle cx="60" cy="60" r="44" fill="none" stroke="#0D2B5B" stroke-width="18" stroke-dasharray="41.5 276.5" stroke-dashoffset="-235" transform="rotate(-90 60 60)"></circle>
-                </svg>
-                <div class="absolute flex flex-col items-center">
-                  <span class="font-headline text-headline-md text-light-on-surface tabular-nums">1,248</span>
-                  <span class="font-body text-label-sm text-light-on-surface-variant">Active</span>
+          <div id="audit-log-list" class="grid grid-cols-1 gap-gutter-md">
+            <article data-role="officer" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="audit-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-resolved-container text-on-resolved-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Blockchain Hash Anchored</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">Block #1248</span>
                 </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Officer A. Verma anchored <span class="font-mono text-mono-sm text-light-primary">#CLT20261234</span> from Central Nodal Desk</p>
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">28 Dec 2026 • 04:10 PM • IP 10.24.18.92</span>
               </div>
+            </article>
 
-              <ul class="flex-1 max-w-xs flex flex-col gap-3">
-                <li class="flex items-center justify-between text-body-md">
-                  <span class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-light-secondary"></span><span>Public Works</span></span>
-                  <span class="font-body text-label-lg tabular-nums">35%</span>
-                </li>
-                <li class="flex items-center justify-between text-body-md">
-                  <span class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-resolved"></span><span>Health</span></span>
-                  <span class="font-body text-label-lg tabular-nums">30%</span>
-                </li>
-                <li class="flex items-center justify-between text-body-md">
-                  <span class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-pending"></span><span>Education</span></span>
-                  <span class="font-body text-label-lg tabular-nums">20%</span>
-                </li>
-                <li class="flex items-center justify-between text-body-md">
-                  <span class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-light-primary"></span><span>Others</span></span>
-                  <span class="font-body text-label-lg tabular-nums">15%</span>
-                </li>
-              </ul>
-            </div>
-          </section>
-
-          <!-- Critical Alerts & Integrity Status (5 cols) -->
-          <section aria-labelledby="critical-alerts-heading" class="col-span-5 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
-            <h2 id="critical-alerts-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Critical Alerts &amp; Integrity</h2>
-
-            <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="bg-overdue-container/70 rounded-lg border border-overdue/20 p-gutter-md flex items-center gap-gutter-md hover:bg-overdue-container transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-headline-md text-on-overdue-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">error</span>
+            <article data-role="system" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="audit-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-info-container text-on-info-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span>
+              </div>
               <div class="flex-1 min-w-0">
-                <p class="font-headline text-title-md text-on-overdue-container">72 Overdue SLA Grievances</p>
-                <p class="font-body text-body-sm text-on-overdue-container/90">Requires immediate department escalation.</p>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface">AI Verification Completed</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-sm tabular-nums">98.7%</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">Automated duplicate &amp; anomaly scan passed across 1,248 records</p>
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">28 Dec 2026 • 02:30 PM • System Cron</span>
               </div>
-              <span class="material-symbols-outlined text-headline-sm text-on-overdue-container" aria-hidden="true">chevron_right</span>
-            </a>
+            </article>
 
-            <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="bg-info-container/70 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-info-container transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-headline-md text-on-info-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
+            <article data-role="admin" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="audit-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-pending-container text-on-pending-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">manage_accounts</span>
+              </div>
               <div class="flex-1 min-w-0">
-                <p class="font-headline text-title-md text-on-info-container">Data Verified (98.7% Quality)</p>
-                <p class="font-body text-body-sm text-on-info-container/90">No suspicious or duplicate records detected.</p>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Role Permission Updated</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm">RBAC</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant">District Nodal Officer granted ledger audit read access</p>
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">28 Dec 2026 • 11:05 AM • Admin Officer</span>
               </div>
-              <span class="material-symbols-outlined text-headline-sm text-on-info-container" aria-hidden="true">chevron_right</span>
-            </a>
+            </article>
 
-            <a href="../blockchain-ledger-desktop/BlockchainLedgerDesktop.html" class="bg-resolved-container/70 rounded-lg border border-resolved/20 p-gutter-md flex items-center gap-gutter-md hover:bg-resolved-container transition-colors duration-state-change ease-state-change">
-              <span class="material-symbols-outlined text-headline-md text-on-resolved-container shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">link</span>
+            <article data-role="system" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="audit-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-start gap-gutter-md">
+              <div class="w-10 h-10 rounded-full bg-overdue-container text-on-overdue-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notification_important</span>
+              </div>
               <div class="flex-1 min-w-0">
-                <p class="font-headline text-title-md text-on-resolved-container">Blockchain Ledger Untampered</p>
-                <p class="font-body text-body-sm text-on-resolved-container/90">Latest hash a3f5e8d9...7k2 verified.</p>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-headline text-title-md text-light-on-surface">SLA Breach Escalation Triggered</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-overdue-container text-on-overdue-container font-body text-label-sm">Auto-Escalated</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-surface-variant"><span class="font-mono text-mono-sm text-light-primary">#CLT20261232</span> escalated to Education Dept. Head</p>
+                <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums">28 Dec 2026 • 09:15 AM • SLA Watchdog</span>
               </div>
-              <span class="material-symbols-outlined text-headline-sm text-on-resolved-container" aria-hidden="true">chevron_right</span>
-            </a>
-          </section>
-
-        </div>
-
-        <!-- Priority Escalation Queue -->
-        <section aria-labelledby="priority-queue-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-sm overflow-hidden">
-          <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex items-center justify-between">
-            <h2 id="priority-queue-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Priority SLA Queue</h2>
-            <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="font-body text-label-md text-light-secondary hover:underline">Manage All Grievances →</a>
-          </div>
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="bg-light-surface-container-low border-b border-light-outline-variant/60 text-label-md text-light-on-surface-variant">
-                  <th class="py-3 px-4 font-body">ID</th>
-                  <th class="py-3 px-4 font-body">Complaint Summary</th>
-                  <th class="py-3 px-4 font-body">Department</th>
-                  <th class="py-3 px-4 font-body">SLA Window</th>
-                  <th class="py-3 px-4 font-body">Status</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-light-outline-variant/40 text-body-md">
-                <tr class="hover:bg-light-surface-container-low/60">
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-primary">#CLT20261232</td>
-                  <td class="py-3 px-4">School infrastructure roof repair and drinking water filtration issue</td>
-                  <td class="py-3 px-4">Education</td>
-                  <td class="py-3 px-4 text-overdue tabular-nums">Overdue by 6h</td>
-                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-overdue-container text-on-overdue-container text-label-sm">Overdue</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low/60">
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-primary">#CLT20261234</td>
-                  <td class="py-3 px-4">Need better medical facilities and diagnostic stock at Ward 12 clinic</td>
-                  <td class="py-3 px-4">Health Department</td>
-                  <td class="py-3 px-4 text-pending tabular-nums">14h remaining</td>
-                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container text-label-sm">Pending</span></td>
-                </tr>
-                <tr class="hover:bg-light-surface-container-low/60">
-                  <td class="py-3 px-4 font-mono text-mono-sm text-light-primary">#CLT20261233</td>
-                  <td class="py-3 px-4">Road construction delay and pothole resurfacing near Sector 4 junction</td>
-                  <td class="py-3 px-4">Public Works</td>
-                  <td class="py-3 px-4 text-resolved tabular-nums">Closed in 36h</td>
-                  <td class="py-3 px-4"><span class="px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container text-label-sm">Resolved</span></td>
-                </tr>
-              </tbody>
-            </table>
+            </article>
           </div>
         </section>
 
       </main>
     </div>
-
   </div>
+  <script>
+    (function () {
+      const searchInput = document.getElementById('audit-search');
+      const filterButtons = document.querySelectorAll('.role-filter-btn');
+      const cards = document.querySelectorAll('.audit-card');
+      let activeRole = 'all';
+
+      function applyFilters() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        cards.forEach((card) => {
+          const matchesRole = activeRole === 'all' || card.dataset.role === activeRole;
+          const matchesText = !q || card.textContent.toLowerCase().includes(q);
+          card.hidden = !(matchesRole && matchesText);
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeRole = btn.dataset.roleFilter;
+          filterButtons.forEach((b) => {
+            const isSel = b === btn;
+            b.setAttribute('aria-pressed', String(isSel));
+            b.className = isSel
+              ? 'role-filter-btn px-3 py-1 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-sm shadow-sm'
+              : 'role-filter-btn px-3 py-1 rounded-md text-light-on-surface-variant font-body text-label-sm';
+          });
+          applyFilters();
+        });
+      });
+
+      searchInput.addEventListener('input', applyFilters);
+    })();
+  </script>
 
 
 </body></html>

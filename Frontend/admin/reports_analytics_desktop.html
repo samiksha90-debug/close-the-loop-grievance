@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reports &amp; Analytics (Desktop) — Close the Loop Officer Portal</title>
+  <title>Reports &amp; Analytics (Desktop) — Close the Loop Admin Portal</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Persistent Desktop Officer Sidebar -->
+    <!-- Persistent Desktop Admin Sidebar -->
     <aside class="w-64 min-h-[1024px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-xl shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex items-center gap-3 pb-gutter-md border-b border-light-on-primary/20">
         <div class="w-10 h-10 rounded-md bg-light-surface-container-lowest p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -186,22 +186,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col min-w-0">
           <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
-          <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+          <span class="font-body text-label-sm text-light-primary-container">Admin Portal</span>
         </div>
       </div>
 
-      <nav aria-label="Officer portal navigation" class="flex-1 flex flex-col gap-1.5">
+      <nav aria-label="Admin portal navigation" class="flex-1 flex flex-col gap-1.5">
         <a href="../officer-dashboard-desktop/OfficerDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
-          <span>Dashboard</span>
-        </a>
-        <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
-          <span>Grievance Management</span>
-        </a>
-        <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span>
-          <span>AI Verification</span>
+          <span>Admin Dashboard</span>
         </a>
         <a href="../blockchain-ledger-desktop/BlockchainLedgerDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span>
@@ -217,7 +209,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </a>
       </nav>
 
-      <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -431,7 +423,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section aria-labelledby="ai-insights-heading" class="col-span-4 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col justify-between gap-gutter-md">
             <div class="flex items-center justify-between">
               <h2 id="ai-insights-heading" class="font-headline text-title-lg text-light-on-surface truncate">AI Verification Insights</h2>
-              <a href="../ai-data-verification-desktop/AIDataVerificationDesktop.html" class="font-body text-label-md text-light-secondary hover:underline">Open AI Desk</a>
+              <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" class="font-body text-label-md text-light-secondary hover:underline">Audit Logs</a>
             </div>
             <div class="grid grid-cols-2 gap-gutter-sm">
               <div class="rounded-md bg-light-surface-container-low p-3 flex flex-col gap-0.5">

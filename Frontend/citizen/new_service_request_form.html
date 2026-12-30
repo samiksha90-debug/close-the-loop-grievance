@@ -1,0 +1,359 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Service Request Form — Close the Loop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'resolved': '#15803D',
+        'on-resolved': '#FFFFFF',
+        'resolved-container': '#DCFCE7',
+        'on-resolved-container': '#166534',
+        'pending': '#C2410C',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#FFEDD5',
+        'on-pending-container': '#9A3412',
+        'overdue': '#B91C1C',
+        'on-overdue': '#FFFFFF',
+        'overdue-container': '#FEE2E2',
+        'on-overdue-container': '#991B1B',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E40AF',
+        'saffron-accent': '#FF9933',
+        'india-green': '#138808',
+        'light-primary': '#0D2B5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A42',
+        'light-secondary': '#0058BB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBEAFE',
+        'light-on-secondary-container': '#002E68',
+        'light-tertiary': '#15803D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#DCFCE7',
+        'light-on-tertiary-container': '#00210A',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F4F7FB',
+        'light-on-background': '#181C1F',
+        'light-surface': '#F4F7FB',
+        'light-surface-dim': '#D7DADE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F8',
+        'light-surface-container': '#EBEEF2',
+        'light-surface-container-high': '#E5E8EC',
+        'light-surface-container-highest': '#E0E3E7',
+        'light-on-surface': '#181C1F',
+        'light-surface-variant': '#E0E2ED',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#747780',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3134',
+        'light-inverse-on-surface': '#EEF1F5',
+        'light-inverse-primary': '#AEC6FF',
+        'light-shadow': '#0D2B5B',
+        'light-scrim': '#000000',
+        'dark-primary': '#AEC6FF',
+        'dark-on-primary': '#122F5F',
+        'dark-primary-container': '#0D2B5B',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#ADC7FF',
+        'dark-on-secondary': '#002E68',
+        'dark-secondary-container': '#026BE0',
+        'dark-on-secondary-container': '#F2F4FF',
+        'dark-tertiary': '#79DB8D',
+        'dark-on-tertiary': '#003916',
+        'dark-tertiary-container': '#003514',
+        'dark-on-tertiary-container': '#C5FFCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E7',
+        'dark-surface': '#101417',
+        'dark-surface-dim': '#101417',
+        'dark-surface-bright': '#363A3D',
+        'dark-surface-container-lowest': '#0B0F12',
+        'dark-surface-container-low': '#181C1F',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262A2E',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E7',
+        'dark-surface-variant': '#44474F',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E909A',
+        'dark-outline-variant': '#44474F',
+        'dark-inverse-surface': '#E0E3E7',
+        'dark-inverse-on-surface': '#2D3134',
+        'dark-inverse-primary': '#455E90',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
+      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Citizen Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+        <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">File a Grievance</h1>
+
+      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Citizen Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+        <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+      </a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <!-- 3-Step Progress Stepper -->
+      <nav aria-label="Grievance submission steps" class="px-gutter-sm">
+        <ol class="flex items-start justify-between">
+          <!-- Step 1: Details (Active) -->
+          <li class="flex flex-col items-center gap-1.5" aria-current="step">
+            <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg flex items-center justify-center tabular-nums shadow-sm">
+              1
+            </span>
+            <span class="font-body text-label-md text-light-primary" data-design-text-token="label-md">Details</span>
+          </li>
+
+          <li class="flex-1 pt-4 px-gutter-sm" aria-hidden="true">
+            <div class="h-0.5 w-full bg-light-outline-variant/70"></div>
+          </li>
+
+          <!-- Step 2: Upload -->
+          <li class="flex flex-col items-center gap-1.5">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg flex items-center justify-center tabular-nums">
+              2
+            </span>
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Upload</span>
+          </li>
+
+          <li class="flex-1 pt-4 px-gutter-sm" aria-hidden="true">
+            <div class="h-0.5 w-full bg-light-outline-variant/70"></div>
+          </li>
+
+          <!-- Step 3: Review -->
+          <li class="flex flex-col items-center gap-1.5">
+            <span class="w-8 h-8 rounded-full bg-light-surface-container-high text-light-on-surface-variant font-headline text-label-lg flex items-center justify-center tabular-nums">
+              3
+            </span>
+            <span class="font-body text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Review</span>
+          </li>
+        </ol>
+      </nav>
+
+      <!-- Service Request Form -->
+      <form id="file-grievance-form" class="flex flex-col gap-gutter-lg" novalidate>
+
+        <!-- Complaint Title -->
+        <div class="flex flex-col gap-1.5">
+          <label for="complaint-title-input" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Complaint Title <span class="text-overdue" aria-hidden="true">*</span>
+          </label>
+          <input id="complaint-title-input" name="title" type="text" required placeholder="e.g., Streetlight outage near Sector 12 intersection" class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-secondary focus:border-light-secondary">
+        </div>
+
+        <!-- Select Department -->
+        <div class="flex flex-col gap-1.5">
+          <label for="department-select" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Select Department <span class="text-overdue" aria-hidden="true">*</span>
+          </label>
+          <select id="department-select" name="department" required class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-secondary focus:border-light-secondary">
+            <option value="pwd" selected>Public Works Department</option>
+            <option value="health">Health Department</option>
+            <option value="education">Education Department</option>
+            <option value="water">Water &amp; Sanitation</option>
+            <option value="power">Electricity &amp; Streetlights</option>
+          </select>
+        </div>
+
+        <!-- Grievance Category -->
+        <div class="flex flex-col gap-1.5">
+          <label for="category-select" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Grievance Category <span class="text-overdue" aria-hidden="true">*</span>
+          </label>
+          <select id="category-select" name="category" required class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md focus:outline-none focus:ring-2 focus:ring-light-secondary focus:border-light-secondary">
+            <option value selected>Select Category</option>
+            <option value="roads">Road Construction Delay</option>
+            <option value="streetlights">Streetlight Maintenance</option>
+            <option value="drainage">Drainage &amp; Waterlogging</option>
+            <option value="civic-infra">Public Infrastructure Repair</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div class="flex flex-col gap-1.5">
+          <label for="description-input" class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Description <span class="text-overdue" aria-hidden="true">*</span>
+          </label>
+          <textarea id="description-input" name="description" rows="4" required placeholder="Describe your issue in detail..." class="w-full px-3.5 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-secondary focus:border-light-secondary resize-y"></textarea>
+        </div>
+
+        <!-- AI Smart Pre-Check Card -->
+        <section aria-label="AI Smart Pre-Check" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+          <div class="flex items-start gap-gutter-sm min-w-0">
+            <span class="material-symbols-outlined text-headline-md text-light-secondary shrink-0 mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <div class="flex flex-col gap-0.5 min-w-0">
+              <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">AI Smart Pre-Check</span>
+              <span id="ai-precheck-status" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">
+                No duplicate found • Est. SLA: 48 hrs
+              </span>
+            </div>
+          </div>
+          <span data-component-id="badge-status-resolved" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm shrink-0">
+            <span data-design-text-token="label-sm">Verified</span>
+          </span>
+        </section>
+
+        <!-- Supporting Documents Dropzone -->
+        <div class="flex flex-col gap-1.5">
+          <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">
+            Supporting Documents
+          </span>
+          <label for="supporting-docs" class="rounded-lg border-2 border-dashed border-light-secondary/40 bg-info-container/40 p-gutter-xl flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer transition-colors duration-state-change ease-state-change hover:bg-info-container/70 focus-within:ring-2 focus-within:ring-light-secondary">
+            <input id="supporting-docs" type="file" accept=".pdf,.jpg,.jpeg,.png" class="sr-only">
+            <span class="material-symbols-outlined text-display-md text-light-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">cloud_upload</span>
+            <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">
+              Upload Supporting Documents
+            </span>
+            <span id="upload-helper-text" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+              (PDF, JPG, PNG) • Max size: 5MB
+            </span>
+          </label>
+        </div>
+
+        <!-- Inline Confirmation Banner (hidden until submitted) -->
+        <div id="submit-feedback" hidden role="status" aria-live="polite" class="bg-resolved-container text-on-resolved-container rounded-lg p-gutter-md flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-headline-sm shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+          <span class="font-body text-body-sm" data-design-text-token="body-sm">
+            Grievance <span class="font-mono text-mono-sm">#CLT20261239</span> submitted to Public Works Department.
+          </span>
+        </div>
+
+        <!-- Primary Submit Action -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus-visible:ring-offset-2 active:opacity-90 shadow-sm">
+          <span data-design-text-token="label-lg">Submit Grievance</span>
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('supporting-docs');
+      var helperText = document.getElementById('upload-helper-text');
+      var form = document.getElementById('file-grievance-form');
+      var feedback = document.getElementById('submit-feedback');
+
+      if (fileInput && helperText) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files.length > 0) {
+            helperText.textContent = 'Selected: ' + fileInput.files[0].name;
+          }
+        });
+      }
+
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          feedback.hidden = false;
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

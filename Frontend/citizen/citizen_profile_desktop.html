@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Service Request Status Tracker (Desktop) — Close the Loop</title>
+  <title>Citizen Profile (Desktop) — Close the Loop</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -199,8 +199,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
           <span>File Grievance</span>
         </a>
-        <a href="TrackGrievanceDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
-          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">search</span>
+        <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
           <span>Track Grievance</span>
         </a>
         <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
@@ -210,8 +210,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </span>
           <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">2</span>
         </a>
-        <a href="../citizen-profile-desktop/CitizenProfileDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+        <a href="CitizenProfileDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
           <span>My Profile</span>
         </a>
       </nav>
@@ -232,184 +232,114 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
           </a>
           <div class="flex flex-col">
-            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Track Grievance</h1>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verify live resolution milestones and blockchain record integrity</p>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">My Profile</h1>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verified citizen identity, email OTP security, and portal shortcuts</p>
           </div>
         </div>
-
-        <a href="../citizen-profile-desktop/CitizenProfileDesktop.html" class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60 hover:opacity-90">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrsqIfyKgpoxzfrX6J-T40k9Ih8hMwRS6NK-9eCM10TD757mgekP60QXCq9GGiz1-EOJWQLmTHBM6YFo6WAzhzwkSopqp-C6tALGdquiMG-Pss5MFnVRX8C2vzZhABKR_MG3QIgizBLfD5KNp07HckskWyPOo3fedFbGwZSoTkPvrQvvBB7CKJIs0LLqkpwNb7Hdq8ZZ96aBG15YCl7iC_8Ja9mO0IB2nesRPPBko6LweHCY5C8A-MLw" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover border border-light-primary-container">
-          <div class="flex flex-col">
-            <span class="font-body text-label-md text-light-on-surface">Aarav Sharma</span>
-            <span class="font-body text-label-sm text-light-on-surface-variant">Ward 14 • #CTZ-8492</span>
-          </div>
-        </a>
       </header>
 
       <!-- Main Content -->
       <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full mx-auto">
 
-        <!-- Search Grievance Form -->
-        <form id="track-search-form" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md" role="search" aria-label="Search service request by ID">
-          <div class="relative flex-1 min-w-0">
-            <span class="material-symbols-outlined text-headline-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
-            <input id="grievance-id-input" type="text" value="#CLT20261234" placeholder="Enter Grievance ID (e.g. #CLT20261234)" aria-label="Grievance ID" class="w-full pl-11 pr-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary focus:ring-2 focus:ring-light-secondary">
-          </div>
-          <button type="submit" class="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg transition-colors hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary shrink-0">
-            <span>Search</span>
-          </button>
-        </form>
-
-        <!-- 2-Column Tracker Layout -->
-        <div class="grid grid-cols-12 gap-gutter-xl items-start">
-
-          <!-- Left: Status Timeline Card -->
-          <section aria-labelledby="tracker-grievance-title" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-xl">
-            <div class="flex items-start justify-between gap-gutter-md pb-gutter-md border-b border-light-outline-variant/40">
-              <div class="flex items-start gap-gutter-md">
-                <div class="w-11 h-11 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
-                  <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check</span>
-                </div>
-                <div class="flex flex-col gap-1">
-                  <h2 id="tracker-grievance-title" class="font-headline text-headline-sm text-light-on-surface">
-                    Grievance <span id="tracked-id-label" class="font-mono text-mono-sm text-light-primary">#CLT20261234</span>
-                  </h2>
-                  <span id="tracked-status-badge" role="status" class="inline-flex items-center px-3 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm w-fit">
-                    <span>Resolved</span>
-                  </span>
-                </div>
+        <!-- Identity Card + Activity Summary -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
+          <section aria-label="Citizen identity" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex items-center gap-gutter-lg">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUlE6KZ8sprfpRsg7eKtjXOtZCkSzN5-fmfmXKqn_HwBAFF0yiG49BQCfTyXvbG-5CHqwlkE3E2Ca3deFy2Tj23PkaSZ-FCAmkkrMq9NDtsbyDtVPs5Nqj_WsY03uXkHtJ61R_AlY0XH-7OfoQvR7fVaL0HvHtdUs5kkBnaHek29jKlxlf4qyD5FhitMzMSnVOHhFruIpIqln4k0I6quIHspk66HqrXXtFvjLaDlRnrDfBHE44PlZCw" alt="Aarav Sharma" class="w-20 h-20 rounded-full object-cover border-2 border-light-primary-container shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-headline text-headline-md text-light-on-surface">Aarav Sharma</h2>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">
+                  <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                  <span>Verified</span>
+                </span>
               </div>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">SLA: 48h</span>
+              <p class="font-mono text-mono-sm text-light-primary">aarav.sharma@mygov.in</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Ward 14, New Delhi • Citizen ID #CTZ-8492</p>
             </div>
-
-            <!-- Vertical Progress Timeline -->
-            <ol id="status-timeline" aria-label="Service request progress timeline" class="flex flex-col">
-              <li class="flex items-stretch gap-gutter-md">
-                <div class="flex flex-col items-center">
-                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </div>
-                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
-                </div>
-                <div class="pb-gutter-lg flex flex-col gap-0.5">
-                  <span class="font-headline text-title-md text-light-on-surface">Submitted</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 10:30 AM</span>
-                </div>
-              </li>
-
-              <li class="flex items-stretch gap-gutter-md">
-                <div class="flex flex-col items-center">
-                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </div>
-                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
-                </div>
-                <div class="pb-gutter-lg flex flex-col gap-0.5">
-                  <span class="font-headline text-title-md text-light-on-surface">Under Review</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 12:15 PM</span>
-                </div>
-              </li>
-
-              <li class="flex items-stretch gap-gutter-md">
-                <div class="flex flex-col items-center">
-                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </div>
-                  <div class="w-0.5 flex-1 bg-resolved min-h-8 my-1" aria-hidden="true"></div>
-                </div>
-                <div class="pb-gutter-lg flex flex-col gap-0.5">
-                  <span class="font-headline text-title-md text-light-on-surface">Action Taken</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 03:20 PM</span>
-                </div>
-              </li>
-
-              <li class="flex items-start gap-gutter-md">
-                <div class="flex flex-col items-center">
-                  <div class="w-7 h-7 rounded-full bg-resolved text-on-resolved flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
-                  </div>
-                </div>
-                <div class="flex flex-col gap-0.5">
-                  <span class="font-headline text-title-md text-light-on-surface">Resolved</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Dec 28, 2026 • 04:10 PM</span>
-                </div>
-              </li>
-            </ol>
           </section>
 
-          <!-- Right: Department Metadata, Blockchain Proof & Closure Feedback -->
-          <div class="col-span-5 flex flex-col gap-gutter-lg">
-            <section class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
-              <h3 class="font-headline text-title-md text-light-on-surface">Department &amp; Verification</h3>
-              <div class="rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-headline-sm text-light-primary shrink-0" aria-hidden="true">account_balance</span>
-                <div class="flex flex-col">
-                  <span class="font-body text-label-sm text-light-on-surface-variant">Assigned Department</span>
-                  <span class="font-headline text-title-md text-light-on-surface">Public Works Dept.</span>
-                </div>
-              </div>
-              <div class="rounded-md bg-light-surface-container-low px-gutter-md py-gutter-sm flex items-center justify-between gap-gutter-sm">
-                <div class="flex items-center gap-gutter-sm">
-                  <span class="material-symbols-outlined text-headline-sm text-resolved shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified_user</span>
-                  <div class="flex flex-col">
-                    <span class="font-body text-label-sm text-light-on-surface-variant">Blockchain Ledger Proof</span>
-                    <span class="font-mono text-mono-sm text-light-primary tabular-nums">0x9f4e...7b2a</span>
-                  </div>
-                </div>
-                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">Immutable</span>
-              </div>
-            </section>
-
-            <aside id="status-confirmation-banner" aria-live="polite" class="bg-info-container/70 rounded-xl border border-light-outline-variant/50 p-gutter-lg flex flex-col gap-gutter-md">
-              <div class="flex items-center gap-gutter-md">
-                <div class="w-10 h-10 rounded-full bg-light-surface-container-lowest text-on-info-container flex items-center justify-center shrink-0 shadow-sm">
-                  <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">thumb_up</span>
-                </div>
-                <p id="status-confirmation-text" class="font-body text-body-md text-on-info-container">
-                  Your complaint has been successfully resolved.
-                </p>
-              </div>
-              <div class="flex items-center gap-gutter-sm">
-                <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Thank you! Loop closed and rated 5/5.&#39;" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-md hover:bg-light-secondary transition-colors">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
-                  <span>Confirm Closure</span>
-                </button>
-                <button type="button" onclick="document.getElementById(&#39;status-confirmation-text&#39;).textContent=&#39;Reopen request flagged for Nodal Officer review.&#39;" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-body text-label-md hover:bg-light-surface-container transition-colors">
-                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">replay</span>
-                  <span>Reopen</span>
-                </button>
-              </div>
-            </aside>
-          </div>
-
+          <section aria-label="Grievance activity summary" class="col-span-5 grid grid-cols-3 gap-gutter-md">
+            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
+              <span class="font-headline text-headline-lg text-light-primary tabular-nums">12</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Filed</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
+              <span class="font-headline text-headline-lg text-resolved tabular-nums">10</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">Resolved</span>
+            </div>
+            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
+              <span class="font-headline text-headline-lg text-pending tabular-nums">2</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant">In Progress</span>
+            </div>
+          </section>
         </div>
+
+        <!-- Account Security + Quick Portal Links -->
+        <div class="grid grid-cols-12 gap-gutter-xl items-start">
+          <section aria-label="Account and security settings" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-md text-light-on-surface">Account &amp; Security</h3>
+
+            <div class="flex items-center justify-between gap-2 py-2.5 border-b border-light-outline-variant/40">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">mail</span>
+                <div class="flex flex-col min-w-0">
+                  <span class="font-body text-label-md text-light-on-surface">Login &amp; OTP Email</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant">aarav.sharma@mygov.in</span>
+                </div>
+              </div>
+              <span class="font-body text-label-sm text-resolved shrink-0">Primary</span>
+            </div>
+
+            <label class="flex items-center justify-between gap-3 py-1.5 cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">mark_email_read</span>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-light-on-surface">Email OTP on Login</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Require 6-digit email code</span>
+                </div>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+            </label>
+
+            <label class="flex items-center justify-between gap-3 py-1.5 cursor-pointer">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">notifications_active</span>
+                <div class="flex flex-col">
+                  <span class="font-body text-label-md text-light-on-surface">Status Email Alerts</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Notify on officer updates</span>
+                </div>
+              </div>
+              <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
+            </label>
+          </section>
+
+          <section aria-label="Portal shortcuts" class="col-span-5 flex flex-col gap-gutter-md">
+            <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors shadow-sm">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">add_circle</span>
+                <span class="font-body text-label-lg text-light-on-surface">File New Grievance</span>
+              </span>
+              <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors shadow-sm">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">track_changes</span>
+                <span class="font-body text-label-lg text-light-on-surface">Track My Grievances</span>
+              </span>
+              <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+            </a>
+
+            <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-overdue/40 bg-overdue-container/40 text-overdue font-body text-label-lg hover:bg-overdue-container transition-colors">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+              <span>Logout</span>
+            </a>
+          </section>
+        </div>
+
       </main>
     </div>
   </div>
-
-  <script>
-    (function () {
-      var form = document.getElementById('track-search-form');
-      var input = document.getElementById('grievance-id-input');
-      var idLabel = document.getElementById('tracked-id-label');
-      var statusBadge = document.getElementById('tracked-status-badge');
-      var bannerText = document.getElementById('status-confirmation-text');
-
-      if (form && input && idLabel) {
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var raw = (input.value || '').trim();
-          if (!raw) return;
-          var normalized = raw.charAt(0) === '#' ? raw.toUpperCase() : '#' + raw.toUpperCase();
-          idLabel.textContent = normalized;
-          if (statusBadge && bannerText) {
-            statusBadge.querySelector('span').textContent = 'Resolved';
-            bannerText.textContent = 'Your complaint ' + normalized + ' has been successfully resolved.';
-          }
-        });
-      }
-    })();
-  </script>
 
 
 </body></html>

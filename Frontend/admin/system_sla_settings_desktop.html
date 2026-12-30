@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Citizen Profile (Desktop) — Close the Loop</title>
+  <title>System &amp; SLA Settings (Desktop) — Close the Loop Admin Portal</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -178,7 +178,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
-    <!-- Persistent Desktop Citizen Sidebar -->
+    <!-- Persistent Desktop Admin Sidebar -->
     <aside class="w-64 min-h-[1024px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-xl shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
       <div class="flex items-center gap-3 pb-gutter-md border-b border-light-on-primary/20">
         <div class="w-10 h-10 rounded-md bg-light-surface-container-lowest p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
@@ -186,33 +186,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="flex flex-col min-w-0">
           <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
-          <span class="font-body text-label-sm text-light-primary-container">Citizen Portal</span>
+          <span class="font-body text-label-sm text-light-primary-container">Admin Portal</span>
         </div>
       </div>
 
-      <nav aria-label="Citizen portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span>
-          <span>Home Dashboard</span>
+      <nav aria-label="Admin portal navigation" class="flex-1 flex flex-col gap-1.5">
+        <a href="../officer-dashboard-desktop/OfficerDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+          <span>Admin Dashboard</span>
         </a>
-        <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
-          <span>File Grievance</span>
+        <a href="../blockchain-ledger-desktop/BlockchainLedgerDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span>
+          <span>Blockchain Ledger</span>
         </a>
-        <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
-          <span>Track Grievance</span>
+        <a href="../reports-analytics-desktop/ReportsAnalyticsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
+          <span>Reports &amp; Analytics</span>
         </a>
-        <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors">
-          <span class="flex items-center gap-3">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
-            <span>Notifications</span>
-          </span>
-          <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">2</span>
-        </a>
-        <a href="CitizenProfileDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
-          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
-          <span>My Profile</span>
+        <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
+          <span>Audit Logs &amp; Settings</span>
         </a>
       </nav>
 
@@ -227,119 +220,129 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Desktop Top Bar -->
       <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-xl py-gutter-md flex items-center justify-between sticky top-0 z-20">
-        <div class="flex items-center gap-gutter-md">
-          <a href="../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html" aria-label="Back to Citizen Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_back</span>
-          </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">System &amp; SLA Settings</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">System integrity toggles and department SLA escalation thresholds</p>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">AO</div>
           <div class="flex flex-col">
-            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">My Profile</h1>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Verified citizen identity, email OTP security, and portal shortcuts</p>
+            <span class="font-body text-label-md text-light-on-surface">Admin Officer</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant">Central Nodal Desk</span>
           </div>
         </div>
       </header>
 
       <!-- Main Content -->
-      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl w-full mx-auto">
+      <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full mx-auto">
 
-        <!-- Identity Card + Activity Summary -->
-        <div class="grid grid-cols-12 gap-gutter-xl items-stretch">
-          <section aria-label="Citizen identity" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex items-center gap-gutter-lg">
-            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBrsqIfyKgpoxzfrX6J-T40k9Ih8hMwRS6NK-9eCM10TD757mgekP60QXCq9GGiz1-EOJWQLmTHBM6YFo6WAzhzwkSopqp-C6tALGdquiMG-Pss5MFnVRX8C2vzZhABKR_MG3QIgizBLfD5KNp07HckskWyPOo3fedFbGwZSoTkPvrQvvBB7CKJIs0LLqkpwNb7Hdq8ZZ96aBG15YCl7iC_8Ja9mO0IB2nesRPPBko6LweHCY5C8A-MLw" alt="Aarav Sharma" class="w-20 h-20 rounded-full object-cover border-2 border-light-primary-container shrink-0">
-            <div class="flex-1 min-w-0 flex flex-col gap-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="font-headline text-headline-md text-light-on-surface">Aarav Sharma</h2>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">
-                  <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-                  <span>Verified</span>
-                </span>
-              </div>
-              <p class="font-mono text-mono-sm text-light-primary">aarav.sharma@mygov.in</p>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Ward 14, New Delhi • Citizen ID #CTZ-8492</p>
-            </div>
-          </section>
+        <!-- 3-Screen Sub-Navigation -->
+        <nav aria-label="Governance sections" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant/60 pb-gutter-sm">
+          <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
+            <span>Audit Logs</span>
+          </a>
+          <a href="SystemSLASettingsDesktop.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">tune</span>
+            <span>System &amp; SLA Settings</span>
+          </a>
+          <a href="../role-permissions-desktop/RolePermissionsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">admin_panel_settings</span>
+            <span>Role Permissions</span>
+          </a>
+        </nav>
 
-          <section aria-label="Grievance activity summary" class="col-span-5 grid grid-cols-3 gap-gutter-md">
-            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
-              <span class="font-headline text-headline-lg text-light-primary tabular-nums">12</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Filed</span>
-            </div>
-            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
-              <span class="font-headline text-headline-lg text-resolved tabular-nums">10</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Resolved</span>
-            </div>
-            <div class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg text-center flex flex-col justify-center gap-1 shadow-sm">
-              <span class="font-headline text-headline-lg text-pending tabular-nums">2</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">In Progress</span>
-            </div>
-          </section>
+        <!-- Save Feedback Banner -->
+        <div id="sla-save-banner" hidden class="rounded-lg bg-resolved-container text-on-resolved-container px-gutter-lg py-3 flex items-center justify-between gap-gutter-md border border-resolved/20">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-headline-md shrink-0" aria-hidden="true">check_circle</span>
+            <span class="font-body text-body-md">System integrity and SLA escalation thresholds saved.</span>
+          </div>
+          <button id="sla-dismiss" type="button" class="font-body text-label-md underline">Dismiss</button>
         </div>
 
-        <!-- Account Security + Quick Portal Links -->
         <div class="grid grid-cols-12 gap-gutter-xl items-start">
-          <section aria-label="Account and security settings" class="col-span-7 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-md">
-            <h3 class="font-headline text-title-md text-light-on-surface">Account &amp; Security</h3>
-
-            <div class="flex items-center justify-between gap-2 py-2.5 border-b border-light-outline-variant/40">
-              <div class="flex items-center gap-3 min-w-0">
-                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">mail</span>
-                <div class="flex flex-col min-w-0">
-                  <span class="font-body text-label-md text-light-on-surface">Login &amp; OTP Email</span>
-                  <span class="font-mono text-mono-sm text-light-on-surface-variant">aarav.sharma@mygov.in</span>
-                </div>
-              </div>
-              <span class="font-body text-label-sm text-resolved shrink-0">Primary</span>
+          <!-- System Integrity Controls (6 cols) -->
+          <section aria-labelledby="integrity-heading" class="col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">verified_user</span>
+              <h2 id="integrity-heading" class="font-headline text-headline-md text-light-on-surface">System Integrity Controls</h2>
             </div>
 
-            <label class="flex items-center justify-between gap-3 py-1.5 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">mark_email_read</span>
+            <div class="flex flex-col gap-gutter-md">
+              <label class="flex items-center justify-between gap-4 p-3 rounded-md bg-light-surface-container-low cursor-pointer">
                 <div class="flex flex-col">
-                  <span class="font-body text-label-md text-light-on-surface">Email OTP on Login</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant">Require 6-digit email code</span>
+                  <span class="font-body text-body-md text-light-on-surface">Automated AI Duplicate Scan</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Screen incoming grievances for semantic duplicates before routing</span>
                 </div>
-              </div>
-              <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
-            </label>
+                <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary shrink-0">
+              </label>
 
-            <label class="flex items-center justify-between gap-3 py-1.5 cursor-pointer">
-              <div class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">notifications_active</span>
+              <label class="flex items-center justify-between gap-4 p-3 rounded-md bg-light-surface-container-low cursor-pointer">
                 <div class="flex flex-col">
-                  <span class="font-body text-label-md text-light-on-surface">Status Email Alerts</span>
-                  <span class="font-body text-body-sm text-light-on-surface-variant">Notify on officer updates</span>
+                  <span class="font-body text-body-md text-light-on-surface">Immutable Hash Anchoring</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Anchor every closure &amp; evidence proof to the civic blockchain</span>
                 </div>
-              </div>
-              <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary">
-            </label>
+                <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary shrink-0">
+              </label>
+
+              <label class="flex items-center justify-between gap-4 p-3 rounded-md bg-light-surface-container-low cursor-pointer">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md text-light-on-surface">SLA Overdue Escalation Alerts</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">Notify department heads automatically when SLA timers breach</span>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded text-light-primary focus:ring-light-secondary shrink-0">
+              </label>
+            </div>
           </section>
 
-          <section aria-label="Portal shortcuts" class="col-span-5 flex flex-col gap-gutter-md">
-            <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors shadow-sm">
-              <span class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">add_circle</span>
-                <span class="font-body text-label-lg text-light-on-surface">File New Grievance</span>
-              </span>
-              <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
-            </a>
+          <!-- SLA & Escalation Thresholds (6 cols) -->
+          <section aria-labelledby="sla-heading" class="col-span-6 bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-headline-md text-light-primary" aria-hidden="true">schedule</span>
+              <h2 id="sla-heading" class="font-headline text-headline-md text-light-on-surface">SLA &amp; Escalation Thresholds</h2>
+            </div>
 
-            <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors shadow-sm">
-              <span class="flex items-center gap-3">
-                <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">track_changes</span>
-                <span class="font-body text-label-lg text-light-on-surface">Track My Grievances</span>
-              </span>
-              <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
-            </a>
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <div class="flex flex-col gap-1.5">
+                <label for="std-sla" class="font-body text-label-md text-light-on-surface-variant">Standard SLA (Hours)</label>
+                <input id="std-sla" type="number" value="48" class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="crit-sla" class="font-body text-label-md text-light-on-surface-variant">Critical Escalation (Hours)</label>
+                <input id="crit-sla" type="number" value="24" class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="auto-remind" class="font-body text-label-md text-light-on-surface-variant">Pre-Breach Reminder (Hours)</label>
+                <input id="auto-remind" type="number" value="6" class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <label for="max-reopen" class="font-body text-label-md text-light-on-surface-variant">Citizen Reopen Window (Days)</label>
+                <input id="max-reopen" type="number" value="14" class="px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-md tabular-nums">
+              </div>
+            </div>
 
-            <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-overdue/40 bg-overdue-container/40 text-overdue font-body text-label-lg hover:bg-overdue-container transition-colors">
-              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
-              <span>Logout</span>
-            </a>
+            <button id="save-sla-btn" type="button" class="w-full py-2.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-secondary transition-colors duration-state-change ease-state-change">Save Configuration</button>
           </section>
         </div>
 
       </main>
     </div>
   </div>
+  <script>
+    (function () {
+      const saveBtn = document.getElementById('save-sla-btn');
+      const banner = document.getElementById('sla-save-banner');
+      const dismiss = document.getElementById('sla-dismiss');
+      saveBtn.addEventListener('click', () => {
+        banner.hidden = false;
+      });
+      dismiss.addEventListener('click', () => {
+        banner.hidden = true;
+      });
+    })();
+  </script>
 
 
 </body></html>
