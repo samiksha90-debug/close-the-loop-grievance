@@ -203,7 +203,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Parliament Illustration Card -->
         <div class="relative rounded-xl overflow-hidden border border-light-on-primary/20 shadow-md">
-          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCg-3w22WAWwV8-CiYuvimeG8OvVwP_-wYt7A-w07xDDXeN_O-m-jWi2OLD7rp3xmS6SVwkjCpc8GbU5oL9_TwzI262n9at0axW76D4kLUSxosKZ3dGnCje3-PMT8aRoxpfITHdy6mL6rzPQ_cSU82lL-MRxXUWeajZATT3qrxMphgmRBmjoxoBGyQPysU2Lqhf87Ibu9Xz4k4PcLY5ggQvDWlThKJU0YpXaVDBAf6hC7NMsgaZPkyH4_N0Rsa_AGzybg" alt="Indian Parliament civic governance illustration" class="w-full h-48 object-cover object-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBiMhcJCrJ3WEMtsRMQe_niQESi3SgXerYBcRswT4cQU62hUNljjYGAyyE11HQo_HDj9kP9eFhiSbSRipfKiuGQPJvNH0kyqa4Cw0RfYdT83Ej1RgAqQPbDi1cmNbXwJfm7_E-DjkHbeayEJvPBPsRrEpRBcI3QUCfl7Xzbc7rl2w4_K3qy3BWup9iGZplRpgBzseCZpacNiuFDBnCSq3NZlt02-Dr6WUVOiu7NlFZDVdjYOhehjt-57XlPv96uOX08Zw" alt="Indian Parliament civic governance illustration" class="w-full h-48 object-cover object-center">
           <svg viewBox="0 0 390 24" preserveAspectRatio="none" class="absolute bottom-0 left-0 right-0 w-full h-5" aria-hidden="true">
             <path d="M0,12 Q95,0 195,12 T390,10 L390,24 L0,24 Z" fill="#FF9933"></path>
             <path d="M0,16 Q95,4 195,16 T390,14 L390,24 L0,24 Z" fill="#FFFFFF"></path>
@@ -245,13 +245,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Right Auth Workspace -->
     <main class="lg:col-span-7 flex flex-col items-center justify-center p-gutter-xl bg-gradient-to-br from-light-surface via-light-surface to-info-container/30 relative">
       <section aria-label="Portal authentication" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full max-w-md bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-xl shadow-sm flex flex-col gap-gutter-lg">
-        <!-- Role Switcher (Citizen / Officer) -->
-        <div role="tablist" aria-label="Select portal role" class="grid grid-cols-2 p-1 rounded-full bg-light-surface-container border border-light-outline-variant/50">
+        <!-- Role Switcher (Citizen / Officer / Admin) -->
+        <div role="tablist" aria-label="Select portal role" class="grid grid-cols-3 p-1 rounded-full bg-light-surface-container border border-light-outline-variant/50">
           <button id="role-citizen-btn" type="button" role="tab" aria-selected="true" class="py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change">
             <span data-design-text-token="label-md">Citizen</span>
           </button>
           <button id="role-officer-btn" type="button" role="tab" aria-selected="false" class="py-2 rounded-full text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-primary">
             <span data-design-text-token="label-md">Officer</span>
+          </button>
+          <button id="role-admin-btn" type="button" role="tab" aria-selected="false" class="py-2 rounded-full text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-primary">
+            <span data-design-text-token="label-md">Admin</span>
           </button>
         </div>
 
@@ -263,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <form id="panel-login" class="flex flex-col gap-gutter-md" novalidate>
           <div class="flex flex-col gap-1 text-center">
             <h2 id="auth-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Welcome Back!</h2>
-            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Login to continue to your civic portal.</p>
+            <p id="login-subtitle" class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Login to continue to your Citizen Portal.</p>
           </div>
 
           <div class="flex flex-col gap-1.5">
@@ -293,14 +296,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">arrow_forward</span>
           </button>
 
-          <div class="flex items-center gap-3 pt-1">
-            <div class="h-px flex-1 bg-light-outline-variant/60"></div>
-            <span class="font-body text-label-sm text-light-on-surface-variant">or</span>
-            <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+          <div id="register-cta" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-3 pt-1">
+              <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+              <span class="font-body text-label-sm text-light-on-surface-variant">or</span>
+              <div class="h-px flex-1 bg-light-outline-variant/60"></div>
+            </div>
+            <p class="text-center font-body text-body-sm text-light-on-surface-variant">
+              New here? <button type="button" id="switch-to-register" class="font-body text-label-md text-light-secondary hover:underline">Register as a Citizen</button>
+            </p>
           </div>
-          <p class="text-center font-body text-body-sm text-light-on-surface-variant">
-            New here? <button type="button" id="switch-to-register" class="font-body text-label-md text-light-secondary hover:underline">Register as a Citizen</button>
-          </p>
         </form>
 
         <!-- Registration Form -->
@@ -394,7 +399,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     (function () {
       var roleCitizen = document.getElementById('role-citizen-btn');
       var roleOfficer = document.getElementById('role-officer-btn');
+      var roleAdmin = document.getElementById('role-admin-btn');
       var verifyLink = document.getElementById('verify-otp-link');
+      var loginSubtitle = document.getElementById('login-subtitle');
+      var registerCta = document.getElementById('register-cta');
+      var loginEmailInput = document.getElementById('login-email');
       var tabLogin = document.getElementById('tab-login');
       var tabReg = document.getElementById('tab-register');
       var tabOtp = document.getElementById('tab-otp');
@@ -404,20 +413,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var pwdInput = document.getElementById('login-password');
       var togglePwd = document.getElementById('toggle-login-pwd');
 
-      function setRole(isOfficer) {
-        if (isOfficer) {
-          roleOfficer.className = 'py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change';
-          roleCitizen.className = 'py-2 rounded-full text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-primary';
-          roleOfficer.setAttribute('aria-selected', 'true');
-          roleCitizen.setAttribute('aria-selected', 'false');
-          verifyLink.href = '../officer-dashboard-desktop/OfficerDashboardDesktop.html';
-        } else {
-          roleCitizen.className = 'py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change';
-          roleOfficer.className = 'py-2 rounded-full text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-primary';
-          roleCitizen.setAttribute('aria-selected', 'true');
-          roleOfficer.setAttribute('aria-selected', 'false');
-          verifyLink.href = '../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html';
+      var activeClass = 'py-2 rounded-full bg-light-primary text-light-on-primary font-body text-label-md transition-colors duration-state-change ease-state-change';
+      var inactiveClass = 'py-2 rounded-full text-light-on-surface-variant font-body text-label-md transition-colors duration-state-change ease-state-change hover:text-light-primary';
+
+      var roleConfig = {
+        citizen: {
+          btn: roleCitizen,
+          href: '../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html',
+          subtitle: 'Login to continue to your Citizen Portal.',
+          placeholder: 'aarav.sharma@mygov.in',
+          allowRegister: true
+        },
+        officer: {
+          btn: roleOfficer,
+          href: '../grievance-management-desktop/GrievanceManagementDesktop.html',
+          subtitle: 'Login with your official Officer credentials.',
+          placeholder: 'officer.mehta@gov.in',
+          allowRegister: false
+        },
+        admin: {
+          btn: roleAdmin,
+          href: '../officer-dashboard-desktop/OfficerDashboardDesktop.html',
+          subtitle: 'Restricted access for System & Governance Admins.',
+          placeholder: 'admin.governance@nic.in',
+          allowRegister: false
         }
+      };
+
+      function setRole(roleKey) {
+        var cfg = roleConfig[roleKey] || roleConfig.citizen;
+        Object.keys(roleConfig).forEach(function (k) {
+          var isSelected = k === roleKey;
+          roleConfig[k].btn.className = isSelected ? activeClass : inactiveClass;
+          roleConfig[k].btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+        });
+        verifyLink.href = cfg.href;
+        if (loginSubtitle) loginSubtitle.textContent = cfg.subtitle;
+        if (loginEmailInput) loginEmailInput.placeholder = cfg.placeholder;
+        if (registerCta) registerCta.hidden = !cfg.allowRegister;
+        if (!cfg.allowRegister && !panelReg.hidden) setMode('login');
       }
 
       function setMode(mode) {
@@ -434,8 +468,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
       setMode('login');
 
-      roleCitizen.addEventListener('click', function () { setRole(false); });
-      roleOfficer.addEventListener('click', function () { setRole(true); });
+      roleCitizen.addEventListener('click', function () { setRole('citizen'); });
+      roleOfficer.addEventListener('click', function () { setRole('officer'); });
+      roleAdmin.addEventListener('click', function () { setRole('admin'); });
 
       var switchToReg = document.getElementById('switch-to-register');
       var switchToLogin = document.getElementById('switch-to-login');
