@@ -191,32 +191,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <nav aria-label="Citizen portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="CitizenHomeDashboardDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+        <a href="citizen_home_dashboard_desktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
           <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
           <span>Home Dashboard</span>
         </a>
-        <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="new_service_request_form_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
           <span>File Grievance</span>
         </a>
-        <a href="C:\Users\hajar\OneDrive\Documents\CLOSE The LOOP\Frontend\citizen\service_request_status_tracker_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="service_request_status_tracker_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
           <span>Track Grievance</span>
         </a>
-        <a href="C:\Users\hajar\OneDrive\Documents\CLOSE The LOOP\Frontend\citizen\citizen_notifications_desktop.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="citizen_notifications_desktop.html" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="flex items-center gap-3">
             <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
             <span>Notifications</span>
           </span>
           <span class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">2</span>
         </a>
-        <a href="C:\Users\hajar\OneDrive\Documents\CLOSE The LOOP\Frontend\citizen\citizen_profile_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="citizen_profile_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
           <span>My Profile</span>
         </a>
       </nav>
 
-      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login_registration_desktop_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -233,11 +233,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-gutter-md">
-          <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" aria-label="Citizen notifications, 2 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/80 text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">language</span>
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" class="bg-transparent border-0 p-0 pr-4 font-body text-label-md text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+            </select>
+          </div>
+          <a href="citizen_notifications_desktop.html" aria-label="Citizen notifications, 2 unread" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
             <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-overdue" aria-hidden="true"></span>
           </a>
-          <a href="../citizen-profile-desktop/CitizenProfileDesktop.html" class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60 hover:opacity-90">
+          <a href="citizen_profile_desktop.html" class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60 hover:opacity-90">
             <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUlE6KZ8sprfpRsg7eKtjXOtZCkSzN5-fmfmXKqn_HwBAFF0yiG49BQCfTyXvbG-5CHqwlkE3E2Ca3deFy2Tj23PkaSZ-FCAmkkrMq9NDtsbyDtVPs5Nqj_WsY03uXkHtJ61R_AlY0XH-7OfoQvR7fVaL0HvHtdUs5kkBnaHek29jKlxlf4qyD5FhitMzMSnVOHhFruIpIqln4k0I6quIHspk66HqrXXtFvjLaDlRnrDfBHE44PlZCw" alt="Aarav Sharma" class="w-9 h-9 rounded-full object-cover border border-light-primary-container">
             <div class="flex flex-col">
               <span class="font-body text-label-md text-light-on-surface">Aarav Sharma</span>
@@ -267,11 +276,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </p>
           </div>
           <div class="relative z-10 p-gutter-xl flex items-center gap-gutter-md shrink-0">
-            <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
+            <a href="new_service_request_form_desktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-md hover:bg-light-primary-container transition-colors">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span>
               <span>File a Grievance</span>
             </a>
-            <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-primary/85 border border-light-on-primary/40 text-light-on-primary font-body text-label-md hover:bg-light-secondary transition-colors">
+            <a href="service_request_status_tracker_desktop.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-light-primary/85 border border-light-on-primary/40 text-light-on-primary font-body text-label-md hover:bg-light-secondary transition-colors">
               <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span>
               <span>Track Status</span>
             </a>
@@ -335,7 +344,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               Quick Actions
             </h2>
             <div class="grid grid-cols-1 gap-gutter-md">
-              <a href="../file-grievance-desktop/FileGrievanceDesktop.html" class="bg-info-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-info-container transition-colors">
+              <a href="new_service_request_form_desktop.html" class="bg-info-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-info-container transition-colors">
                 <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-on-info-container flex items-center justify-center shadow-sm shrink-0">
                   <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">description</span>
                 </div>
@@ -345,7 +354,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </a>
 
-              <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="bg-info-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-info-container transition-colors">
+              <a href="service_request_status_tracker_desktop.html" class="bg-info-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-info-container transition-colors">
                 <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-on-info-container flex items-center justify-center shadow-sm shrink-0">
                   <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
                 </div>
@@ -355,7 +364,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
               </a>
 
-              <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" class="bg-pending-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-pending-container transition-colors">
+              <a href="citizen_notifications_desktop.html" class="bg-pending-container/50 rounded-lg border border-light-outline-variant/50 p-gutter-md flex items-center gap-gutter-md hover:bg-pending-container transition-colors">
                 <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-on-pending-container flex items-center justify-center shadow-sm shrink-0">
                   <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications</span>
                 </div>
@@ -373,14 +382,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <h2 id="recent-updates-heading" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">
                 Recent Updates
               </h2>
-              <a href="../citizen-notifications-desktop/CitizenNotificationsDesktop.html" class="inline-flex items-center gap-1 font-body text-label-md text-light-secondary hover:underline rounded-sm">
+              <a href="citizen_notifications_desktop.html" class="inline-flex items-center gap-1 font-body text-label-md text-light-secondary hover:underline rounded-sm">
                 <span>View All</span>
                 <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
               </a>
             </div>
 
             <div class="flex flex-col gap-gutter-md">
-              <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+              <a href="service_request_status_tracker_desktop.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
                 <div class="w-10 h-10 rounded-full bg-resolved-container text-on-resolved-container flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
                 </div>
@@ -393,7 +402,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <span class="font-body text-label-sm text-light-on-surface-variant tabular-nums shrink-0">2h ago</span>
               </a>
 
-              <a href="../track-grievance-desktop/TrackGrievanceDesktop.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
+              <a href="service_request_status_tracker_desktop.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center gap-gutter-md hover:bg-light-surface-container-low transition-colors">
                 <div class="w-10 h-10 rounded-full bg-pending-container text-on-pending-container flex items-center justify-center shrink-0">
                   <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">engineering</span>
                 </div>
@@ -415,4 +424,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

@@ -180,15 +180,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Top App Bar -->
     <header class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
-      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Citizen Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+      <a href="citizen_home_dashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to Citizen Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
         <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">arrow_back</span>
       </a>
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">File a Grievance</h1>
 
-      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Citizen Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
-        <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
-      </a>
+      <button id="citizen-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary"><span class="material-symbols-outlined text-headline-lg" aria-hidden="true">menu</span></button>
     </header>
 
     <!-- Main Content -->
@@ -349,11 +347,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (form && feedback) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
+          var titleEl = document.getElementById('complaint-title-input');
+          var deptEl = document.getElementById('department-select');
+          var catEl = document.getElementById('category-select');
+          var descEl = document.getElementById('description-input');
+          var errEl = document.getElementById('submit-error');
+          if (!errEl) {
+            errEl = document.createElement('p');
+            errEl.id = 'submit-error';
+            errEl.setAttribute('role', 'alert');
+            errEl.className = 'font-body text-body-sm px-3 py-2 rounded-md bg-overdue-container text-on-overdue-container';
+            form.insertBefore(errEl, feedback);
+          }
+          var missing = [];
+          if (!titleEl || !titleEl.value.trim()) missing.push('Complaint Title');
+          if (!deptEl || !deptEl.value) missing.push('Department');
+          if (!catEl || !catEl.value) missing.push('Grievance Category');
+          if (!descEl || !descEl.value.trim()) missing.push('Description');
+          if (missing.length > 0) {
+            feedback.hidden = true;
+            errEl.hidden = false;
+            errEl.textContent = 'Please complete required field(s): ' + missing.join(', ') + '.';
+            return;
+          }
+          errEl.hidden = true;
           feedback.hidden = false;
+          var deptMap = {
+            pwd: { dept: 'Public Works Department', name: 'Officer R. Mehta', id: '#EMP-40291', ward: 'Ward 14 • Central Zone', contact: '+91 98112 44019 • r.mehta@civic.gov.in' },
+            health: { dept: 'Health Department', name: 'Officer S. Deshmukh', id: '#EMP-40318', ward: 'Ward 14 • Health Desk', contact: '+91 98112 44102 • s.deshmukh@civic.gov.in' },
+            education: { dept: 'Education Department', name: 'Officer P. Verma', id: '#EMP-40405', ward: 'Ward 14 • Education Desk', contact: '+91 98112 44215 • p.verma@civic.gov.in' }
+          };
+          var assigned = deptMap[deptEl.value] || deptMap.pwd;
+          try {
+            localStorage.setItem('ctl_last_grievance', JSON.stringify({
+              id: '#CLT20261239',
+              title: titleEl.value.trim(),
+              department: assigned.dept,
+              officer: assigned
+            }));
+          } catch (err) {}
+          var spanText = feedback.querySelector('p') || feedback.querySelector('span:last-child');
+          if (spanText) {
+            spanText.innerHTML = 'Grievance submitted (#CLT20261239). Assigned to <strong>' + assigned.name + '</strong> (' + assigned.dept + '). <a href="service_request_status_tracker.html" class="underline font-medium">View in Grievance Tracker</a>';
+          }
         });
       }
     })();
   </script>
 
 
+
+  <!-- Citizen Mobile Navigation Drawer -->
+  <div id="citizen-drawer-backdrop" hidden class="fixed inset-0 z-50 bg-light-on-surface/50 flex">
+    <nav aria-label="Citizen drawer navigation" class="w-72 min-h-screen bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-lg shadow-xl">
+      <div class="flex items-center justify-between pb-gutter-md border-b border-light-on-primary/20">
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
+          <span class="font-body text-label-sm text-light-primary-container">Citizen Portal</span>
+        </div>
+        <button id="citizen-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-primary hover:bg-light-secondary/30">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <ul class="flex flex-col gap-1.5 flex-1">
+        <li><a href="citizen_home_dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">home</span><span>Home</span></a></li>
+        <li><a href="new_service_request_form.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">add_circle</span><span>New Service Request</span></a></li>
+        <li><a href="service_request_status_tracker.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">search</span><span>Track Grievance</span></a></li>
+        <li><a href="citizen_notifications.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span><span>Notifications</span></a></li>
+        <li><a href="citizen_profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span>My Profile</span></a></li>
+      </ul>
+      <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+        <span>Logout</span>
+      </a>
+    </nav>
+  </div>
+  <script data-ctl-citizen-drawer>
+    (function () {
+      var openBtn = document.getElementById('citizen-menu-open');
+      var closeBtn = document.getElementById('citizen-menu-close');
+      var drawer = document.getElementById('citizen-drawer-backdrop');
+      if (openBtn && closeBtn && drawer) {
+        openBtn.addEventListener('click', function () { drawer.hidden = false; });
+        closeBtn.addEventListener('click', function () { drawer.hidden = true; });
+        drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.hidden = true; });
+      }
+    })();
+  </script>
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

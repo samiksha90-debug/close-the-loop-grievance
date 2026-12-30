@@ -186,8 +186,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Officer Dashboard</h1>
 
-      <div class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">
-        FO
+      <div class="flex items-center gap-2">
+        <label for="lang-select" class="sr-only">Language</label>
+        <select id="lang-select" aria-label="Language" class="bg-light-secondary/40 border border-light-on-primary/30 rounded-full px-2 py-1 text-label-sm font-body text-light-on-primary focus:ring-0 cursor-pointer">
+          <option value="en" class="text-light-on-surface bg-light-surface-container-lowest">EN</option>
+          <option value="hi" class="text-light-on-surface bg-light-surface-container-lowest">हिन्दी</option>
+          <option value="mr" class="text-light-on-surface bg-light-surface-container-lowest">मराठी</option>
+        </select>
+        <a href="officer_profile%20(1).html" aria-label="Officer Profile" class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60 hover:opacity-90 transition-opacity">
+          FO
+        </a>
       </div>
     </header>
 
@@ -205,12 +213,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <ul class="flex flex-col gap-1.5 flex-1">
-          <li><a href="OfficerHomeDashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span><span>Officer Dashboard</span></a></li>
-          <li><a href="../grievance-management/GrievanceManagement.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span><span>Grievance Management</span></a></li>
-          <li><a href="../ai-data-verification/AIDataVerification.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span><span>AI Verification</span></a></li>
+          <li><a href="officer_dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span><span>Officer Dashboard</span></a></li>
+          <li><a href="grievance_management%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span><span>Grievance Management</span></a></li>
+          <li><a href="ai_data_verification%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span><span>AI Verification</span></a></li>
+          <li><a href="officer_profile%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span>Officer Profile</span></a></li>
         </ul>
 
-        <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+        <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
           <span>Logout</span>
         </a>
@@ -268,7 +277,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Priority SLA cases" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Priority SLA Queue</h2>
-          <a href="../grievance-management/GrievanceManagement.html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
+          <a href="grievance_management%20(1).html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
             <span>View Queue</span>
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
           </a>
@@ -284,7 +293,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">School infrastructure roof repair and drinking water filtration issue.</p>
           <div class="pt-1 flex justify-end">
-            <a href="../grievance-management/GrievanceManagement.html" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Open Case</a>
+            <a href="grievance_management%20(1).html" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Open Case</a>
           </div>
         </article>
 
@@ -298,7 +307,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Need better medical facilities and diagnostic stock at Ward 12 clinic.</p>
           <div class="pt-1 flex justify-end">
-            <a href="../grievance-management/GrievanceManagement.html" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Assign Action</a>
+            <a href="grievance_management%20(1).html" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Assign Action</a>
           </div>
         </article>
       </section>
@@ -307,14 +316,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section aria-label="Pending AI verifications" class="flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pending AI Verifications</h2>
-          <a href="../ai-data-verification/AIDataVerification.html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
+          <a href="ai_data_verification%20(1).html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
             <span>Review Flags</span>
             <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
           </a>
         </div>
 
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 divide-y divide-light-outline-variant/40 shadow-sm">
-          <a href="../ai-data-verification/AIDataVerification.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <a href="ai_data_verification%20(1).html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
             <div class="flex flex-col gap-0.5 min-w-0">
               <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">#CLT20261235 • Duplicate Photo</span>
               <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">94% visual match with Ward 7 report</span>
@@ -322,7 +331,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Review</span>
           </a>
 
-          <a href="../ai-data-verification/AIDataVerification.html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
+          <a href="ai_data_verification%20(1).html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
             <div class="flex flex-col gap-0.5 min-w-0">
               <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">#CLT20261231 • Missing Geo-Tag</span>
               <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Evidence EXIF coordinates absent</span>
@@ -350,4 +359,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

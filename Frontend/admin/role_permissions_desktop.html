@@ -191,25 +191,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <nav aria-label="Admin portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="../officer-dashboard-desktop/OfficerDashboardDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="admin_dashboard_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
           <span>Admin Dashboard</span>
         </a>
-        <a href="../blockchain-ledger-desktop/BlockchainLedgerDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="blockchain_ledger_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span>
           <span>Blockchain Ledger</span>
         </a>
-        <a href="../reports-analytics-desktop/ReportsAnalyticsDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="reports_analytics_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
           <span>Reports &amp; Analytics</span>
         </a>
-        <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+        <a href="audit_logs_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">history</span>
           <span>Audit Logs &amp; Settings</span>
         </a>
+              <a href="role_permissions_desktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">admin_panel_settings</span>
+          <span>Role &amp; Permissions</span>
+        </a>
+        <a href="system_sla_settings_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
+          <span>System &amp; SLA Settings</span>
+        </a>
+        <a href="admin_profile_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+          <span>Admin Profile</span>
+        </a>
       </nav>
 
-      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login_registration_desktop_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -236,22 +248,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Main Content -->
       <main class="flex-1 p-gutter-xl flex flex-col gap-gutter-lg max-w-6xl w-full mx-auto">
-
-        <!-- 3-Screen Sub-Navigation -->
-        <nav aria-label="Governance sections" class="flex flex-wrap items-center gap-2 border-b border-light-outline-variant/60 pb-gutter-sm">
-          <a href="../audit-logs-settings-desktop/AuditLogsSettingsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span>
-            <span>Audit Logs</span>
-          </a>
-          <a href="../system-sla-settings-desktop/SystemSLASettingsDesktop.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container hover:text-light-primary font-body text-label-md transition-colors">
-            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span>
-            <span>System &amp; SLA Settings</span>
-          </a>
-          <a href="RolePermissionsDesktop.html" aria-current="page" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">
-            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
-            <span>Role Permissions</span>
-          </a>
-        </nav>
 
         <!-- 3-Role Access Cards -->
         <div class="grid grid-cols-3 gap-gutter-lg">
@@ -336,4 +332,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

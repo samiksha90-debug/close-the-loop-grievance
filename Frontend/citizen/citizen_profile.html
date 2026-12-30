@@ -180,13 +180,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Top App Bar -->
     <header class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
-      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+      <a href="citizen_home_dashboard.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
         <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">arrow_back</span>
       </a>
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">My Profile</h1>
 
-      <a href="CitizenProfile.html" aria-label="Citizen Profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden border-2 border-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+      <a href="citizen_profile.html" aria-label="Citizen Profile" class="inline-flex items-center justify-center w-9 h-9 rounded-full overflow-hidden border-2 border-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
         <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUlE6KZ8sprfpRsg7eKtjXOtZCkSzN5-fmfmXKqn_HwBAFF0yiG49BQCfTyXvbG-5CHqwlkE3E2Ca3deFy2Tj23PkaSZ-FCAmkkrMq9NDtsbyDtVPs5Nqj_WsY03uXkHtJ61R_AlY0XH-7OfoQvR7fVaL0HvHtdUs5kkBnaHek29jKlxlf4qyD5FhitMzMSnVOHhFruIpIqln4k0I6quIHspk66HqrXXtFvjLaDlRnrDfBHE44PlZCw" alt="Citizen profile avatar" class="w-full h-full object-cover">
       </a>
     </header>
@@ -266,7 +266,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Quick Portal Links -->
       <section aria-label="Portal shortcuts" class="flex flex-col gap-gutter-sm">
-        <a href="../file-grievance/FileGrievance.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+        <a href="new_service_request_form.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors duration-state-change ease-state-change">
           <span class="flex items-center gap-3">
             <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">add_circle</span>
             <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">File New Grievance</span>
@@ -274,7 +274,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
         </a>
 
-        <a href="../track-grievance/TrackGrievance.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors duration-state-change ease-state-change">
+        <a href="service_request_status_tracker.html" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between hover:border-light-secondary transition-colors duration-state-change ease-state-change">
           <span class="flex items-center gap-3">
             <span class="material-symbols-outlined text-headline-sm text-light-primary" aria-hidden="true">track_changes</span>
             <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Track My Grievances</span>
@@ -284,7 +284,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </section>
 
       <!-- Logout -->
-      <a href="../login-registration/LoginRegistration.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-overdue/40 bg-overdue-container/40 text-overdue font-body text-label-lg hover:bg-overdue-container transition-colors duration-state-change ease-state-change">
+      <a href="../login_registration_mobile_linked.html" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-overdue/40 bg-overdue-container/40 text-overdue font-body text-label-lg hover:bg-overdue-container transition-colors duration-state-change ease-state-change">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span data-design-text-token="label-lg">Logout</span>
       </a>
@@ -293,17 +293,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Bottom Navigation -->
     <nav aria-label="Primary citizen navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-gutter-sm py-gutter-sm grid grid-cols-4 z-20">
-      <a href="../citizen-home-dashboard/CitizenHomeDashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
+      <a href="citizen_home_dashboard.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
         <span class="font-body text-label-sm" data-design-text-token="label-sm">Home</span>
       </a>
 
-      <a href="../track-grievance/TrackGrievance.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
+      <a href="service_request_status_tracker.html" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
         <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
         <span class="font-body text-label-sm" data-design-text-token="label-sm">Track</span>
       </a>
 
-      <a href="../citizen-notifications/CitizenNotifications.html" aria-label="Notifications, 2 unread" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
+      <a href="citizen_notifications.html" aria-label="Notifications, 2 unread" class="relative flex flex-col items-center justify-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
         <div class="relative inline-flex">
           <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
           <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-2 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">
@@ -313,7 +313,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="font-body text-label-sm" data-design-text-token="label-sm">Notifications</span>
       </a>
 
-      <a href="CitizenProfile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
+      <a href="citizen_profile.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 py-1 text-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-md">
         <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">person</span>
         <span class="font-body text-label-sm" data-design-text-token="label-sm">Profile</span>
       </a>
@@ -322,4 +322,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

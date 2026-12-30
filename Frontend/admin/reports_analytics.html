@@ -186,7 +186,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Reports &amp; Analytics</h1>
 
-      <a href="../officer-dashboard/OfficerDashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Admin Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30">
+      <a href="admin_dashboard.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Admin Home" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30">
         <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
       </a>
     </header>
@@ -205,13 +205,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <ul class="flex flex-col gap-1.5 flex-1">
-          <li><a href="../officer-dashboard/OfficerDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span><span>Admin Dashboard</span></a></li>
-          <li><a href="../blockchain-ledger/BlockchainLedger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span><span>Blockchain Ledger</span></a></li>
-          <li><a href="ReportsAnalytics.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span><span>Reports &amp; Analytics</span></a></li>
-          <li><a href="../audit-logs-settings/AuditLogsSettings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span><span>Audit Logs &amp; Settings</span></a></li>
+          <li><a href="admin_dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span><span>Admin Dashboard</span></a></li>
+          <li><a href="blockchain_ledger.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">link</span><span>Blockchain Ledger</span></a></li>
+          <li><a href="reports_analytics.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span><span>Reports &amp; Analytics</span></a></li>
+          <li><a href="audit_logs.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">history</span><span>Audit Logs &amp; Settings</span></a></li>
+        
+          <li><a href="role_permissions.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">admin_panel_settings</span><span>Role &amp; Permissions</span></a></li>
+          <li><a href="system_sla_settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">tune</span><span>System &amp; SLA Settings</span></a></li>
+          <li><a href="admin_profile.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span>Admin Profile</span></a></li>
         </ul>
 
-        <a href="../login-registration/LoginRegistration.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+        <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
           <span>Logout</span>
         </a>
@@ -223,10 +227,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Reports / Settings Sub-Tabs -->
       <div role="tablist" aria-label="Analytics sections" class="grid grid-cols-2 border-b border-light-outline-variant/60">
-        <a href="ReportsAnalytics.html" role="tab" aria-selected="true" class="pb-2.5 text-center border-b-2 border-light-primary text-light-primary font-headline text-title-md">
+        <a href="reports_analytics.html" role="tab" aria-selected="true" class="pb-2.5 text-center border-b-2 border-light-primary text-light-primary font-headline text-title-md">
           <span data-design-text-token="title-md">Reports</span>
         </a>
-        <a href="../audit-logs-settings/AuditLogsSettings.html" role="tab" aria-selected="false" class="pb-2.5 text-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-body text-title-md">
+        <a href="audit_logs.html" role="tab" aria-selected="false" class="pb-2.5 text-center border-b-2 border-transparent text-light-on-surface-variant hover:text-light-primary font-body text-title-md">
           <span data-design-text-token="title-md">Settings</span>
         </a>
       </div>
@@ -369,7 +373,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 id="ai-insights-heading" class="font-headline text-title-md text-light-on-surface">AI Verification Insights</h2>
             <p class="font-body text-label-sm text-light-on-surface-variant">94.2% auto-verified • 38 duplicates flagged</p>
           </div>
-          <a href="../audit-logs-settings/AuditLogsSettings.html" class="font-body text-label-md text-light-secondary shrink-0">Audit Logs</a>
+          <a href="audit_logs.html" class="font-body text-label-md text-light-secondary shrink-0">Audit Logs</a>
         </section>
 
         <section aria-labelledby="bc-summary-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center justify-between gap-2">
@@ -377,7 +381,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 id="bc-summary-heading" class="font-headline text-title-md text-light-on-surface">Blockchain Integrity</h2>
             <p class="font-body text-label-sm text-resolved">100% Chain Valid • 0 tamper alerts</p>
           </div>
-          <a href="../blockchain-ledger/BlockchainLedger.html" class="font-body text-label-md text-light-secondary shrink-0">Inspect</a>
+          <a href="blockchain_ledger.html" class="font-body text-label-md text-light-secondary shrink-0">Inspect</a>
         </section>
       </div>
 
@@ -592,4 +596,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>

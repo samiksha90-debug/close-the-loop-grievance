@@ -191,17 +191,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <nav aria-label="Officer portal navigation" class="flex-1 flex flex-col gap-1.5">
-        <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+        <a href="officer_dashboard_desktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span>
+          <span>Officer Dashboard</span>
+        </a>
+        <a href="grievance_management_desktop%20(3).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
           <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span>
           <span>Grievance Management</span>
         </a>
-        <a href="AIDataVerificationDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
+        <a href="ai_data_verification_desktop%20(1).html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg">
           <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
           <span>AI Verification</span>
         </a>
       </nav>
 
-      <a href="../login-registration-desktop/LoginRegistrationDesktop.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
+      <a href="../login_registration_desktop_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
         <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
         <span>Logout</span>
       </a>
@@ -218,7 +222,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
 
         <div class="flex items-center gap-gutter-md">
-          <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" aria-label="Officer queue" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
+          <a href="grievance_management_desktop%20(3).html" aria-label="Officer queue" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low text-light-primary hover:bg-light-surface-container">
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
             <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-overdue" aria-hidden="true"></span>
           </a>
@@ -308,7 +312,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <section aria-labelledby="validation-results-heading" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 shadow-sm overflow-hidden">
           <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant/60 flex items-center justify-between">
             <h2 id="validation-results-heading" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Recent Validation Results</h2>
-            <a href="../grievance-management-desktop/GrievanceManagementDesktop.html" class="font-body text-label-md text-light-secondary hover:underline">Open Grievance Queue →</a>
+            <a href="grievance_management_desktop%20(3).html" class="font-body text-label-md text-light-secondary hover:underline">Open Grievance Queue →</a>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
@@ -362,11 +366,28 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var label = document.getElementById('scan-btn-label');
       if (btn && label) {
         btn.addEventListener('click', function () {
-          label.textContent = 'Scan Complete (1,248 Verified)';
+          label.textContent = 'Integration Placeholder — Backend AI API Required';
         });
       }
     })();
   </script>
 
 
+
+  <script data-ctl-logout-handler>
+    (function () {
+      var authKeys = ['ctl_preview_role', 'ctl_token', 'ctl_user', 'authToken', 'userRole'];
+      document.addEventListener('click', function (e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="login_registration_"]') : null;
+        if (!link) return;
+        try {
+          authKeys.forEach(function (k) {
+            sessionStorage.removeItem(k);
+            localStorage.removeItem(k);
+          });
+        } catch (err) {}
+      });
+    })();
+  </script>
+  <script src="../i18n.js"></script>
 </body></html>
