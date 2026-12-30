@@ -419,21 +419,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var roleConfig = {
         citizen: {
           btn: roleCitizen,
-          href: '../citizen-home-dashboard-desktop/CitizenHomeDashboardDesktop.html',
+          href: 'citizen/citizen_dashboard_desktop.html',
           subtitle: 'Login to continue to your Citizen Portal.',
           placeholder: 'aarav.sharma@mygov.in',
           allowRegister: true
         },
         officer: {
           btn: roleOfficer,
-          href: '../grievance-management-desktop/GrievanceManagementDesktop.html',
+          href: 'officer/officer_dashboard_desktop.html',
           subtitle: 'Login with your official Officer credentials.',
           placeholder: 'officer.mehta@gov.in',
           allowRegister: false
         },
         admin: {
           btn: roleAdmin,
-          href: '../officer-dashboard-desktop/OfficerDashboardDesktop.html',
+          href: 'admin/admin_dashboard_desktop.html',
           subtitle: 'Restricted access for System & Governance Admins.',
           placeholder: 'admin.governance@nic.in',
           allowRegister: false
@@ -471,6 +471,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       roleCitizen.addEventListener('click', function () { setRole('citizen'); });
       roleOfficer.addEventListener('click', function () { setRole('officer'); });
       roleAdmin.addEventListener('click', function () { setRole('admin'); });
+      setRole('citizen');
 
       var switchToReg = document.getElementById('switch-to-register');
       var switchToLogin = document.getElementById('switch-to-login');

@@ -389,21 +389,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var roleConfig = {
         citizen: {
           btn: roleCitizen,
-          href: '../citizen-home-dashboard/CitizenHomeDashboard.html',
+          href: 'citizen/citizen_home_dashboard.html',
           subtitle: 'Login to continue to your Citizen Portal.',
           placeholder: 'aarav.sharma@mygov.in',
           allowRegister: true
         },
         officer: {
           btn: roleOfficer,
-          href: '../grievance-management/GrievanceManagement.html',
+          href: 'officer/officer_dashboard.html',
           subtitle: 'Login with your official Officer credentials.',
           placeholder: 'officer.mehta@gov.in',
           allowRegister: false
         },
         admin: {
           btn: roleAdmin,
-          href: '../officer-dashboard/OfficerDashboard.html',
+          href: 'admin/admin_dashboard.html',
           subtitle: 'Restricted access for System & Governance Admins.',
           placeholder: 'admin.governance@nic.in',
           allowRegister: false
@@ -443,6 +443,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       roleCitizen.addEventListener('click', function () { setRole('citizen'); });
       roleOfficer.addEventListener('click', function () { setRole('officer'); });
       roleAdmin.addEventListener('click', function () { setRole('admin'); });
+      setRole('citizen');
       tabLogin.addEventListener('click', function () { setMode('login'); });
       tabReg.addEventListener('click', function () { setMode('register'); });
       tabOtp.addEventListener('click', function () { setMode('otp'); });
