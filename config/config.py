@@ -6,8 +6,10 @@ import os
 from pathlib import Path
 from typing import List
 
+from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 DATABASE_DIR = BASE_DIR / "database"
 UPLOAD_DIR = BASE_DIR / "uploads"
 
@@ -28,9 +30,21 @@ class Settings:
 
     # Security / Auth
     SECRET_KEY: str = os.getenv("CTL_SECRET_KEY", "dev-change-me-in-production-secret-key")
+    AUDIT_HMAC_SECRET: str = os.getenv("CTL_AUDIT_HMAC_SECRET", "dev-audit-hmac-secret-change-in-prod")
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("CTL_TOKEN_EXPIRE_MINUTES", "60"))
     OTP_EXPIRE_MINUTES: int = int(os.getenv("CTL_OTP_EXPIRE_MINUTES", "10"))
+
+    # Google Gemini AI & Embeddings (never exposed to frontend)
+    GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "") or os.getenv("GOOGLE_API_KEY", "")
+    GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    GEMINI_EMBEDDING_MODEL: str = os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
+    DUPLICATE_SIMILARITY_THRESHOLD: float = float(os.getenv("CTL_DUPLICATE_THRESHOLD", "0.85"))
+
+    # OpenStreetMap Nominatim location intelligence
+    OSM_NOMINATIM_URL: str = os.getenv("OSM_NOMINATIM_URL", "https://nominatim.openstreetmap.org")
+    OSM_USER_AGENT: str = os.getenv("OSM_USER_AGENT", "CloseTheLoopCivicPortal/1.0")
+    OSM_TIMEOUT_SECONDS: float = float(os.getenv("OSM_TIMEOUT_SECONDS", "6"))
 
     # File uploads (evidence & Yes/No resolution photos)
     UPLOAD_DIR: Path = UPLOAD_DIR

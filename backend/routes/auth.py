@@ -25,12 +25,26 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 class RegisterRequest(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=120)
     email: str = Field(..., min_length=5, max_length=160)
-    password: str = Field(..., min_length=6, max_length=128)
+    password: str = Field(..., min_length=8, max_length=128)
     mobile: str = Field(default="", max_length=24)
-    role: str = Field(default="citizen")  # citizen | officer | admin
+    role: str = Field(default="citizen")  # public registration is always citizen
     employee_id: str | None = Field(default=None, max_length=40)
     ward: str = Field(default="", max_length=64)
     department_code: str | None = Field(default=None, max_length=32)
+
+
+class ProfileUpdateRequest(BaseModel):
+    full_name: str | None = Field(default=None, min_length=2, max_length=120)
+    mobile: str | None = Field(default=None, max_length=24)
+    ward: str | None = Field(default=None, max_length=64)
+    employee_id: str | None = Field(default=None, max_length=40)
+    department_code: str | None = Field(default=None, max_length=32)
+
+
+class PasswordResetRequest(BaseModel):
+    email: str
+    code: str = Field(..., min_length=6, max_length=6)
+    new_password: str = Field(..., min_length=8, max_length=128)
 
 
 class LoginRequest(BaseModel):
@@ -77,10 +91,10 @@ def register(payload: RegisterRequest, db: Session = Depends(get_db)) -> dict:
         )
 
     role = payload.role.strip().lower()
-    if role not in {"citizen", "officer", "admin"}:
+    if role != "citizen":
         raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Role must be citizen, officer, or admin",
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Public registration is only available for citizen accounts. Officers and admins must be provisioned by an administrator.",
         )
 
     existing = db.query(User).filter(User.email == email).first()
@@ -234,3 +248,83 @@ def verify_otp(payload: OTPVerifyRequest, db: Session = Depends(get_db)) -> dict
 @router.get("/me")
 def get_me(current_user: User = Depends(get_current_user)) -> dict:
     return _serialize_user(current_user)
+
+
+@router.patch("/me")
+def update_me(
+    payload: ProfileUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    if payload.full_name is not None:
+        cleaned_name = payload.full_name.strip()
+        if len(cleaned_name) < 2:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Full name must be at least 2 characters",
+            )
+        current_user.full_name = cleaned_name
+    if payload.mobile is not None:
+        current_user.mobile = payload.mobile.strip()
+    if payload.ward is not None:
+        current_user.ward = payload.ward.strip()
+    if current_user.role in {"officer", "admin"}:
+        if payload.employee_id is not None:
+            current_user.employee_id = payload.employee_id.strip() or None
+        if payload.department_code is not None:
+            code = payload.department_code.strip().lower()
+            if code:
+                dept = db.query(Department).filter(Department.code == code).first()
+                if not dept:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"Unknown department code: {code}",
+                    )
+                current_user.department_id = dept.id
+    db.commit()
+    db.refresh(current_user)
+    return _serialize_user(current_user)
+
+
+@router.post("/password/reset")
+def reset_password(payload: PasswordResetRequest, db: Session = Depends(get_db)) -> dict:
+    email = payload.email.strip().lower()
+    now = datetime.now(timezone.utc)
+
+    otp = (
+        db.query(OTPCode)
+        .filter(
+            OTPCode.email == email,
+            OTPCode.code == payload.code.strip(),
+            OTPCode.purpose == "reset",
+            OTPCode.is_used.is_(False),
+        )
+        .order_by(OTPCode.created_at.desc())
+        .first()
+    )
+    if not otp:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid password reset OTP code",
+        )
+
+    expires_at = otp.expires_at
+    if expires_at.tzinfo is None:
+        expires_at = expires_at.replace(tzinfo=timezone.utc)
+    if expires_at < now:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="OTP code has expired",
+        )
+
+    user = db.query(User).filter(User.email == email).first()
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="No account found for this email",
+        )
+
+    otp.is_used = True
+    user.password_hash = hash_password(payload.new_password)
+    db.commit()
+    return {"reset": True, "message": "Password updated successfully"}

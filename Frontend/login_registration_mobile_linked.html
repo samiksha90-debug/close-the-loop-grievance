@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login &amp; Registration — Close the Loop</title>
@@ -175,13 +175,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="theme.js"></script>
+  <script src="api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col bg-gradient-to-b from-light-surface-container-lowest via-light-surface to-info-container/40 max-w-md mx-auto relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Civic Brand Header -->
     <header class="px-gutter-lg pt-gutter-xl pb-gutter-sm flex flex-col items-center text-center gap-1 relative z-10">
-      <a href="close_the_loop_civic_portal_mobile.html" class="self-start inline-flex items-center gap-1 text-body-sm font-body text-light-primary hover:underline mb-1">
+      <a href="index.html" class="self-start inline-flex items-center gap-1 text-body-sm font-body text-light-primary hover:underline mb-1">
         <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
         <span>Civic Portal</span>
       </a>
@@ -656,4 +657,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="i18n.js"></script>
+  <script src="auth-client.js"></script>
 </body></html>

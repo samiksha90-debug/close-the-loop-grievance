@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AI Data Verification (Desktop) — Close the Loop Officer Portal</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -204,6 +205,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">smart_toy</span>
           <span>AI Verification</span>
         </a>
+        <a href="officer_profile_desktop%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+          <span>Officer Profile</span>
+        </a>
       </nav>
 
       <a href="../login_registration_desktop_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
@@ -219,7 +224,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <header class="bg-light-surface-container-lowest border-b border-light-outline-variant/60 px-gutter-xl py-gutter-md flex items-center justify-between sticky top-0 z-20">
         <div class="flex flex-col">
           <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">AI Data Verification</h1>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Automated duplicate, missing-field, and anomaly screening across 1,248 records</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Automated duplicate, missing-field, and anomaly screening across submitted records</p>
         </div>
 
         <div class="flex items-center gap-gutter-md">
@@ -227,13 +232,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-headline-md" aria-hidden="true">assignment</span>
             <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-overdue" aria-hidden="true"></span>
           </a>
-          <div class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60">
-            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">FO</div>
+          <a href="officer_profile_desktop%20(1).html" aria-label="Officer Profile" class="flex items-center gap-2.5 pl-gutter-sm border-l border-light-outline-variant/60 hover:opacity-80 transition-opacity">
+            <div data-ctl-user-initials class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">FO</div>
             <div class="flex flex-col">
-              <span class="font-body text-label-md text-light-on-surface">Field Officer</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Ward Nodal Desk</span>
+              <span data-ctl-user-name class="font-body text-label-md text-light-on-surface">Field Officer</span>
+              <span data-ctl-user-dept class="font-body text-label-sm text-light-on-surface-variant">Ward Nodal Desk</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -367,7 +372,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var label = document.getElementById('scan-btn-label');
       if (btn && label) {
         btn.addEventListener('click', function () {
-          label.textContent = 'Integration Placeholder — Backend AI API Required';
+          if (!window.CTL_API) return;
+          label.textContent = 'Scanning evidence queue...';
+          window.CTL_API.officerVerifications().then(function (items) {
+            label.textContent = 'Verified ' + (Array.isArray(items) ? items.length : 0) + ' Evidence Record(s)';
+            setTimeout(function () {
+              label.textContent = 'Run Verification Scan';
+            }, 2500);
+          }).catch(function () {
+            label.textContent = 'Run Verification Scan';
+          });
         });
       }
     })();
@@ -391,4 +405,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="../i18n.js"></script>
+  <script src="../officer-client.js"></script>
 </body></html>

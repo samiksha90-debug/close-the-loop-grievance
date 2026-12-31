@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Generator
 
-from sqlalchemy import create_engine
+from sqlalchemy import create_engine, text
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
 
 from config.config import settings
@@ -47,6 +47,24 @@ def init_db() -> None:
     from database import models  # noqa: F401
 
     Base.metadata.create_all(bind=engine)
+
+    # Idempotent additive migration for existing SQLite databases
+    if settings.DATABASE_URL.startswith("sqlite"):
+        with engine.begin() as conn:
+            existing_cols = {
+                row[1]
+                for row in conn.execute(text("PRAGMA table_info(grievances)")).fetchall()
+            }
+            additions = {
+                "ai_summary": "TEXT DEFAULT ''",
+                "ai_suggested_category": "VARCHAR(40)",
+                "ai_suggested_priority": "VARCHAR(16)",
+                "ai_confidence": "FLOAT",
+                "duplicate_of_tracking_id": "VARCHAR(32)",
+            }
+            for col_name, col_def in additions.items():
+                if col_name not in existing_cols:
+                    conn.execute(text(f"ALTER TABLE grievances ADD COLUMN {col_name} {col_def}"))
 
     with SessionLocal() as db:
         default_departments = [

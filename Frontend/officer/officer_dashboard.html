@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Officer Dashboard — Close the Loop Officer Portal</title>
@@ -175,179 +175,486 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
-  <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <div id="ctl-officer-workspace" class="min-h-screen flex flex-col lg:flex-row bg-light-surface">
 
-    <!-- Officer Portal Top App Bar -->
-    <header class="bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-20 shadow-sm">
-      <button id="officer-menu-open" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open Officer Portal menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary transition-colors duration-state-change ease-state-change hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
+    <!-- Mobile Sticky Top Bar -->
+    <header class="lg:hidden bg-light-primary text-light-on-primary px-gutter-lg py-gutter-md flex items-center justify-between sticky top-0 z-30 shadow-sm">
+      <button id="officer-menu-open" type="button" aria-label="Open Officer Portal menu" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-primary hover:bg-light-secondary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary">
         <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">menu</span>
       </button>
-
-      <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Officer Dashboard</h1>
-
       <div class="flex items-center gap-2">
-        <label for="lang-select" class="sr-only">Language</label>
-        <select id="lang-select" aria-label="Language" class="bg-light-secondary/40 border border-light-on-primary/30 rounded-full px-2 py-1 text-label-sm font-body text-light-on-primary focus:ring-0 cursor-pointer">
-          <option value="en" class="text-light-on-surface bg-light-surface-container-lowest">EN</option>
-          <option value="hi" class="text-light-on-surface bg-light-surface-container-lowest">हिन्दी</option>
-          <option value="mr" class="text-light-on-surface bg-light-surface-container-lowest">मराठी</option>
-        </select>
-        <a href="officer_profile%20(1).html" aria-label="Officer Profile" class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60 hover:opacity-90 transition-opacity">
-          FO
-        </a>
+        <img src="../assets/logo.png" alt="Close the Loop" class="w-7 h-7 rounded bg-white p-0.5 object-contain">
+        <span class="font-headline text-headline-md text-light-on-primary tracking-tight">Officer Dashboard</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="mobile-notif-btn" aria-label="Notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full hover:bg-light-secondary/30 text-light-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications</span>
+          <span id="mobile-notif-badge" class="hidden absolute -top-0.5 -right-0.5 min-w-4 h-4 px-1 rounded-full bg-overdue text-on-overdue font-body text-[10px] items-center justify-center tabular-nums">0</span>
+        </button>
+        <a href="officer_profile%20(1).html" aria-label="Officer Profile" data-ctl-user-initials class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">FO</a>
       </div>
     </header>
 
-    <!-- Slide-Over Officer Navigation Drawer -->
-    <div id="officer-drawer-backdrop" hidden class="fixed inset-0 bg-light-scrim/50 z-30 max-w-md mx-auto">
-      <nav aria-label="Officer portal navigation" class="w-72 min-h-[884px] bg-light-primary text-light-on-primary p-gutter-lg flex flex-col gap-gutter-lg shadow-xl" data-stitch-vh="min-h-[884px]===min-h-screen">
-        <div class="flex items-center justify-between pb-gutter-md border-b border-light-on-primary/20">
-          <div class="flex flex-col">
-            <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
-            <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+    <!-- Mobile Slide-Over Navigation Drawer -->
+    <div id="officer-drawer-backdrop" hidden class="fixed inset-0 bg-light-scrim/50 z-40 lg:hidden">
+      <nav aria-label="Officer mobile navigation" class="w-72 min-h-screen bg-light-primary text-light-on-primary p-gutter-lg flex flex-col justify-between shadow-xl overflow-y-auto">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between pb-gutter-md border-b border-light-on-primary/20">
+            <a href="../index.html" class="flex items-center gap-2.5">
+              <img src="../assets/logo.png" alt="Close the Loop" class="w-9 h-9 rounded bg-white p-0.5 object-contain">
+              <div class="flex flex-col">
+                <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
+                <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+              </div>
+            </a>
+            <button id="officer-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-primary hover:bg-light-secondary/30">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
+            </button>
           </div>
-          <button id="officer-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 rounded-full inline-flex items-center justify-center text-light-on-primary hover:bg-light-secondary/30">
-            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">close</span>
-          </button>
+
+          <ul class="flex flex-col gap-1.5">
+            <li>
+              <a href="officer_dashboard.html" aria-current="page" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg bg-light-secondary text-light-on-secondary font-body text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+                <span>Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="grievance_management%20(1).html" class="flex items-center justify-between gap-2 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="flex items-center gap-3"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">mail</span><span>My Queue</span></span>
+                <span data-queue-badge class="px-2 py-0.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ctl-queue-panel" data-sla-shortcut class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">schedule</span>
+                <span>SLA &amp; Deadlines</span>
+              </a>
+            </li>
+            <li>
+              <a href="ai_data_verification%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+                <span>AI Verification</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" data-open-notifications class="w-full text-left flex items-center justify-between gap-2 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="flex items-center gap-3"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span><span>Notifications</span></span>
+                <span data-notif-badge class="px-2 py-0.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums">0</span>
+              </button>
+            </li>
+            <li>
+              <a href="officer_profile%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
+                <span>My Performance</span>
+              </a>
+            </li>
+            <li>
+              <a href="officer_profile%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+                <span>My Profile</span>
+              </a>
+            </li>
+          </ul>
         </div>
 
-        <ul class="flex flex-col gap-1.5 flex-1">
-          <li><a href="officer_dashboard.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span><span>Officer Dashboard</span></a></li>
-          <li><a href="grievance_management%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span><span>Grievance Management</span></a></li>
-          <li><a href="ai_data_verification%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span><span>AI Verification</span></a></li>
-          <li><a href="officer_profile%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span>Officer Profile</span></a></li>
-        </ul>
-
-        <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
-          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
-          <span>Logout</span>
-        </a>
+        <div class="pt-gutter-md border-t border-light-on-primary/20 flex flex-col gap-3">
+          <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-gutter-md py-2 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg">
+            <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+            <span>Logout</span>
+          </a>
+          <p class="font-body text-label-md text-light-primary-container text-center">Listen. Resolve. Complete.</p>
+        </div>
       </nav>
     </div>
 
-    <!-- Main Content -->
-    <main class="flex-1 px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
-
-      <!-- Officer Welcome Strip -->
-      <section aria-label="Officer shift summary" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex items-center justify-between gap-3">
-        <div class="flex flex-col gap-0.5">
-          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Ward Nodal Desk • Shift Active</span>
-          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Officer R. Mehta</h2>
-        </div>
-        <span class="px-2.5 py-1 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">SLA 92%</span>
-      </section>
-
-      <!-- 2x2 Operational KPI Grid -->
-      <section aria-label="Officer caseload metrics" class="grid grid-cols-2 gap-gutter-md">
-        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assigned Cases</span>
-            <span class="material-symbols-outlined text-headline-sm text-info" aria-hidden="true">inbox</span>
+    <!-- Persistent Left Navy Desktop Sidebar -->
+    <aside class="hidden lg:flex w-60 min-h-screen bg-light-primary text-light-on-primary flex-col justify-between p-gutter-lg shrink-0 sticky top-0 h-screen overflow-y-auto">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../index.html" class="flex flex-col items-center gap-gutter-sm text-center pt-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-on-primary rounded-md">
+          <div class="w-14 h-14 rounded-xl bg-white p-1.5 flex items-center justify-center shadow-sm overflow-hidden">
+            <img src="../assets/logo.png" alt="Close the Loop Civic Accountability Portal" class="w-full h-full object-contain">
           </div>
-          <span class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">48</span>
+          <span class="font-headline text-headline-sm text-light-on-primary">Close the Loop</span>
+          <span class="font-body text-label-sm text-light-primary-container">Officer Portal</span>
+        </a>
+
+        <nav aria-label="Officer portal navigation">
+          <ul class="flex flex-col gap-1.5">
+            <li>
+              <a href="officer_dashboard.html" aria-current="page" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg bg-light-secondary text-light-on-secondary font-body text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">home</span>
+                <span data-design-text-token="label-lg">Dashboard</span>
+              </a>
+            </li>
+            <li>
+              <a href="grievance_management%20(1).html" class="flex items-center justify-between gap-2 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">mail</span>
+                  <span data-design-text-token="label-lg">My Queue</span>
+                </span>
+                <span id="nav-queue-badge" data-queue-badge class="px-2 py-0.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="#ctl-queue-panel" data-sla-shortcut class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">schedule</span>
+                <span data-design-text-token="label-lg">SLA &amp; Deadlines</span>
+              </a>
+            </li>
+            <li>
+              <a href="ai_data_verification%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-lg">AI Verification</span>
+              </a>
+            </li>
+            <li>
+              <button type="button" data-open-notifications class="w-full text-left flex items-center justify-between gap-2 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">notifications</span>
+                  <span data-design-text-token="label-lg">Notifications</span>
+                </span>
+                <span id="nav-notif-badge" data-notif-badge class="px-2 py-0.5 rounded-full bg-overdue text-on-overdue font-body text-label-sm tabular-nums" data-design-text-token="label-sm">0</span>
+              </button>
+            </li>
+            <li>
+              <a href="officer_profile%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">bar_chart</span>
+                <span data-design-text-token="label-lg">My Performance</span>
+              </a>
+            </li>
+            <li>
+              <a href="officer_profile%20(1).html" class="flex items-center gap-3 px-gutter-md py-2.5 rounded-lg text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>
+                <span data-design-text-token="label-lg">My Profile</span>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-on-primary/20 flex flex-col gap-3">
+        <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-gutter-md py-2 rounded-lg text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </a>
+        <p class="font-body text-label-md text-light-primary-container text-center" data-design-text-token="label-md">Listen. Resolve. Complete.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Top Header -->
+      <header class="px-gutter-lg lg:px-gutter-xl py-gutter-md lg:py-gutter-lg bg-light-surface-container-lowest border-b border-light-outline-variant/50 flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-20">
+        <div class="flex flex-col gap-0.5 min-w-0">
+          <h1 class="font-headline text-headline-md lg:text-headline-lg text-light-primary tracking-tight truncate" data-design-text-token="headline-lg">
+            <span id="ctl-greeting-prefix">Good Morning</span>, <span data-ctl-user-name>Officer</span>!
+          </h1>
+          <p class="font-body text-body-sm lg:text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Here's what needs your attention today.</p>
         </div>
 
-        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SLA Due &lt;24h</span>
-            <span class="material-symbols-outlined text-headline-sm text-pending" aria-hidden="true">schedule</span>
+        <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0 flex-wrap">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant/70 text-light-on-surface">
+            <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">language</span>
+            <label for="lang-select" class="sr-only">Language</label>
+            <select id="lang-select" class="bg-transparent border-0 p-0 pr-4 font-body text-label-sm text-light-on-surface focus:ring-0 cursor-pointer">
+              <option value="en">English</option>
+              <option value="hi">हिन्दी</option>
+              <option value="mr">मराठी</option>
+            </select>
           </div>
-          <span class="font-headline text-headline-lg text-pending tabular-nums" data-design-text-token="headline-lg">9</span>
-        </div>
-
-        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">AI Flagged</span>
-            <span class="material-symbols-outlined text-headline-sm text-overdue" aria-hidden="true">warning</span>
+          <div class="hidden sm:inline-flex items-center gap-2 font-body text-body-sm text-light-on-surface">
+            <span class="w-2.5 h-2.5 rounded-full bg-resolved shrink-0" aria-hidden="true"></span>
+            <span id="ctl-system-status-text" data-design-text-token="body-sm">System Online</span>
           </div>
-          <span class="font-headline text-headline-lg text-overdue tabular-nums" data-design-text-token="headline-lg">6</span>
-        </div>
-
-        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-1">
-          <div class="flex items-center justify-between">
-            <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Resolved Today</span>
-            <span class="material-symbols-outlined text-headline-sm text-resolved" aria-hidden="true">check_circle</span>
-          </div>
-          <span class="font-headline text-headline-lg text-resolved tabular-nums" data-design-text-token="headline-lg">14</span>
-        </div>
-      </section>
-
-      <!-- Priority SLA Queue -->
-      <section aria-label="Priority SLA cases" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Priority SLA Queue</h2>
-          <a href="grievance_management%20(1).html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
-            <span>View Queue</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
+          <span class="hidden md:inline-block h-4 w-px bg-light-outline-variant" aria-hidden="true"></span>
+          <span id="ctl-live-clock" class="hidden md:inline font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">—</span>
+          <a href="officer_profile%20(1).html" aria-label="Officer Profile" data-ctl-user-initials class="hidden lg:flex w-10 h-10 rounded-full bg-light-primary text-light-on-primary font-headline text-label-lg items-center justify-center shrink-0 hover:opacity-90 transition-opacity">
+            FO
           </a>
         </div>
+      </header>
 
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-2">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex flex-col gap-0.5">
-              <span class="font-mono text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">#CLT20261232</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Education • Ward 14 School</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-overdue-container text-on-overdue-container font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">Breached 4h</span>
+      <!-- Notifications Banner Drawer -->
+      <section id="ctl-notif-drawer" hidden aria-label="Officer notifications" class="mx-gutter-lg lg:mx-gutter-xl mt-gutter-md bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-md shadow-md flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-primary">Notifications</h2>
+          <div class="flex items-center gap-2">
+            <button type="button" id="ctl-mark-all-read" class="px-2.5 py-1 rounded-md text-label-sm text-light-secondary hover:bg-info-container/40">Mark all read</button>
+            <button type="button" id="ctl-close-notif" aria-label="Close notifications" class="w-8 h-8 rounded-full inline-flex items-center justify-center hover:bg-light-surface-container">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">close</span>
+            </button>
           </div>
-          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">School infrastructure roof repair and drinking water filtration issue.</p>
-          <div class="pt-1 flex justify-end">
-            <a href="grievance_management%20(1).html" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-body text-label-sm hover:bg-light-secondary transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Open Case</a>
-          </div>
-        </article>
-
-        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md shadow-sm flex flex-col gap-2">
-          <div class="flex items-start justify-between gap-2">
-            <div class="flex flex-col gap-0.5">
-              <span class="font-mono text-title-md text-light-primary tabular-nums" data-design-text-token="title-md">#CLT20261234</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Health Dept • Ward 12 Clinic</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm tabular-nums shrink-0" data-design-text-token="label-sm">14h left</span>
-          </div>
-          <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Need better medical facilities and diagnostic stock at Ward 12 clinic.</p>
-          <div class="pt-1 flex justify-end">
-            <a href="grievance_management%20(1).html" class="px-3 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm hover:bg-light-surface-container transition-colors duration-state-change ease-state-change" data-design-text-token="label-sm">Assign Action</a>
-          </div>
-        </article>
-      </section>
-
-      <!-- Pending AI Verifications -->
-      <section aria-label="Pending AI verifications" class="flex flex-col gap-gutter-md">
-        <div class="flex items-center justify-between">
-          <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pending AI Verifications</h2>
-          <a href="ai_data_verification%20(1).html" class="font-body text-label-md text-light-secondary hover:underline inline-flex items-center gap-1" data-design-text-token="label-md">
-            <span>Review Flags</span>
-            <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_forward</span>
-          </a>
         </div>
-
-        <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 divide-y divide-light-outline-variant/40 shadow-sm">
-          <a href="ai_data_verification%20(1).html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-            <div class="flex flex-col gap-0.5 min-w-0">
-              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">#CLT20261235 • Duplicate Photo</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">94% visual match with Ward 7 report</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Review</span>
-          </a>
-
-          <a href="ai_data_verification%20(1).html" class="p-gutter-md flex items-center justify-between gap-3 hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change">
-            <div class="flex flex-col gap-0.5 min-w-0">
-              <span class="font-mono text-mono-sm text-light-primary tabular-nums" data-design-text-token="mono-sm">#CLT20261231 • Missing Geo-Tag</span>
-              <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Evidence EXIF coordinates absent</span>
-            </div>
-            <span class="px-2.5 py-0.5 rounded-full bg-overdue-container text-on-overdue-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Flagged</span>
-          </a>
+        <div id="ctl-notif-list" class="flex flex-col gap-2 max-h-60 overflow-y-auto text-body-sm">
+          <p class="text-light-on-surface-variant">Loading notifications...</p>
         </div>
       </section>
 
-    </main>
+      <!-- Main Content -->
+      <main class="flex-1 px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
 
+        <!-- 4 KPI Cards Row (Responsive 2x2 on mobile, 4-col on desktop) -->
+        <section aria-label="Officer queue summary" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+          <article class="h-full rounded-xl bg-overdue-container/60 border border-overdue/20 p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-overdue flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">schedule</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span id="kpi-overdue" class="font-headline text-headline-lg text-overdue tabular-nums leading-none" data-design-text-token="headline-lg">0</span>
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Overdue</span>
+              <span class="font-body text-label-sm text-overdue" data-design-text-token="label-sm">Needs immediate attention</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-xl bg-info-container/70 border border-info/20 p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-secondary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span id="kpi-due-today" class="font-headline text-headline-lg text-light-secondary tabular-nums leading-none" data-design-text-token="headline-lg">0</span>
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Due Today</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Deadline approaching</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-xl bg-resolved-container/70 border border-resolved/20 p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-resolved flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">sync</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span id="kpi-returned" class="font-headline text-headline-lg text-resolved tabular-nums leading-none" data-design-text-token="headline-lg">0</span>
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Returned</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">More work needed</span>
+            </div>
+          </article>
+
+          <article class="h-full rounded-xl bg-light-primary-container/60 border border-light-primary/20 p-gutter-md flex items-center gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-light-surface-container-lowest text-light-primary flex items-center justify-center shrink-0 shadow-sm">
+              <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">groups</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <span id="kpi-awaiting" class="font-headline text-headline-lg text-light-primary tabular-nums leading-none" data-design-text-token="headline-lg">0</span>
+              <span class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">Awaiting Citizen</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Citizen response pending</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- 3-Column Officer Workspace (Stacks on mobile, 12-col grid on desktop) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+
+          <!-- Column 1: My Queue -->
+          <section id="ctl-queue-panel" aria-label="My Queue" class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+            <header class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">My Queue</h2>
+              <select id="queue-filter" aria-label="Filter queue by priority" class="px-2.5 py-1 rounded-md bg-light-surface-container-lowest text-light-primary font-body text-label-sm border-0 focus:ring-2 focus:ring-light-secondary">
+                <option value="all">Filter: All</option>
+                <option value="urgent">SLA Urgent</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </header>
+
+            <div id="ctl-queue-list" class="divide-y divide-light-outline-variant/40 max-h-[640px] overflow-y-auto">
+              <div class="p-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant">
+                Loading your assigned grievances...
+              </div>
+            </div>
+          </section>
+
+          <!-- Column 2: Active Ticket Details -->
+          <section aria-label="Ticket details" class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+            <header class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+              <h2 id="detail-ticket-id" class="font-headline text-title-md text-light-on-primary font-mono" data-design-text-token="title-md">Select a Ticket</h2>
+              <span id="detail-priority" class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-body text-label-sm" data-design-text-token="label-sm">—</span>
+            </header>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 id="detail-title" class="font-headline text-headline-md text-light-primary" data-design-text-token="headline-md">No ticket selected</h3>
+                  <span id="detail-status-badge" class="px-2 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm shrink-0">—</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-x-gutter-md gap-y-1 font-body text-body-sm text-light-on-surface-variant">
+                  <span class="inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">location_on</span>
+                    <span id="detail-meta">—</span>
+                  </span>
+                  <span class="inline-flex items-center gap-1 tabular-nums">
+                    <span class="material-symbols-outlined text-label-lg" aria-hidden="true">event</span>
+                    <span id="detail-sla">—</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- AI Summary Box -->
+              <div class="rounded-lg bg-info-container/60 border border-info/20 p-gutter-md flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="inline-flex items-center gap-1.5 font-headline text-label-lg text-light-primary">
+                    <span class="material-symbols-outlined text-headline-sm text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+                    <span data-design-text-token="label-lg">AI Summary</span>
+                  </div>
+                  <button type="button" id="ctl-refresh-ai-btn" class="text-label-sm font-body text-light-secondary hover:underline hidden">Analyze with Gemini</button>
+                </div>
+                <p id="detail-summary" class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">Select an assigned grievance from My Queue to view its Gemini AI summary, citizen evidence, and SLA timeline.</p>
+              </div>
+
+              <!-- Evidence Photo + Location Map -->
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <div id="ctl-evidence-photo-box" class="rounded-lg overflow-hidden border border-light-outline-variant/60 bg-light-surface-container-low h-28 flex items-center justify-center">
+                  <img id="ctl-detail-evidence-img" src="" alt="Citizen evidence photo" class="w-full h-full object-cover" hidden>
+                  <div id="ctl-detail-evidence-empty" class="flex flex-col items-center gap-1 text-light-on-surface-variant p-2 text-center">
+                    <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_camera</span>
+                    <span class="font-body text-label-sm">No citizen photo</span>
+                  </div>
+                </div>
+                <div class="relative rounded-lg overflow-hidden border border-light-outline-variant/60 bg-info-container/30 h-28 flex flex-col items-center justify-center p-2 text-center">
+                  <span class="material-symbols-outlined text-headline-lg text-light-secondary" aria-hidden="true">map</span>
+                  <span id="ctl-detail-coords" class="font-mono text-[11px] text-light-on-surface-variant mt-1">No GPS coordinates</span>
+                  <a id="ctl-detail-osm-link" href="https://www.openstreetmap.org" target="_blank" rel="noopener noreferrer" hidden class="mt-1 inline-flex items-center gap-1 font-body text-label-sm text-light-secondary hover:underline">
+                    <span>OpenStreetMap</span>
+                    <span class="material-symbols-outlined text-label-sm" aria-hidden="true">open_in_new</span>
+                  </a>
+                  <span id="ctl-detail-ward-tag" class="absolute top-2 right-2 px-2 py-0.5 rounded-md bg-light-surface-container-lowest/95 text-light-primary font-body text-label-sm shadow-sm">—</span>
+                </div>
+              </div>
+
+              <!-- Timeline -->
+              <div class="flex flex-col gap-2">
+                <h4 class="inline-flex items-center gap-1.5 font-headline text-title-md text-light-primary" data-design-text-token="title-md">
+                  <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">schedule</span>
+                  <span>Timeline</span>
+                </h4>
+                <ul id="ctl-detail-timeline" class="flex flex-col gap-2 font-body text-body-sm">
+                  <li class="text-light-on-surface-variant">Select a ticket to load workflow history.</li>
+                </ul>
+              </div>
+
+              <!-- Similar Complaints Nearby -->
+              <div class="rounded-lg bg-info-container/40 border border-info/20 p-gutter-sm flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0" aria-hidden="true">bar_chart</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-label-md text-light-primary" data-design-text-token="label-md">Similar Complaints Nearby</span>
+                    <span id="ctl-similar-summary" class="font-body text-label-sm text-light-on-surface-variant tabular-nums truncate" data-design-text-token="label-sm">Select a ticket to scan semantic matches</span>
+                  </div>
+                </div>
+                <a href="grievance_management%20(1).html" class="inline-flex items-center gap-1 font-body text-label-md text-light-secondary hover:underline shrink-0">
+                  <span>View</span>
+                  <span class="material-symbols-outlined text-label-lg" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <!-- Column 3: Definition of Fixed -->
+          <section aria-label="Definition of Fixed" class="lg:col-span-4 bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 shadow-sm overflow-hidden flex flex-col">
+            <header class="bg-light-primary text-light-on-primary px-gutter-md py-gutter-sm flex items-center justify-between gap-2">
+              <h2 class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">Definition of Fixed</h2>
+              <span class="material-symbols-outlined text-headline-sm text-light-primary-container" aria-hidden="true">info</span>
+            </header>
+
+            <div class="p-gutter-md flex flex-col gap-gutter-md">
+              <!-- Checklist Item 1 -->
+              <div class="flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant/40">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span id="ctl-dof-step1-icon" class="material-symbols-outlined text-headline-md text-light-on-surface-variant shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">pending</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Site inspection logged</span>
+                    <span id="ctl-dof-step1-sub" class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Awaiting resolution proof</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <img id="ctl-dof-existing-thumb" src="" alt="Uploaded resolution photo" class="w-11 h-11 rounded-md object-cover border border-light-outline-variant/60" hidden>
+                  <span id="ctl-dof-step1-badge" class="px-2.5 py-1 rounded-md bg-pending-container text-on-pending-container font-body text-label-sm" data-design-text-token="label-sm">Pending</span>
+                </div>
+              </div>
+
+              <!-- Checklist Item 2: Proof Photo 1 -->
+              <div class="proof-step flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant/40">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="proof-icon material-symbols-outlined text-headline-md text-pending shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">warning</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">After-repair photo</span>
+                    <span class="proof-sub font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Upload clear photo</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="w-11 h-11 rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low flex items-center justify-center overflow-hidden">
+                    <img src="" alt="After-repair proof" class="proof-thumb w-full h-full object-cover" hidden>
+                    <span class="proof-placeholder material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">cloud_upload</span>
+                  </div>
+                  <label class="px-3 py-1.5 rounded-md border border-light-secondary text-light-secondary font-body text-label-sm cursor-pointer hover:bg-info-container/40 transition-colors">
+                    <span class="proof-btn-label">Add proof</span>
+                    <input type="file" accept="image/*" class="proof-input sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Checklist Item 3: Proof Photo 2 -->
+              <div class="proof-step flex items-center justify-between gap-2 pb-gutter-sm border-b border-light-outline-variant/40">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="proof-icon material-symbols-outlined text-headline-md text-light-on-surface-variant shrink-0" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">do_not_disturb_on</span>
+                  <div class="flex flex-col min-w-0">
+                    <span class="font-headline text-label-lg text-light-on-surface" data-design-text-token="label-lg">Service working proof</span>
+                    <span class="proof-sub font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Optional verification photo</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <div class="w-11 h-11 rounded-md border border-dashed border-light-outline-variant bg-light-surface-container-low flex items-center justify-center overflow-hidden">
+                    <img src="" alt="Service verification proof" class="proof-thumb w-full h-full object-cover" hidden>
+                    <span class="proof-placeholder material-symbols-outlined text-headline-sm text-light-on-surface-variant" aria-hidden="true">cloud_upload</span>
+                  </div>
+                  <label class="px-3 py-1.5 rounded-md border border-light-secondary text-light-secondary font-body text-label-sm cursor-pointer hover:bg-info-container/40 transition-colors">
+                    <span class="proof-btn-label">Add proof</span>
+                    <input type="file" accept="image/*" class="proof-input sr-only">
+                  </label>
+                </div>
+              </div>
+
+              <!-- Officer Note -->
+              <label class="flex flex-col gap-1">
+                <span class="font-body text-label-sm text-light-on-surface-variant">Officer resolution note</span>
+                <input id="ctl-resolution-note" type="text" placeholder="Summarize action taken for citizen verification..." class="w-full px-3 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface text-body-sm focus:ring-2 focus:ring-light-secondary">
+              </label>
+
+              <!-- AI Suggestion Box -->
+              <div class="rounded-lg bg-info-container/60 border border-info/20 p-gutter-md flex items-start gap-2">
+                <span class="material-symbols-outlined text-headline-sm text-light-secondary shrink-0 mt-0.5" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">auto_awesome</span>
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-headline text-label-md text-light-primary" data-design-text-token="label-md">AI suggestion:</span>
+                  <p id="ctl-ai-suggestion" class="font-body text-body-sm text-light-on-surface text-pretty" data-design-text-token="body-sm">Upload at least one clear after-repair photo to verify work completion and enable Submit resolution.</p>
+                </div>
+              </div>
+
+              <!-- Submit Resolution Button -->
+              <button id="submit-resolution-btn" type="button" disabled class="w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-high text-light-on-surface-variant font-body text-label-lg cursor-not-allowed transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">check</span>
+                <span id="submit-resolution-label" data-design-text-token="label-lg">Submit resolution</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
   </div>
 
   <script>
     (function () {
+      if (!window.CTL_API) return;
+      var API = window.CTL_API;
+      var user = API.requireAuth(['officer', 'admin']);
+      if (!user) return;
+      API.hydrateProfileElements(user);
+
+      // Mobile drawer controls
       var openBtn = document.getElementById('officer-menu-open');
       var closeBtn = document.getElementById('officer-menu-close');
       var drawer = document.getElementById('officer-drawer-backdrop');
@@ -356,10 +663,506 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         closeBtn.addEventListener('click', function () { drawer.hidden = true; });
         drawer.addEventListener('click', function (e) { if (e.target === drawer) drawer.hidden = true; });
       }
+
+      // Live greeting & clock
+      var greetEl = document.getElementById('ctl-greeting-prefix');
+      var clockEl = document.getElementById('ctl-live-clock');
+      function updateClock() {
+        var now = new Date();
+        var hr = now.getHours();
+        if (greetEl) {
+          greetEl.textContent = hr < 12 ? 'Good Morning' : hr < 17 ? 'Good Afternoon' : 'Good Evening';
+        }
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleDateString(undefined, { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' }) +
+            ' • ' + now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      var state = {
+        grievances: [],
+        selected: null,
+        attachedFiles: [],
+        filter: 'all'
+      };
+
+      var filterSelect = document.getElementById('queue-filter');
+      var queueListEl = document.getElementById('ctl-queue-list');
+      var submitBtn = document.getElementById('submit-resolution-btn');
+      var submitLabel = document.getElementById('submit-resolution-label');
+
+      function priorityBadge(priority) {
+        var p = (priority || 'medium').toLowerCase();
+        if (p === 'high' || p === 'critical') return { cls: 'bg-overdue-container text-on-overdue-container', text: p.charAt(0).toUpperCase() + p.slice(1) };
+        if (p === 'low') return { cls: 'bg-resolved-container text-on-resolved-container', text: 'Low' };
+        return { cls: 'bg-pending-container text-on-pending-container', text: 'Medium' };
+      }
+
+      function statusBadge(status) {
+        var s = (status || 'submitted').toLowerCase();
+        if (s === 'resolved' || s === 'closed') return 'bg-resolved-container text-on-resolved-container';
+        if (s === 'escalated' || s === 'reopened' || s === 'rejected') return 'bg-overdue-container text-on-overdue-container';
+        if (s === 'in_progress' || s === 'assigned') return 'bg-info-container text-on-info-container';
+        return 'bg-pending-container text-on-pending-container';
+      }
+
+      function formatRelTime(isoStr) {
+        if (!isoStr) return 'Recently';
+        var dt = new Date(isoStr);
+        var diffMin = Math.max(0, Math.round((Date.now() - dt.getTime()) / 60000));
+        if (diffMin < 1) return 'Just now';
+        if (diffMin < 60) return diffMin + 'm ago';
+        var hr = Math.round(diffMin / 60);
+        if (hr < 24) return hr + 'h ago';
+        return Math.round(hr / 24) + 'd ago';
+      }
+
+      function formatSlaText(g) {
+        if (!g || !g.sla) return 'No SLA';
+        if (g.sla.is_breached) return 'Breached (' + Math.abs(Math.round(g.sla.remaining_hours || 0)) + 'h over)';
+        var hrs = Math.round(g.sla.remaining_hours || 0);
+        if (hrs < 24) return 'SLA: ' + hrs + 'h left';
+        return 'SLA: ' + Math.round(hrs / 24) + 'd left';
+      }
+
+      function resetProofSteps() {
+        state.attachedFiles = [];
+        document.querySelectorAll('.proof-step').forEach(function (step) {
+          var input = step.querySelector('.proof-input');
+          var thumb = step.querySelector('.proof-thumb');
+          var ph = step.querySelector('.proof-placeholder');
+          var icon = step.querySelector('.proof-icon');
+          var sub = step.querySelector('.proof-sub');
+          var btnLbl = step.querySelector('.proof-btn-label');
+          if (input) input.value = '';
+          if (thumb) { thumb.src = ''; thumb.hidden = true; }
+          if (ph) ph.hidden = false;
+          if (icon) {
+            icon.textContent = 'warning';
+            icon.className = 'proof-icon material-symbols-outlined text-headline-md text-pending shrink-0';
+          }
+          if (sub) sub.textContent = 'Upload clear photo';
+          if (btnLbl) btnLbl.textContent = 'Add proof';
+        });
+        updateSubmitButtonState();
+      }
+
+      function updateSubmitButtonState() {
+        if (!submitBtn || !submitLabel) return;
+        var g = state.selected;
+        var hasExistingAfter = g && Array.isArray(g.evidence) && g.evidence.some(function (ev) { return ev.evidence_type === 'after'; });
+        var hasNew = state.attachedFiles.some(Boolean);
+        var isClosed = g && (g.status === 'closed' || g.status === 'rejected');
+        if (g && !isClosed && (hasNew || hasExistingAfter)) {
+          submitBtn.disabled = false;
+          submitBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-md rounded-lg bg-resolved text-on-resolved font-body text-label-lg cursor-pointer hover:opacity-90 transition-opacity duration-state-change';
+          submitLabel.textContent = g.status === 'resolved' ? 'Update resolution proof' : 'Submit resolution';
+        } else {
+          submitBtn.disabled = true;
+          submitBtn.className = 'w-full inline-flex items-center justify-center gap-2 px-gutter-lg py-gutter-md rounded-lg bg-light-surface-container-high text-light-on-surface-variant font-body text-label-lg cursor-not-allowed transition-colors duration-state-change';
+          submitLabel.textContent = isClosed ? 'Case Closed' : 'Submit resolution';
+        }
+      }
+
+      function renderDetails(g) {
+        if (!g) return;
+        state.selected = g;
+
+        var idEl = document.getElementById('detail-ticket-id');
+        var priEl = document.getElementById('detail-priority');
+        var titleEl = document.getElementById('detail-title');
+        var stEl = document.getElementById('detail-status-badge');
+        var metaEl = document.getElementById('detail-meta');
+        var slaEl = document.getElementById('detail-sla');
+        var sumEl = document.getElementById('detail-summary');
+        var aiBtn = document.getElementById('ctl-refresh-ai-btn');
+        var evImg = document.getElementById('ctl-detail-evidence-img');
+        var evEmpty = document.getElementById('ctl-detail-evidence-empty');
+        var coordsEl = document.getElementById('ctl-detail-coords');
+        var osmLink = document.getElementById('ctl-detail-osm-link');
+        var wardTag = document.getElementById('ctl-detail-ward-tag');
+        var timelineEl = document.getElementById('ctl-detail-timeline');
+        var similarEl = document.getElementById('ctl-similar-summary');
+
+        var pBadge = priorityBadge(g.priority);
+        if (idEl) idEl.textContent = 'Ticket #' + g.tracking_id;
+        if (priEl) {
+          priEl.className = 'px-2.5 py-0.5 rounded-full font-body text-label-sm ' + pBadge.cls;
+          priEl.textContent = pBadge.text + ' Priority';
+        }
+        if (titleEl) titleEl.textContent = g.title;
+        if (stEl) {
+          stEl.className = 'px-2 py-0.5 rounded-full font-body text-label-sm shrink-0 ' + statusBadge(g.status);
+          stEl.textContent = (g.status || '').replace('_', ' ');
+        }
+        if (metaEl) metaEl.textContent = (g.ward || g.location_text || 'Assigned Ward') + ' • Reported: ' + formatRelTime(g.created_at);
+        if (slaEl) slaEl.textContent = formatSlaText(g);
+        if (sumEl) sumEl.textContent = g.ai_summary || g.description;
+        if (aiBtn) {
+          aiBtn.classList.remove('hidden');
+          aiBtn.onclick = function () {
+            aiBtn.textContent = 'Analyzing...';
+            API.aiAnalyze({ title: g.title, description: g.description, location_text: g.location_text || g.ward || '' })
+              .then(function (ai) {
+                if (sumEl && ai.summary) sumEl.textContent = ai.summary;
+                aiBtn.textContent = 'Analyze with Gemini';
+              })
+              .catch(function (err) {
+                API.showToast(err.message, 'error');
+                aiBtn.textContent = 'Analyze with Gemini';
+              });
+          };
+        }
+
+        // Evidence image
+        var evList = Array.isArray(g.evidence) ? g.evidence : [];
+        var citizenEv = evList.find(function (ev) { return ev.evidence_type === 'supporting' || ev.evidence_type === 'before'; }) || evList[0];
+        if (citizenEv && citizenEv.file_url && evImg && evEmpty) {
+          evImg.src = API.resolveFileUrl(citizenEv.file_url);
+          evImg.hidden = false;
+          evEmpty.hidden = true;
+        } else if (evImg && evEmpty) {
+          evImg.hidden = true;
+          evEmpty.hidden = false;
+        }
+
+        // After evidence checklist item 1
+        var afterEv = evList.find(function (ev) { return ev.evidence_type === 'after'; });
+        var step1Icon = document.getElementById('ctl-dof-step1-icon');
+        var step1Sub = document.getElementById('ctl-dof-step1-sub');
+        var step1Badge = document.getElementById('ctl-dof-step1-badge');
+        var step1Thumb = document.getElementById('ctl-dof-existing-thumb');
+        if (afterEv) {
+          if (step1Icon) { step1Icon.textContent = 'check_circle'; step1Icon.className = 'material-symbols-outlined text-headline-md text-resolved shrink-0'; }
+          if (step1Sub) step1Sub.textContent = afterEv.ai_verified ? 'Photo evidence verified' : 'After-photo uploaded';
+          if (step1Badge) { step1Badge.textContent = 'Complete'; step1Badge.className = 'px-2.5 py-1 rounded-md bg-resolved-container text-on-resolved-container font-body text-label-sm'; }
+          if (step1Thumb) { step1Thumb.src = API.resolveFileUrl(afterEv.file_url); step1Thumb.hidden = false; }
+        } else {
+          if (step1Icon) { step1Icon.textContent = 'pending'; step1Icon.className = 'material-symbols-outlined text-headline-md text-light-on-surface-variant shrink-0'; }
+          if (step1Sub) step1Sub.textContent = g.status === 'resolved' || g.status === 'closed' ? 'Marked resolved' : 'Awaiting resolution proof';
+          if (step1Badge) { step1Badge.textContent = g.status === 'resolved' || g.status === 'closed' ? 'Done' : 'Pending'; step1Badge.className = 'px-2.5 py-1 rounded-md bg-pending-container text-on-pending-container font-body text-label-sm'; }
+          if (step1Thumb) { step1Thumb.src = ''; step1Thumb.hidden = true; }
+        }
+
+        // Map/ward metadata
+        if (wardTag) wardTag.textContent = g.ward || g.category || 'Civic';
+        if (g.latitude !== null && g.latitude !== undefined && g.longitude !== null && g.longitude !== undefined) {
+          if (coordsEl) coordsEl.textContent = Number(g.latitude).toFixed(4) + ', ' + Number(g.longitude).toFixed(4);
+          if (osmLink) {
+            osmLink.href = 'https://www.openstreetmap.org/?mlat=' + encodeURIComponent(g.latitude) + '&mlon=' + encodeURIComponent(g.longitude) + '#map=16/' + encodeURIComponent(g.latitude) + '/' + encodeURIComponent(g.longitude);
+            osmLink.hidden = false;
+          }
+        } else {
+          if (coordsEl) coordsEl.textContent = g.location_text || 'Location attached in text';
+          if (osmLink) osmLink.hidden = true;
+        }
+
+        if (timelineEl) timelineEl.innerHTML = '<li class="text-light-on-surface-variant">Loading timeline...</li>';
+        API.getGrievance(g.tracking_id).then(function (full) {
+          if (!state.selected || state.selected.tracking_id !== full.tracking_id) return;
+          state.selected = full;
+          updateSubmitButtonState();
+          var hist = Array.isArray(full.history) ? full.history : [];
+          if (timelineEl) {
+            timelineEl.innerHTML = '';
+            if (!hist.length) {
+              var li0 = document.createElement('li');
+              li0.className = 'text-light-on-surface-variant';
+              li0.textContent = 'Submitted ' + formatRelTime(full.created_at);
+              timelineEl.appendChild(li0);
+            } else {
+              hist.slice(-5).forEach(function (h, idx) {
+                var li = document.createElement('li');
+                li.className = 'flex items-start gap-2.5';
+                var dot = document.createElement('span');
+                dot.className = 'w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ' + (idx === hist.length - 1 ? 'bg-light-secondary' : 'bg-light-outline-variant');
+                var tm = document.createElement('span');
+                tm.className = 'w-16 text-light-on-surface-variant tabular-nums shrink-0';
+                tm.textContent = formatRelTime(h.created_at);
+                var tx = document.createElement('span');
+                tx.className = 'text-light-on-surface';
+                tx.textContent = h.note || ('Status -> ' + (h.to_status || '').replace('_', ' '));
+                li.appendChild(dot);
+                li.appendChild(tm);
+                li.appendChild(tx);
+                timelineEl.appendChild(li);
+              });
+            }
+          }
+        }).catch(function () {});
+
+        if (similarEl) {
+          similarEl.textContent = 'Checking semantic matches...';
+          API.aiSimilar((g.title || '') + ' ' + (g.category || ''), 4).then(function (matches) {
+            var others = (Array.isArray(matches) ? matches : []).filter(function (m) { return m.tracking_id !== g.tracking_id; });
+            similarEl.textContent = others.length
+              ? (others.length + ' similar case' + (others.length > 1 ? 's' : '') + ' found (top: #' + others[0].tracking_id + ')')
+              : ('No similar complaints found in ' + (g.ward || 'this area'));
+          }).catch(function () {
+            similarEl.textContent = 'Semantic search ready';
+          });
+        }
+
+        resetProofSteps();
+      }
+
+      function renderQueue() {
+        if (!queueListEl) return;
+        var filtered = state.grievances.filter(function (g) {
+          if (state.filter === 'all') return true;
+          if (state.filter === 'urgent') return g.sla && (g.sla.is_breached || g.sla.status === 'at_risk');
+          return (g.priority || 'medium').toLowerCase() === state.filter;
+        });
+
+        queueListEl.innerHTML = '';
+        if (!filtered.length) {
+          var empty = document.createElement('div');
+          empty.className = 'p-gutter-lg text-center font-body text-body-sm text-light-on-surface-variant';
+          empty.textContent = 'No grievances match the selected filter.';
+          queueListEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (g, idx) {
+          var pBadge = priorityBadge(g.priority);
+          var isSelected = state.selected ? state.selected.tracking_id === g.tracking_id : idx === 0;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'queue-item w-full text-left p-gutter-md transition-colors duration-state-change flex flex-col gap-1.5 ' +
+            (isSelected ? 'bg-info-container/40 hover:bg-info-container/60' : 'hover:bg-light-surface-container-low');
+
+          var topRow = document.createElement('div');
+          topRow.className = 'flex items-center justify-between gap-2';
+          var idSpan = document.createElement('span');
+          idSpan.className = 'font-mono text-mono-sm text-light-primary';
+          idSpan.textContent = '#' + g.tracking_id;
+          var priSpan = document.createElement('span');
+          priSpan.className = 'px-2 py-0.5 rounded-full font-body text-label-sm ' + pBadge.cls;
+          priSpan.textContent = pBadge.text;
+          topRow.appendChild(idSpan);
+          topRow.appendChild(priSpan);
+
+          var titleP = document.createElement('p');
+          titleP.className = 'font-headline text-title-md text-light-on-surface';
+          titleP.textContent = g.title;
+
+          var botRow = document.createElement('div');
+          botRow.className = 'flex items-center justify-between gap-2';
+          var deptSpan = document.createElement('span');
+          deptSpan.className = 'font-body text-label-sm text-light-on-surface-variant truncate';
+          deptSpan.textContent = ((g.department && g.department.name) || g.category || 'Department') + (g.ward ? ' • ' + g.ward : '');
+          var slaSpan = document.createElement('span');
+          var urgent = g.sla && (g.sla.is_breached || g.sla.status === 'at_risk');
+          slaSpan.className = 'font-body text-label-sm tabular-nums shrink-0 ' + (urgent ? 'text-overdue' : 'text-light-on-surface-variant');
+          slaSpan.textContent = formatSlaText(g);
+          botRow.appendChild(deptSpan);
+          botRow.appendChild(slaSpan);
+
+          btn.appendChild(topRow);
+          btn.appendChild(titleP);
+          btn.appendChild(botRow);
+
+          var hasAfter = Array.isArray(g.evidence) && g.evidence.some(function (ev) { return ev.evidence_type === 'after'; });
+          if (!hasAfter && g.status !== 'closed') {
+            var warn = document.createElement('span');
+            warn.className = 'inline-flex items-center gap-1 self-start px-2 py-0.5 rounded-md bg-pending-container text-on-pending-container font-body text-label-sm';
+            warn.textContent = g.status === 'reopened' ? 'Returned by citizen' : 'Evidence incomplete';
+            btn.appendChild(warn);
+          }
+
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.queue-item').forEach(function (q) {
+              q.classList.remove('bg-info-container/40');
+            });
+            btn.classList.add('bg-info-container/40');
+            renderDetails(g);
+          });
+
+          queueListEl.appendChild(btn);
+          if (idx === 0 && !state.selected) renderDetails(g);
+        });
+      }
+
+      function loadDashboard() {
+        API.getMe().then(function (me) {
+          API.saveSession(API.getToken(), me);
+          API.hydrateProfileElements(me);
+        }).catch(function () {});
+
+        API.officerDashboard().then(function (data) {
+          var list = Array.isArray(data.grievances) ? data.grievances : [];
+          state.grievances = list;
+          var s = data.summary || {};
+
+          var openList = list.filter(function (g) { return ['resolved', 'closed', 'rejected'].indexOf(g.status) === -1; });
+          var overdueCount = s.sla_breached !== undefined ? s.sla_breached : openList.filter(function (g) { return g.sla && g.sla.is_breached; }).length;
+          var dueTodayCount = openList.filter(function (g) { return g.sla && !g.sla.is_breached && (g.sla.status === 'at_risk' || Number(g.sla.remaining_hours) <= 24); }).length;
+          var returnedCount = list.filter(function (g) { return g.status === 'reopened'; }).length;
+          var awaitingCount = list.filter(function (g) { return g.status === 'resolved'; }).length;
+
+          document.getElementById('kpi-overdue').textContent = String(overdueCount);
+          document.getElementById('kpi-due-today').textContent = String(dueTodayCount);
+          document.getElementById('kpi-returned').textContent = String(returnedCount);
+          document.getElementById('kpi-awaiting').textContent = String(awaitingCount);
+
+          document.querySelectorAll('[data-queue-badge]').forEach(function (el) {
+            el.textContent = String(openList.length);
+          });
+
+          if (state.selected) {
+            var refreshed = list.find(function (g) { return g.tracking_id === state.selected.tracking_id; });
+            state.selected = refreshed || list[0] || null;
+          } else {
+            state.selected = list[0] || null;
+          }
+
+          renderQueue();
+          if (state.selected) renderDetails(state.selected);
+        }).catch(function (err) {
+          if (queueListEl) queueListEl.innerHTML = '<div class="p-gutter-lg text-center text-body-sm text-overdue">' + err.message + '</div>';
+        });
+
+        API.listNotifications(true).then(function (notifs) {
+          var count = Array.isArray(notifs) ? notifs.length : 0;
+          document.querySelectorAll('[data-notif-badge]').forEach(function (el) { el.textContent = String(count); });
+          var mobBadge = document.getElementById('mobile-notif-badge');
+          if (mobBadge) {
+            mobBadge.textContent = String(count);
+            mobBadge.classList.toggle('hidden', count === 0);
+            mobBadge.classList.toggle('inline-flex', count > 0);
+          }
+        }).catch(function () {});
+      }
+
+      if (filterSelect) {
+        filterSelect.addEventListener('change', function () {
+          state.filter = filterSelect.value;
+          renderQueue();
+        });
+      }
+
+      document.querySelectorAll('[data-sla-shortcut]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (filterSelect) {
+            filterSelect.value = 'urgent';
+            state.filter = 'urgent';
+            renderQueue();
+          }
+          if (drawer) drawer.hidden = true;
+        });
+      });
+
+      document.querySelectorAll('.proof-step').forEach(function (step, idx) {
+        var input = step.querySelector('.proof-input');
+        var thumb = step.querySelector('.proof-thumb');
+        var ph = step.querySelector('.proof-placeholder');
+        var icon = step.querySelector('.proof-icon');
+        var sub = step.querySelector('.proof-sub');
+        var btnLbl = step.querySelector('.proof-btn-label');
+        if (!input) return;
+        input.addEventListener('change', function () {
+          var file = input.files && input.files[0];
+          if (!file) return;
+          state.attachedFiles[idx] = file;
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            if (thumb) { thumb.src = ev.target.result; thumb.hidden = false; }
+            if (ph) ph.hidden = true;
+            if (icon) { icon.textContent = 'check_circle'; icon.className = 'proof-icon material-symbols-outlined text-headline-md text-resolved shrink-0'; }
+            if (sub) sub.textContent = file.name;
+            if (btnLbl) btnLbl.textContent = 'Change';
+            updateSubmitButtonState();
+          };
+          reader.readAsDataURL(file);
+        });
+      });
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', async function () {
+          if (submitBtn.disabled || !state.selected) return;
+          var g = state.selected;
+          var noteEl = document.getElementById('ctl-resolution-note');
+          var note = noteEl ? noteEl.value.trim() : '';
+          submitBtn.disabled = true;
+          submitLabel.textContent = 'Submitting...';
+          try {
+            for (var i = 0; i < state.attachedFiles.length; i++) {
+              if (state.attachedFiles[i]) {
+                await API.uploadEvidence(g.tracking_id, state.attachedFiles[i], 'after');
+              }
+            }
+            if (g.status !== 'resolved') {
+              await API.updateGrievanceStatus(g.tracking_id, 'resolved', note || 'Resolution proof uploaded by officer.');
+            }
+            if (noteEl) noteEl.value = '';
+            API.showToast('Resolution submitted for #' + g.tracking_id, 'success');
+            loadDashboard();
+          } catch (err) {
+            API.showToast(err.message, 'error');
+            updateSubmitButtonState();
+          }
+        });
+      }
+
+      var notifDrawer = document.getElementById('ctl-notif-drawer');
+      var notifList = document.getElementById('ctl-notif-list');
+      function openNotifications() {
+        if (!notifDrawer || !notifList) return;
+        notifDrawer.hidden = false;
+        if (drawer) drawer.hidden = true;
+        notifList.innerHTML = '<p class="text-light-on-surface-variant">Loading notifications...</p>';
+        API.listNotifications(false).then(function (items) {
+          notifList.innerHTML = '';
+          if (!items || !items.length) {
+            notifList.innerHTML = '<p class="text-light-on-surface-variant">No notifications yet.</p>';
+            return;
+          }
+          items.forEach(function (n) {
+            var row = document.createElement('div');
+            row.className = 'p-2.5 rounded-lg border border-light-outline-variant/50 flex items-center justify-between gap-2 ' + (n.is_read ? '' : 'bg-info-container/40');
+            var left = document.createElement('div');
+            var t = document.createElement('div');
+            t.className = 'font-medium text-light-on-surface';
+            t.textContent = n.title;
+            var m = document.createElement('div');
+            m.className = 'text-light-on-surface-variant';
+            m.textContent = n.message;
+            left.appendChild(t);
+            left.appendChild(m);
+            row.appendChild(left);
+            if (!n.is_read) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.className = 'text-label-sm text-light-secondary hover:underline shrink-0';
+              b.textContent = 'Mark read';
+              b.onclick = function () {
+                API.markNotificationRead(n.id).then(function () { openNotifications(); loadDashboard(); });
+              };
+              row.appendChild(b);
+            }
+            notifList.appendChild(row);
+          });
+        }).catch(function (err) {
+          notifList.innerHTML = '<p class="text-overdue">' + err.message + '</p>';
+        });
+      }
+      document.querySelectorAll('[data-open-notifications]').forEach(function (btn) {
+        btn.addEventListener('click', openNotifications);
+      });
+      var mobBell = document.getElementById('mobile-notif-btn');
+      if (mobBell) mobBell.addEventListener('click', openNotifications);
+      var closeNotif = document.getElementById('ctl-close-notif');
+      if (closeNotif && notifDrawer) closeNotif.addEventListener('click', function () { notifDrawer.hidden = true; });
+      var markAll = document.getElementById('ctl-mark-all-read');
+      if (markAll) markAll.addEventListener('click', function () {
+        API.markAllNotificationsRead().then(function () { openNotifications(); loadDashboard(); });
+      });
+
+      loadDashboard();
     })();
   </script>
-
-
 
   <script data-ctl-logout-handler>
     (function () {
@@ -377,4 +1180,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="../i18n.js"></script>
+  <script src="../officer-client.js"></script>
+  <script src="../ai-assistant.js"></script>
 </body></html>

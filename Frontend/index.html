@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Close the Loop — Accountable Civic Grievance Redressal</title>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <script src="theme.js"></script>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#0D2B5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8E2FF',
+        'light-on-primary-container': '#001A41',
+        'light-secondary': '#0058BB',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E2FF',
+        'light-on-secondary-container': '#001A41',
+        'light-surface': '#F9F9FB',
+        'light-surface-dim': '#D9D9E0',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F8',
+        'light-surface-container': '#EDEDF4',
+        'light-surface-container-high': '#E7E7EE',
+        'light-surface-container-highest': '#E1E1E9',
+        'light-on-surface': '#181C1F',
+        'light-on-surface-variant': '#44474F',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6D0',
+        'light-inverse-surface': '#2D3135',
+        'light-inverse-on-surface': '#EFF0F7',
+        'light-background': '#F9F9FB',
+        'light-on-background': '#181C1F',
+        'dark-primary': '#D8E2FF',
+        'dark-on-primary': '#002E69',
+        'dark-primary-container': '#0D2B5B',
+        'dark-on-primary-container': '#D8E2FF',
+        'dark-secondary': '#ADC6FF',
+        'dark-on-secondary': '#002E69',
+        'dark-secondary-container': '#004493',
+        'dark-on-secondary-container': '#D8E2FF',
+        'dark-surface': '#101417',
+        'dark-surface-container-lowest': '#0B0F12',
+        'dark-surface-container-low': '#181C1F',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262A2E',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E7',
+        'dark-on-surface-variant': '#C4C6D0',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474F',
+        'dark-background': '#101417',
+        'dark-on-background': '#E0E3E7',
+        'resolved': '#00875A',
+        'on-resolved': '#FFFFFF',
+        'resolved-container': '#D4F5E5',
+        'on-resolved-container': '#003824',
+        'pending': '#E65100',
+        'on-pending': '#FFFFFF',
+        'pending-container': '#FFE8DB',
+        'on-pending-container': '#571A00',
+        'overdue': '#BA1A1A',
+        'on-overdue': '#FFFFFF',
+        'overdue-container': '#FFDAD6',
+        'on-overdue-container': '#410002',
+        'info': '#0058BB',
+        'on-info': '#FFFFFF',
+        'info-container': '#D8E2FF',
+        'on-info-container': '#001A41',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'xl': '12px',
+        '2xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'gutter-2xl': '32px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Radio Canada Big"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '700' }],
+        'headline-sm': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+    },
+  },
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      line-height: 1;
+      vertical-align: middle;
+      user-select: none;
+    }
+
+    /* Hero Gradient & Photo Edge Blend */
+    .ctl-hero-bg {
+      background: linear-gradient(135deg, #F5F9FF 0%, #EAF2FC 55%, #DFECFA 100%);
+    }
+    html.dark .ctl-hero-bg {
+      background: linear-gradient(135deg, #101417 0%, #151C24 55%, #18232E 100%);
+    }
+    .ctl-hero-fade {
+      background: linear-gradient(90deg, #EAF2FC 0%, rgba(234, 242, 252, 0.72) 28%, rgba(234, 242, 252, 0) 70%);
+    }
+    html.dark .ctl-hero-fade {
+      background: linear-gradient(90deg, #151C24 0%, rgba(21, 28, 36, 0.78) 28%, rgba(21, 28, 36, 0) 70%);
+    }
+
+    /* Interactive Before / After Comparison Slider */
+    .ctl-compare-wrap {
+      position: relative;
+      height: 230px;
+      border-radius: 12px;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+    }
+    @media (min-width: 768px) {
+      .ctl-compare-wrap { height: 270px; }
+    }
+    .ctl-compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ctl-compare-before {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+    }
+    .ctl-compare-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #FFFFFF;
+      box-shadow: 0 0 8px rgba(13, 43, 91, 0.45);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ctl-compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      color: #0D2B5B;
+      border: 2px solid #0058BB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+    .ctl-compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 5;
+    }
+
+    /* Native FAQ Accordion */
+    details.ctl-faq-item > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    details.ctl-faq-item > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.ctl-faq-item > summary .ctl-faq-chevron {
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    details.ctl-faq-item[open] > summary .ctl-faq-chevron {
+      transform: rotate(90deg);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      details.ctl-faq-item > summary .ctl-faq-chevron {
+        transition: none;
+      }
+    }
+
+    html.dark .ctl-stats-pill {
+      background-color: #181C1F;
+      border-color: #313538;
+    }
+    html.dark .ctl-kf-bar {
+      background: linear-gradient(180deg, #181C1F 0%, #1C2023 100%);
+      border-color: #313538;
+    }
+  </style>
+</head>
+<body class="font-body antialiased bg-light-background text-light-on-surface dark:bg-dark-background dark:text-dark-on-surface min-h-screen flex flex-col">
+
+  <!-- Top Navigation Bar (Responsive: Desktop + Mobile) -->
+  <header class="sticky top-0 z-40 bg-white/95 dark:bg-dark-surface-container-low/95 backdrop-blur border-b border-light-outline-variant/60 dark:border-dark-outline-variant/60 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo + Desktop Nav -->
+      <div class="flex items-center gap-5 min-w-0">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary rounded-lg">
+          <img src="assets/logo.png" alt="Close the Loop logo" class="h-9 sm:h-10 w-auto object-contain">
+          <div class="leading-tight hidden sm:block">
+            <span class="block font-display text-sm font-bold tracking-wide text-light-primary dark:text-dark-primary uppercase">Close the Loop</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-1 pl-4 border-l border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+          <a href="index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-primary-container/70 dark:bg-dark-primary-container text-light-primary dark:text-dark-primary font-body text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+            <span data-i18n="navHome">Home</span>
+          </a>
+          <a href="#how-it-works" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span data-i18n="navHowItWorks">How it works</span>
+          </a>
+          <a href="#about" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high font-body text-label-lg transition-colors">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+            <span data-i18n="navAbout">About</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right Controls: Language, Theme Toggle, Login, Register CTA + Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <!-- Language Dropdown -->
+        <label for="lang-select" class="sr-only">Language selector</label>
+        <div class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary" aria-hidden="true">language</span>
+          <select id="lang-select" aria-label="Select language" class="bg-transparent border-none p-0 pr-5 text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary focus:ring-0 cursor-pointer">
+            <option value="en">English</option>
+            <option value="hi">हिन्दी</option>
+            <option value="mr">मराठी</option>
+          </select>
+        </div>
+
+        <!-- Light / Dark Theme Toggle (synced across all pages via theme.js) -->
+        <button id="theme-toggle" type="button" onclick="if(window.CTLTheme) CTLTheme.toggle()" aria-label="Toggle dark or light theme" aria-pressed="false" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant/80 dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container transition-colors">
+          <span id="theme-toggle-icon" class="material-symbols-outlined text-[18px] text-amber-500 dark:text-blue-300" aria-hidden="true">dark_mode</span>
+          <span id="theme-toggle-label" class="hidden sm:inline text-label-md font-semibold">Dark</span>
+        </button>
+
+        <!-- Login Button (Tablet / Desktop) -->
+        <a href="login_registration_desktop_linked.html" data-ctl-auth-link class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-semibold text-label-md transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+          <span data-i18n="navLogin">Login</span>
+        </a>
+
+        <!-- Primary CTA Button (Desktop) -->
+        <a href="login_registration_desktop_linked.html#register" data-ctl-submit-link class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-secondary hover:bg-light-primary text-white font-semibold text-label-md shadow-sm transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span data-i18n="navRegister">Register Grievance</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="ctlMobileMenuBtn" type="button" aria-expanded="false" aria-controls="ctlMobileDrawer" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="ctlMobileDrawer" hidden class="lg:hidden border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-white dark:bg-dark-surface-container-low px-4 py-3 space-y-2">
+      <nav aria-label="Mobile navigation" class="flex flex-col gap-1">
+        <a href="index.html" class="flex items-center gap-2 px-3 py-2.5 rounded-lg bg-light-primary-container/60 dark:bg-dark-primary-container text-light-primary dark:text-dark-primary font-semibold text-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">home</span>
+          <span data-i18n="navHome">Home</span>
+        </a>
+        <a href="#how-it-works" class="ctl-drawer-link flex items-center gap-2 px-3 py-2.5 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low font-medium text-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+          <span data-i18n="navHowItWorks">How it works</span>
+        </a>
+        <a href="#about" class="ctl-drawer-link flex items-center gap-2 px-3 py-2.5 rounded-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low font-medium text-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">groups</span>
+          <span data-i18n="navAbout">About</span>
+        </a>
+      </nav>
+      <div class="pt-2 border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 grid grid-cols-2 gap-2">
+        <a href="login_registration_mobile_linked.html" data-ctl-auth-link class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary font-semibold text-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">login</span>
+          <span data-i18n="navLogin">Login</span>
+        </a>
+        <a href="login_registration_mobile_linked.html#register" data-ctl-submit-link class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-full bg-light-secondary text-white font-semibold text-sm">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit_square</span>
+          <span data-i18n="navRegister">Register Grievance</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section aria-labelledby="heroHeading" class="ctl-hero-bg relative overflow-hidden border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16 sm:pt-12 sm:pb-20 relative">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Hero Left Copy -->
+          <div class="lg:col-span-6 relative z-10 flex flex-col items-start gap-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-light-primary-container/90 dark:bg-dark-primary-container text-light-primary dark:text-dark-primary border border-light-secondary/20">
+              <span class="material-symbols-outlined text-[17px] text-light-secondary dark:text-dark-secondary" style="font-variation-settings:'FILL' 1;" aria-hidden="true">verified_user</span>
+              <span class="text-xs sm:text-label-md font-semibold" data-i18n="heroBadge">Citizen Grievance Accountability</span>
+            </div>
+
+            <h1 id="heroHeading" class="font-display text-3xl sm:text-5xl font-bold tracking-tight text-light-primary dark:text-dark-primary leading-tight" data-i18n="heroTitle">Close the Loop</h1>
+
+            <p class="text-lg sm:text-2xl font-display font-semibold text-light-primary dark:text-dark-on-surface leading-snug max-w-xl">
+              <span data-i18n="heroSubPrefix">A transparent grievance system for a more</span>
+              <span class="text-light-secondary dark:text-dark-secondary" data-i18n="heroSubAccent">accountable</span>
+              <span data-i18n="heroSubSuffix">government.</span>
+            </p>
+
+            <p class="text-sm sm:text-base text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="heroTagline">
+              Submit. Track. Verify. &mdash; Because your voice matters.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2 w-full sm:w-auto">
+              <a href="login_registration_desktop_linked.html#register" data-ctl-submit-link class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-secondary hover:bg-light-primary text-white font-semibold text-sm sm:text-label-lg shadow-sm transition-colors w-full sm:w-auto">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">edit_square</span>
+                <span data-i18n="heroCtaRegister">Register a Grievance</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#track-complaint" onclick="setTimeout(function(){var el=document.getElementById('quick-track-id');if(el)el.focus();},250)" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-primary dark:text-dark-primary hover:bg-light-surface-container-low font-semibold text-sm sm:text-label-lg shadow-sm transition-colors w-full sm:w-auto">
+                <span class="material-symbols-outlined text-[19px]" aria-hidden="true">search</span>
+                <span data-i18n="heroCtaTrack">Track Your Grievance</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Hero Right Photo + Floating Evidence Card -->
+          <div class="lg:col-span-6 relative">
+            <div class="relative rounded-2xl overflow-hidden border border-light-outline-variant/50 dark:border-dark-outline-variant/60 shadow-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNYKE8xAH8FnJL6h818nWv7aomtHsnhIKnAxnFgAAUIIMSjyw4oGRyPAK_HoJdlPpDJeE5PqVSRD7SAl4f2JlTbWk_-_pFQtlkwkgCfnowXA-mIwSdl5kuwaPRRdTxVQfF7yoRI1-KJ6qSj2iWTx6fP-ot1Qnc5U2kMpwC0QknW5M_PRPZPcU-huYsIFKPsM5WtV9JTwLMnnsQx2ihfc1PLxU4lIQVS2yhkHn9MFarL8mpaoqgKJwvlaHAKEG1P6X__w" alt="Parliament House of India with national flag" class="w-full h-56 sm:h-72 lg:h-80 object-cover object-center">
+              <div class="ctl-hero-fade absolute inset-0 pointer-events-none"></div>
+            </div>
+
+            <!-- Floating Evidence Card -->
+            <div class="mt-3 sm:mt-0 sm:absolute sm:right-4 sm:top-1/2 sm:-translate-y-1/2 sm:max-w-[265px] bg-white/95 dark:bg-dark-surface-container-high/95 backdrop-blur rounded-xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 p-4 shadow-lg flex items-start gap-3">
+              <div class="w-10 h-10 rounded-full bg-resolved text-white flex items-center justify-center shrink-0 shadow-sm">
+                <span class="material-symbols-outlined text-[22px]" style="font-variation-settings:'FILL' 1;" aria-hidden="true">verified_user</span>
+              </div>
+              <div>
+                <div class="font-headline text-sm font-bold text-light-primary dark:text-dark-primary" data-i18n="floatTitle">Evidence-Based Closure</div>
+                <p class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5" data-i18n="floatText">Every claim requires proof before verification.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lower Content Container -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 space-y-8">
+
+      <!-- 1. 4-Column Live Database Stats Bar -->
+      <section aria-label="Live platform statistics" class="-mt-8 sm:-mt-10 relative z-20">
+        <div class="ctl-stats-pill bg-white dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 shadow-md p-4 sm:px-6 sm:py-5 grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-0 lg:divide-x divide-light-outline-variant/50 dark:divide-dark-outline-variant/50">
+          <!-- Stat 1: Registered Citizens -->
+          <div class="flex items-center gap-3.5 lg:pr-5">
+            <div class="w-11 h-11 rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">groups</span>
+            </div>
+            <div>
+              <div id="stat-citizens" class="font-display text-xl sm:text-2xl font-bold text-light-primary dark:text-dark-primary tabular-nums">&mdash;</div>
+              <div class="text-xs sm:text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="statCitizens">Registered Citizens</div>
+            </div>
+          </div>
+
+          <!-- Stat 2: Grievances Submitted -->
+          <div class="flex items-center gap-3.5 lg:px-5">
+            <div class="w-11 h-11 rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">note_add</span>
+            </div>
+            <div>
+              <div id="stat-submitted" class="font-display text-xl sm:text-2xl font-bold text-light-primary dark:text-dark-primary tabular-nums">&mdash;</div>
+              <div class="text-xs sm:text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="statSubmitted">Grievances Submitted</div>
+            </div>
+          </div>
+
+          <!-- Stat 3: Verified Resolutions -->
+          <div class="flex items-center gap-3.5 lg:px-5">
+            <div class="w-11 h-11 rounded-xl bg-resolved-container text-resolved flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;" aria-hidden="true">verified_user</span>
+            </div>
+            <div>
+              <div id="stat-verified" class="font-display text-xl sm:text-2xl font-bold text-resolved tabular-nums">&mdash;</div>
+              <div class="text-xs sm:text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="statVerified">Verified Resolutions</div>
+            </div>
+          </div>
+
+          <!-- Stat 4: Under Process -->
+          <div class="flex items-center gap-3.5 lg:pl-5">
+            <div class="w-11 h-11 rounded-xl bg-pending-container text-pending flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">schedule</span>
+            </div>
+            <div>
+              <div id="stat-pending" class="font-display text-xl sm:text-2xl font-bold text-pending tabular-nums">&mdash;</div>
+              <div class="text-xs sm:text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="statPending">Under Process</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 7 Grievance Category Quick Cards -->
+      <section aria-label="Grievance categories">
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-4">
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Water" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">water_drop</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catWater">Water</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Road" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">add_road</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catRoad">Road</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Garbage" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">delete</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catGarbage">Garbage</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Streetlight" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">lightbulb</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catStreetlight">Streetlight</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Drainage" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">waves</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catDrainage">Drainage</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Electricity" class="group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">bolt</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catElectricity">Electricity</span>
+          </a>
+
+          <a href="login_registration_desktop_linked.html#register" data-ctl-cat-link="Other" class="col-span-2 sm:col-span-2 lg:col-span-1 group bg-white dark:bg-dark-surface-container-low rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-4 flex flex-col items-center justify-center gap-2.5 shadow-sm hover:border-light-secondary hover:-translate-y-0.5 transition-all">
+            <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center group-hover:bg-light-secondary group-hover:text-white transition-colors" aria-hidden="true">
+              <span class="material-symbols-outlined text-[22px]">more_horiz</span>
+            </span>
+            <span class="font-headline text-label-lg text-light-primary dark:text-dark-primary" data-i18n="catOther">Other</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. Inline Track Your Complaint Bar -->
+      <section aria-labelledby="trackTitleHeading">
+        <div class="bg-white dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 p-4 sm:p-6 shadow-sm">
+          <form id="track-complaint" class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5">
+              <span class="w-11 h-11 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[22px]">search</span>
+              </span>
+              <div>
+                <h2 id="trackTitleHeading" class="font-headline text-headline-sm sm:text-headline-md text-light-primary dark:text-dark-primary" data-i18n="trackTitle">Track Your Complaint</h2>
+                <p class="text-xs sm:text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="trackSub">Enter your tracking ID to check the latest status.</p>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 lg:min-w-[440px]">
+              <label for="quick-track-id" class="sr-only">Tracking ID</label>
+              <input type="text" id="quick-track-id" name="ticket_id" maxlength="40" required placeholder="Enter Tracking ID..." class="flex-1 rounded-full border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container px-4 py-2.5 text-sm font-mono text-light-on-surface dark:text-dark-on-surface focus:border-light-secondary focus:ring-light-secondary">
+              <button type="submit" id="trackSubmitBtn" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-secondary hover:bg-light-primary text-white font-semibold text-sm transition-colors shrink-0">
+                <span data-i18n="trackBtn">Check Status</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Live API Result Panel -->
+          <div id="trackResultBox" hidden aria-live="polite" class="mt-4 pt-4 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60"></div>
+        </div>
+      </section>
+
+      <!-- 4. How Close the Loop Works + Key Features Strip (from Screenshot) -->
+      <section id="how-it-works" aria-labelledby="howHeading" class="space-y-6">
+        <div class="flex items-center gap-4">
+          <span class="hidden sm:block flex-1 h-px bg-light-outline-variant/70 dark:bg-dark-outline-variant/70" aria-hidden="true"></span>
+          <h2 id="howHeading" class="font-headline text-headline-lg text-light-primary dark:text-dark-primary text-center" data-i18n="howTitle">How it works</h2>
+          <span class="flex-1 h-px bg-light-outline-variant/70 dark:bg-dark-outline-variant/70" aria-hidden="true"></span>
+        </div>
+
+        <!-- 5-Step Responsive Workflow -->
+        <div class="bg-white/80 dark:bg-dark-surface-container-low/80 rounded-2xl border border-light-outline-variant/50 dark:border-dark-outline-variant/50 p-5 sm:p-6 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-9 gap-4 items-center text-center">
+            <!-- Step 1 -->
+            <div class="lg:col-span-1 flex flex-col items-center gap-2">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">post_add</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" data-i18n="step1Title">1. Filed</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="step1Desc">Submit your complaint.</p>
+            </div>
+            <div class="hidden lg:flex justify-center text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="lg:col-span-1 flex flex-col items-center gap-2">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">groups</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" data-i18n="step2Title">2. Assigned</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="step2Desc">It will be sent to the right department.</p>
+            </div>
+            <div class="hidden lg:flex justify-center text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="lg:col-span-1 flex flex-col items-center gap-2">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">settings</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" data-i18n="step3Title">3. Action</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="step3Desc">Officials take action on your issue.</p>
+            </div>
+            <div class="hidden lg:flex justify-center text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="lg:col-span-1 flex flex-col items-center gap-2">
+              <span class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]">photo_library</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" data-i18n="step4Title">4. Proof</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="step4Desc">Evidence is added for transparency.</p>
+            </div>
+            <div class="hidden lg:flex justify-center text-light-secondary dark:text-dark-secondary" aria-hidden="true">
+              <span class="material-symbols-outlined">arrow_forward</span>
+            </div>
+
+            <!-- Step 5 -->
+            <div class="sm:col-span-2 lg:col-span-1 flex flex-col items-center gap-2">
+              <span class="w-12 h-12 rounded-full bg-resolved-container text-resolved flex items-center justify-center" aria-hidden="true">
+                <span class="material-symbols-outlined text-[24px]" style="font-variation-settings:'FILL' 1;">check_circle</span>
+              </span>
+              <h3 class="font-headline text-title-md text-light-primary dark:text-dark-primary" data-i18n="step5Title">5. You confirm</h3>
+              <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="step5Desc">Mark it as fixed only if resolved.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Strip (5 Core Features) -->
+        <div aria-label="Portal features" class="ctl-kf-bar bg-gradient-to-b from-white to-[#F2F7FD] rounded-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 p-4 sm:px-6 sm:py-5 shadow-sm">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-0 items-center">
+            <!-- Feature 1: Multi-Language Support -->
+            <div class="flex items-center gap-3 lg:pr-4">
+              <span class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">language</span>
+              </span>
+              <div class="leading-tight">
+                <div class="text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary" data-i18n="kfLangTitle">Multi-Language Support</div>
+                <div class="text-[11px] text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="kfLangSub">(English, हिन्दी, मराठी)</div>
+              </div>
+            </div>
+
+            <!-- Feature 2: Transparent Process -->
+            <div class="flex items-center gap-3 lg:px-4 lg:border-l border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+              <span class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">verified_user</span>
+              </span>
+              <div class="text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary leading-tight" data-i18n="kfTransparent">Transparent Process</div>
+            </div>
+
+            <!-- Feature 3: Evidence-Based Resolution -->
+            <div class="flex items-center gap-3 lg:px-4 lg:border-l border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+              <span class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">plagiarism</span>
+              </span>
+              <div class="text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary leading-tight" data-i18n="kfEvidence">Evidence-Based Resolution</div>
+            </div>
+
+            <!-- Feature 4: Real-Time Tracking -->
+            <div class="flex items-center gap-3 lg:px-4 lg:border-l border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+              <span class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">schedule</span>
+              </span>
+              <div class="text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary leading-tight" data-i18n="kfTracking">Real-Time Tracking</div>
+            </div>
+
+            <!-- Feature 5: Easy Access for All -->
+            <div class="flex items-center gap-3 lg:pl-4 lg:border-l border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+              <span class="w-9 h-9 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[20px]">groups</span>
+              </span>
+              <div class="text-xs sm:text-label-md font-semibold text-light-primary dark:text-dark-primary leading-tight" data-i18n="kfAccess">Easy Access for All</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Interactive Sample Resolution Card (Before / After Slider) -->
+      <section aria-label="Sample evidence-based resolution preview">
+        <article class="bg-white dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col items-start gap-1.5">
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-light-secondary text-white font-semibold text-label-sm" data-i18n="sampleBadge">Sample</span>
+            <h2 class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-i18n="sampleTitle">Road Repair Request &ndash; Ward 12</h2>
+            <p class="inline-flex items-center gap-1.5 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">calendar_today</span>
+              <span data-i18n="sampleDate">Promise Date: 15 Jan 2026</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <!-- Interactive Draggable Comparison Slider -->
+            <div class="lg:col-span-7">
+              <div class="ctl-compare-wrap border border-light-outline-variant/70 dark:border-dark-outline-variant/70" id="ctlCompareWrap">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBCkapaOYQ-9tLzCkmGczbd6PTGRWejrrNGJBbCtnzI1EMTYC0AdMbCXozZy5XajBRTuuvd9ElWy3j3qyVUTpPqOuOkR53Op5byMjovAOePKYKQRWjkx0XOPyi-Jzeaki6b7gkbEng2OQqbtPxc9A7arJUxu6VnfnijZgFlJbOoZXqWCQjTXJ0w83qBj8thwzutgkVi2s4oQFdW5IidQyKamsKVgVYOHx6JlOTz2PwrxorUA_OcDtMygz6ISA" alt="Sample freshly paved road after repair" class="ctl-compare-img">
+                <div class="ctl-compare-before" id="ctlCompareBefore">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0hgGGo3dp6VAsaEz-DRQI3qXKEPLvKXf-pe3r2UtUb9Douiq6io3p2F4a8AExit4Upo7Hg9W0hkkAcVAj6rByyCxKVjpADEVNVSK5kHxKa71x2OzwyZ6QmxjQBHouqLQ33pFaNLeyDE8WOdZK2M-WCeTiHQbZ5FZZ9rtJGNnkEM_d9VzPjcr4rWSxwfmMxDLaxzG34W6gu4adP8wzK34EcyHL1Hz-4Ruq2QFZ89N3cV495vCn7ZAZRo205ns" alt="Sample pothole road before repair" class="ctl-compare-img">
+                </div>
+                <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-slate-900/85 text-white text-xs font-semibold pointer-events-none z-[2]" data-i18n="beforeLabel">Before</span>
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-slate-900/85 text-white text-xs font-semibold pointer-events-none z-[2]" data-i18n="afterLabel">After</span>
+
+                <div class="ctl-compare-handle z-[3]" id="ctlCompareHandle" aria-hidden="true">
+                  <span class="ctl-compare-knob">
+                    <span class="material-symbols-outlined text-[20px]">compare_arrows</span>
+                  </span>
+                </div>
+
+                <label for="ctlCompareRange" class="sr-only">Drag slider to compare before and after repair photos</label>
+                <input type="range" id="ctlCompareRange" class="ctl-compare-range" min="0" max="100" value="50" aria-label="Before and after comparison slider">
+              </div>
+            </div>
+
+            <!-- Interactive Confirmation Preview -->
+            <div class="lg:col-span-5 flex flex-col gap-3">
+              <h3 class="font-headline text-headline-sm text-light-primary dark:text-dark-primary" data-i18n="confirmPrompt">Is this fixed?</h3>
+
+              <div class="grid grid-cols-2 gap-3">
+                <button id="ctlSampleFixedBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-resolved hover:opacity-90 text-white font-semibold text-label-lg transition-opacity">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;" aria-hidden="true">check_circle</span>
+                  <span data-i18n="btnFixed">Fixed</span>
+                </button>
+                <button id="ctlSampleNotFixedBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg bg-white dark:bg-dark-surface-container border border-pending text-pending hover:bg-pending-container font-semibold text-label-lg transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;" aria-hidden="true">cancel</span>
+                  <span data-i18n="btnNotFixed">Not fixed</span>
+                </button>
+              </div>
+
+              <p class="flex items-start gap-2 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <span data-i18n="confirmNote">If you click &ldquo;Not fixed&rdquo;, the complaint will go back for further action.</span>
+              </p>
+
+              <div id="ctlSampleFixedMsg" hidden role="status" aria-live="polite" class="p-3 rounded-lg text-xs font-medium bg-resolved-container text-on-resolved-container" data-i18n="sampleFixedFeedback">
+                Thank you! In an active complaint, this marks the grievance Verified &amp; Closed and records a permanent hash-chain audit entry.
+              </div>
+              <div id="ctlSampleNotFixedMsg" hidden role="status" aria-live="polite" class="p-3 rounded-lg text-xs font-medium bg-pending-container text-on-pending-container" data-i18n="sampleNotFixedFeedback">
+                Marked Not Fixed. In an active complaint, the case immediately reopens and notifies the assigned department with your feedback photo.
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 6. Need Help? FAQ Accordion & Contact Strip -->
+      <section id="about" aria-labelledby="helpHeading">
+        <div class="bg-white dark:bg-dark-surface-container-low rounded-2xl border border-light-outline-variant/70 dark:border-dark-outline-variant/70 p-5 sm:p-6 shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+            <!-- Left Support Heading -->
+            <div class="lg:col-span-3 flex items-start gap-3">
+              <span class="w-12 h-12 rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-secondary dark:text-dark-secondary flex items-center justify-center shrink-0" aria-hidden="true">
+                <span class="material-symbols-outlined text-[26px]">support_agent</span>
+              </span>
+              <div>
+                <h2 id="helpHeading" class="font-headline text-headline-md text-light-primary dark:text-dark-primary" data-i18n="helpTitle">Need Help?</h2>
+                <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1" data-i18n="helpSub">Find answers to common questions or get in touch with us.</p>
+              </div>
+            </div>
+
+            <!-- Center FAQ Accordion -->
+            <div class="lg:col-span-6 space-y-2">
+              <details class="ctl-faq-item rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 px-4 py-3">
+                <summary class="font-body text-sm font-semibold text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined ctl-faq-chevron text-[18px] text-light-secondary" aria-hidden="true">chevron_right</span>
+                  <span data-i18n="faq1">1. How can I register a grievance?</span>
+                </summary>
+                <p class="mt-2.5 pl-7 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed" data-i18n="faq1A">
+                  Click Register Grievance to create your citizen account, verify via OTP, and submit your issue with location details and supporting files.
+                </p>
+              </details>
+
+              <details class="ctl-faq-item rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 px-4 py-3">
+                <summary class="font-body text-sm font-semibold text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined ctl-faq-chevron text-[18px] text-light-secondary" aria-hidden="true">chevron_right</span>
+                  <span data-i18n="faq2">2. How do I track my complaint?</span>
+                </summary>
+                <p class="mt-2.5 pl-7 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed" data-i18n="faq2A">
+                  Enter your Tracking ID in the Track Your Complaint bar above to view its live status without sharing personal information, or log in to see your full timeline.
+                </p>
+              </details>
+
+              <details class="ctl-faq-item rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 px-4 py-3">
+                <summary class="font-body text-sm font-semibold text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined ctl-faq-chevron text-[18px] text-light-secondary" aria-hidden="true">chevron_right</span>
+                  <span data-i18n="faq3">3. What does &ldquo;Verified Resolution&rdquo; mean?</span>
+                </summary>
+                <p class="mt-2.5 pl-7 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed" data-i18n="faq3A">
+                  An officer&rsquo;s claim alone never closes a complaint. A resolution is marked Resolution Claimed until supporting evidence is verified and confirmed (or reviewed independently when disputed).
+                </p>
+              </details>
+
+              <details class="ctl-faq-item rounded-xl border border-light-outline-variant/60 dark:border-dark-outline-variant/60 bg-light-surface-container-low/60 dark:bg-dark-surface-container/60 px-4 py-3">
+                <summary class="font-body text-sm font-semibold text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined ctl-faq-chevron text-[18px] text-light-secondary" aria-hidden="true">chevron_right</span>
+                  <span data-i18n="faq4">4. Can I upload evidence?</span>
+                </summary>
+                <p class="mt-2.5 pl-7 text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant leading-relaxed" data-i18n="faq4A">
+                  Yes. Citizens can attach images, PDF, or Word documents (PNG, JPG, JPEG, PDF, DOC, DOCX up to 16 MB) when submitting a grievance, and officers must attach supporting evidence with every resolution claim.
+                </p>
+              </details>
+            </div>
+
+            <!-- Right Contact Box -->
+            <div class="lg:col-span-3 lg:pl-6 lg:border-l border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+              <div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-4">
+                <div class="inline-flex items-center gap-2 font-headline text-sm font-bold text-light-primary dark:text-dark-primary">
+                  <span class="material-symbols-outlined text-[18px] text-light-secondary" aria-hidden="true">mail</span>
+                  <span data-i18n="contactTitle">Contact Us</span>
+                </div>
+                <div class="mt-1.5 font-mono text-xs text-light-secondary dark:text-dark-secondary break-all">support@closetheloop.in</div>
+                <div class="mt-0.5 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="comingSoon">(Coming Soon)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="mt-3 flex items-center gap-2 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant px-1">
+          <span class="material-symbols-outlined text-[16px] text-light-secondary shrink-0" aria-hidden="true">info</span>
+          <span data-i18n="honestyNote">Student prototype &mdash; not an official government portal. Live counts and Tracking ID lookup read directly from the application database; the Ward 12 card above is a sample preview.</span>
+        </p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-white dark:bg-dark-surface-container-low border-t border-light-outline-variant/70 dark:border-dark-outline-variant/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex flex-col sm:flex-row items-center gap-3">
+        <img src="assets/logo.png" alt="Close the Loop logo" class="h-8 w-auto object-contain">
+        <span class="text-sm font-semibold text-light-primary dark:text-dark-primary" data-i18n="footerTagline">Accountability through Evidence.</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <a href="#about" class="hover:text-light-secondary transition-colors" data-i18n="footerAbout">About</a>
+        <span>&middot;</span>
+        <a href="#about" class="hover:text-light-secondary transition-colors" data-i18n="footerPrivacy">Privacy</a>
+        <span>&middot;</span>
+        <span data-i18n="footerDisclaimer">Student project, not a government website.</span>
+        <span>&middot;</span>
+        <span data-i18n="footerCopyright">&copy; 2026 Close the Loop. All rights reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="i18n.js"></script>
+  <script src="ai-assistant.js"></script>
+  <script>
+    (function () {
+      // 1. Responsive Links (Desktop >=1024px vs Mobile <1024px, Citizen Session vs Register)
+      function syncResponsiveLinks() {
+        var isMobile = window.innerWidth < 1024;
+        var user = window.CTL_API && CTL_API.getUser ? CTL_API.getUser() : null;
+        var token = window.CTL_API && CTL_API.getToken ? CTL_API.getToken() : null;
+        var isCitizen = !!(user && token && user.role === 'citizen');
+
+        var authUrl = isMobile ? 'login_registration_mobile_linked.html' : 'login_registration_desktop_linked.html';
+        var submitUrl = isCitizen
+          ? (isMobile ? 'citizen/new_service_request_form.html' : 'citizen/new_service_request_form_desktop.html')
+          : authUrl + '#register';
+
+        document.querySelectorAll('[data-ctl-auth-link]').forEach(function (a) {
+          a.setAttribute('href', isCitizen ? (isMobile ? 'citizen/citizen_home_dashboard.html' : 'citizen/citizen_home_dashboard_desktop.html') : authUrl);
+        });
+        document.querySelectorAll('[data-ctl-submit-link]').forEach(function (a) {
+          a.setAttribute('href', submitUrl);
+        });
+        document.querySelectorAll('[data-ctl-cat-link]').forEach(function (a) {
+          var cat = a.getAttribute('data-ctl-cat-link') || '';
+          var base = submitUrl.split('#')[0];
+          var hash = submitUrl.indexOf('#') > -1 ? '#' + submitUrl.split('#')[1] : '';
+          a.setAttribute('href', base + '?category=' + encodeURIComponent(cat) + hash);
+        });
+      }
+      syncResponsiveLinks();
+      window.addEventListener('resize', syncResponsiveLinks);
+
+      // 2. Mobile Hamburger Drawer
+      var menuBtn = document.getElementById('ctlMobileMenuBtn');
+      var drawer = document.getElementById('ctlMobileDrawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', function () {
+          var open = !drawer.hidden;
+          drawer.hidden = open;
+          menuBtn.setAttribute('aria-expanded', open ? 'false' : 'true');
+        });
+        drawer.querySelectorAll('.ctl-drawer-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            drawer.hidden = true;
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // 3. Live Database Stats Bar
+      function loadStats() {
+        if (!window.CTL_API || !CTL_API.getPublicStats) return;
+        CTL_API.getPublicStats().then(function (data) {
+          if (!data) return;
+          var elC = document.getElementById('stat-citizens');
+          var elS = document.getElementById('stat-submitted');
+          var elV = document.getElementById('stat-verified');
+          var elP = document.getElementById('stat-pending');
+          if (elC && typeof data.citizens === 'number') elC.textContent = String(data.citizens);
+          if (elS && typeof data.submitted === 'number') elS.textContent = String(data.submitted);
+          if (elV && typeof data.verified_resolved === 'number') elV.textContent = String(data.verified_resolved);
+          if (elP && typeof data.under_process === 'number') elP.textContent = String(data.under_process);
+        }).catch(function () {
+          // Leave clean dash if backend is unreachable
+        });
+      }
+      loadStats();
+
+      // 4. Inline Track Your Complaint Lookup (real API)
+      var trackForm = document.getElementById('track-complaint');
+      var trackInput = document.getElementById('quick-track-id');
+      var trackResultBox = document.getElementById('trackResultBox');
+      function esc(str) {
+        return String(str == null ? '' : str).replace(/[&<>"']/g, function (c) {
+          return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+      }
+      if (trackForm && trackInput && trackResultBox) {
+        trackForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var id = (trackInput.value || '').trim();
+          if (!id) return;
+          trackResultBox.hidden = false;
+          trackResultBox.innerHTML = '<div class="text-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Looking up <span class="font-mono font-semibold">' + esc(id) + '</span>...</div>';
+
+          CTL_API.trackGrievance(id).then(function (g) {
+            var officer = (g.assigned_officer && g.assigned_officer.full_name) ? g.assigned_officer.full_name : 'Pending Assignment';
+            var dept = (g.department && g.department.name) ? g.department.name : (g.category || 'General');
+            var status = String(g.status || 'submitted').replace(/_/g, ' ');
+            trackResultBox.innerHTML =
+              '<div class="rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+                '<div class="space-y-1">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-primary">' + esc(g.tracking_id) + '</span>' +
+                    '<span class="text-xs font-semibold uppercase px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container">' + esc(status) + '</span>' +
+                  '</div>' +
+                  '<div class="font-headline text-sm font-bold text-light-primary dark:text-dark-primary">' + esc(g.title || 'Civic Grievance') + '</div>' +
+                  '<div class="text-xs text-light-on-surface-variant dark:text-dark-on-surface-variant">Department: ' + esc(dept) + ' &bull; Officer: ' + esc(officer) + (g.ward ? ' &bull; ' + esc(g.ward) : '') + '</div>' +
+                '</div>' +
+                '<a href="' + (window.innerWidth < 1024 ? 'login_registration_mobile_linked.html' : 'login_registration_desktop_linked.html') + '" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-secondary text-white text-xs font-semibold shrink-0 self-start sm:self-center">Login for Full Details <span class="material-symbols-outlined text-[16px]">arrow_forward</span></a>' +
+              '</div>';
+          }).catch(function (err) {
+            trackResultBox.innerHTML =
+              '<div class="rounded-xl bg-overdue-container text-on-overdue-container p-3 text-xs font-medium">' +
+                esc((err && err.message) ? err.message : 'No grievance found matching that Tracking ID.') +
+              '</div>';
+          });
+        });
+      }
+
+      // 5. Interactive Sample Before / After Comparison Slider
+      var compareRange = document.getElementById('ctlCompareRange');
+      var compareBefore = document.getElementById('ctlCompareBefore');
+      var compareHandle = document.getElementById('ctlCompareHandle');
+      if (compareRange && compareBefore && compareHandle) {
+        function updateCompare(val) {
+          var pct = Math.max(0, Math.min(100, Number(val) || 50));
+          compareBefore.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+          compareHandle.style.left = pct + '%';
+        }
+        compareRange.addEventListener('input', function () { updateCompare(compareRange.value); });
+        updateCompare(50);
+      }
+
+      // 6. Interactive Sample Fixed / Not Fixed Buttons
+      var fixedBtn = document.getElementById('ctlSampleFixedBtn');
+      var notFixedBtn = document.getElementById('ctlSampleNotFixedBtn');
+      var fixedMsg = document.getElementById('ctlSampleFixedMsg');
+      var notFixedMsg = document.getElementById('ctlSampleNotFixedMsg');
+      if (fixedBtn && notFixedBtn && fixedMsg && notFixedMsg) {
+        fixedBtn.addEventListener('click', function () {
+          fixedMsg.hidden = false;
+          notFixedMsg.hidden = true;
+        });
+        notFixedBtn.addEventListener('click', function () {
+          notFixedMsg.hidden = false;
+          fixedMsg.hidden = true;
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

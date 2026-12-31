@@ -10,7 +10,7 @@ from backend.audit.audit_log import append_audit_block
 from backend.evidence.verification import save_evidence_file
 from backend.grievance.registration import register_grievance
 from backend.grievance.workflow import record_citizen_confirmation, transition_status
-from backend.security.privacy import get_current_user, require_role
+from backend.security.privacy import get_current_user, mask_email, mask_mobile, require_role
 from backend.sla.sla_engine import evaluate_sla
 from database.database import get_db
 from database.models import Grievance, User
@@ -34,7 +34,16 @@ class StatusUpdateRequest(BaseModel):
     note: str = Field(default="")
 
 
-def serialize_grievance(g: Grievance, include_history: bool = True) -> dict:
+class AssignOfficerRequest(BaseModel):
+    officer_id: int
+    note: str = Field(default="")
+
+
+def serialize_grievance(
+    g: Grievance,
+    include_history: bool = True,
+    mask_pii: bool = False,
+) -> dict:
     officer = g.assigned_officer
     department = g.department
     data = {
@@ -52,6 +61,11 @@ def serialize_grievance(g: Grievance, include_history: bool = True) -> dict:
         "citizen_id": g.citizen_id,
         "citizen_confirmed": g.citizen_confirmed,
         "citizen_feedback": g.citizen_feedback,
+        "ai_summary": g.ai_summary or "",
+        "ai_suggested_category": g.ai_suggested_category,
+        "ai_suggested_priority": g.ai_suggested_priority,
+        "ai_confidence": g.ai_confidence,
+        "duplicate_of_tracking_id": g.duplicate_of_tracking_id,
         "department": (
             {"id": department.id, "code": department.code, "name": department.name}
             if department
@@ -61,8 +75,8 @@ def serialize_grievance(g: Grievance, include_history: bool = True) -> dict:
             {
                 "id": officer.id,
                 "full_name": officer.full_name,
-                "email": officer.email,
-                "mobile": officer.mobile,
+                "email": mask_email(officer.email) if mask_pii else officer.email,
+                "mobile": mask_mobile(officer.mobile) if mask_pii else officer.mobile,
                 "employee_id": officer.employee_id,
                 "ward": officer.ward,
             }
@@ -148,7 +162,7 @@ def track_grievance_public(tracking_id: str, db: Session = Depends(get_db)) -> d
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"No grievance found with tracking ID '{clean}'",
         )
-    return serialize_grievance(g)
+    return serialize_grievance(g, mask_pii=True)
 
 
 @router.get("")
@@ -182,6 +196,50 @@ def get_grievance(
     g = _get_grievance_or_404(db, grievance_ref)
     if current_user.role == "citizen" and g.citizen_id != current_user.id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+    return serialize_grievance(g)
+
+
+@router.patch("/{grievance_ref}/assign")
+def assign_grievance_officer(
+    grievance_ref: str,
+    payload: AssignOfficerRequest,
+    current_user: User = Depends(require_role("admin")),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Manually assign or reassign a grievance to an active officer."""
+    g = _get_grievance_or_404(db, grievance_ref)
+    officer = (
+        db.query(User)
+        .filter(User.id == payload.officer_id, User.role == "officer", User.is_active.is_(True))
+        .first()
+    )
+    if not officer:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Active officer not found",
+        )
+
+    old_officer_id = g.assigned_officer_id
+    g.assigned_officer_id = officer.id
+    if officer.department_id:
+        g.department_id = officer.department_id
+    if g.status == "submitted":
+        g.status = "assigned"
+
+    append_audit_block(
+        db=db,
+        action="grievance_reassigned",
+        grievance_id=g.id,
+        actor_user_id=current_user.id,
+        payload={
+            "tracking_id": g.tracking_id,
+            "from_officer_id": old_officer_id,
+            "to_officer_id": officer.id,
+            "note": payload.note,
+        },
+    )
+    db.commit()
+    db.refresh(g)
     return serialize_grievance(g)
 
 

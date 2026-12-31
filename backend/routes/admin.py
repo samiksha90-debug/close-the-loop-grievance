@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from backend.audit.audit_log import (
     append_audit_block,
+    export_chain_proof,
     serialize_audit_block,
     verify_chain,
 )
@@ -224,3 +225,26 @@ def verify_audit_ledger(
     db: Session = Depends(get_db),
 ) -> dict:
     return verify_chain(db)
+
+
+@router.get("/audit-logs/export")
+def export_audit_proof(
+    current_user: User = Depends(require_role("admin")),
+    db: Session = Depends(get_db),
+) -> dict:
+    return export_chain_proof(db)
+
+
+@router.get("/audit-logs/grievance/{grievance_id}")
+def get_grievance_audit_trail(
+    grievance_id: int,
+    current_user: User = Depends(require_role("admin")),
+    db: Session = Depends(get_db),
+) -> list[dict]:
+    blocks = (
+        db.query(AuditLog)
+        .filter(AuditLog.grievance_id == grievance_id)
+        .order_by(AuditLog.block_index.asc())
+        .all()
+    )
+    return [serialize_audit_block(b) for b in blocks]

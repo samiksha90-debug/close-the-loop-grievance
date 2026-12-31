@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grievance Management (Desktop) — Close the Loop Officer Portal</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -228,10 +229,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center gap-gutter-md">
           <a href="officer_profile_desktop%20(1).html" aria-label="Officer Profile" class="flex items-center gap-2.5 hover:opacity-80 transition-opacity">
-            <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">FO</div>
+            <div data-ctl-user-initials class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-headline text-label-md flex items-center justify-center">FO</div>
             <div class="flex flex-col">
-              <span class="font-body text-label-md text-light-on-surface">Field Officer</span>
-              <span class="font-body text-label-sm text-light-on-surface-variant">Ward Nodal Desk</span>
+              <span data-ctl-user-name class="font-body text-label-md text-light-on-surface">Field Officer</span>
+              <span data-ctl-user-dept class="font-body text-label-sm text-light-on-surface-variant">Ward Nodal Desk</span>
             </div>
           </a>
         </div>
@@ -431,15 +432,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div><dt class="text-light-on-surface-variant text-label-sm">Ledger Hash</dt><dd class="font-mono text-mono-sm text-light-primary">a3f5...7k2</dd></div>
             </dl>
 
-            <div class="flex flex-col gap-1.5">
-              <label for="inspector-status" class="font-body text-label-md text-light-on-surface">Resolution Status</label>
-              <select id="inspector-status" class="w-full px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-body-sm focus:outline-none focus:ring-2 focus:ring-light-secondary">
-                <option value="Pending" selected>Pending</option>
-                <option value="Under Review">Under Review</option>
-                <option value="Resolved">Resolved</option>
-              </select>
-            </div>
-
             <div id="inspector-resolved-photo-box" class="flex flex-col gap-2 p-gutter-md rounded-md bg-resolved-container/25 border border-resolved/40">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-body text-label-sm text-resolved flex items-center gap-1">
@@ -524,7 +516,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
-      var statusSelect = document.getElementById('inspector-status');
       var photoBox = document.getElementById('inspector-resolved-photo-box');
       var resolveBtn = document.getElementById('inspector-resolve-btn');
       var photoInput = document.getElementById('inspector-photo-input');
@@ -533,16 +524,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       var actionNotice = document.getElementById('inspector-action-notice');
       var inspectorBadge = document.querySelector('aside[aria-label="Selected grievance inspector"] span.rounded-full');
 
-      if (statusSelect && photoBox) {
-        statusSelect.addEventListener('change', function () {
-          if (statusSelect.value === 'Resolved') {
-            photoBox.hidden = false;
-          }
-        });
-      }
-      if (resolveBtn && statusSelect && photoBox) {
+      if (resolveBtn && photoBox) {
         resolveBtn.addEventListener('click', function () {
-          statusSelect.value = 'Resolved';
           photoBox.hidden = false;
           var hasPhoto = photoInput && photoInput.files && photoInput.files.length > 0;
           if (!hasPhoto) {
@@ -583,4 +566,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="../i18n.js"></script>
+  <script src="../officer-client.js"></script>
 </body></html>

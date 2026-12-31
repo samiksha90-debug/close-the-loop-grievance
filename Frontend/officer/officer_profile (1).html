@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Officer Profile — Close the Loop Officer Portal</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -187,7 +188,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Officer Profile</h1>
 
-      <div class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">
+      <div data-ctl-user-initials class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">
         FO
       </div>
     </header>
@@ -224,39 +225,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Identity Card -->
       <section aria-label="Officer identity" class="bg-light-surface-container-lowest rounded-xl border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-        <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary font-headline text-headline-md flex items-center justify-center border-2 border-light-primary-container shrink-0">
+        <div data-ctl-user-initials class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary font-headline text-headline-md flex items-center justify-center border-2 border-light-primary-container shrink-0">
           FO
         </div>
         <div class="flex-1 min-w-0 flex flex-col gap-0.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Officer R. Mehta</h2>
+            <h2 data-ctl-user-name class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Field Officer</h2>
             <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">
               <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
               <span data-design-text-token="label-sm">Verified</span>
             </span>
           </div>
-          <p class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">r.mehta@civic.gov.in</p>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Public Works Dept. • Ward 14</p>
+          <p data-ctl-user-email class="font-mono text-mono-sm text-light-primary" data-design-text-token="mono-sm">—</p>
+          <p data-ctl-user-meta class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">—</p>
         </div>
       </section>
 
       <!-- 4-Metric Operational Grid -->
       <section aria-label="Officer performance summary" class="grid grid-cols-2 gap-gutter-sm">
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5 shadow-sm">
-          <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">48</span>
+          <span id="ctl-prof-metric-assigned" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0</span>
           <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Assigned</span>
         </div>
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5 shadow-sm">
-          <span class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">92%</span>
+          <span id="ctl-prof-metric-sla" class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">0%</span>
           <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">SLA Score</span>
         </div>
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5 shadow-sm">
-          <span class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">14</span>
-          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Resolved Today</span>
+          <span id="ctl-prof-metric-pending" class="font-headline text-headline-md text-light-secondary tabular-nums" data-design-text-token="headline-md">0</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Open Cases</span>
         </div>
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5 shadow-sm">
-          <span class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">312</span>
-          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Citizen Verified Resolved</span>
+          <span id="ctl-prof-metric-resolved" class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">0</span>
+          <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Resolved</span>
         </div>
       </section>
 
@@ -266,15 +267,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <div class="flex items-center justify-between py-2 border-b border-light-outline-variant/40">
           <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Employee ID</span>
-          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">#EMP-40291</span>
+          <span data-ctl-user-empid class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">—</span>
+        </div>
+        <div class="flex items-center justify-between py-2 border-b border-light-outline-variant/40">
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Department</span>
+          <span data-ctl-user-dept class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">—</span>
         </div>
         <div class="flex items-center justify-between py-2 border-b border-light-outline-variant/40">
           <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Jurisdiction</span>
-          <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Ward 14 • Central Zone</span>
+          <span data-ctl-user-ward class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">—</span>
         </div>
         <div class="flex items-center justify-between py-2">
           <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Official Mobile</span>
-          <span class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">+91 98112 44019</span>
+          <span data-ctl-user-mobile class="font-mono text-mono-sm text-light-on-surface tabular-nums" data-design-text-token="mono-sm">—</span>
         </div>
       </section>
 
@@ -323,4 +328,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="../i18n.js"></script>
+  <script src="../officer-client.js"></script>
 </body></html>

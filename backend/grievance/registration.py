@@ -8,11 +8,14 @@ from sqlalchemy.orm import Session
 
 from backend.audit.audit_log import append_audit_block
 from backend.routing.location_resolver import normalize_ward
+from backend.routing.osm_service import geocode_address, reverse_geocode
 from backend.routing.routing_engine import (
     assign_officer,
     resolve_department,
     resolve_sla_due_at,
 )
+from backend.services.embedding_service import embed_and_check_duplicates
+from backend.services.gemini_service import analyze_grievance, is_gemini_configured
 from database.models import Grievance, GrievanceStatusHistory, Notification, User
 
 
@@ -42,7 +45,36 @@ def register_grievance(
 ) -> Grievance:
     """Create a grievance, auto-route to department/officer, and record history & audit."""
     norm_category = (category or "other").strip().lower()
+    norm_priority = (priority or "medium").strip().lower()
     norm_ward = normalize_ward(ward, location_text)
+
+    # Enrich missing coordinates/ward using OpenStreetMap Nominatim (graceful fallback)
+    if (latitude is None or longitude is None) and location_text.strip():
+        geo = geocode_address(location_text)
+        if geo:
+            latitude = geo["latitude"]
+            longitude = geo["longitude"]
+            if not norm_ward and geo.get("ward_hint"):
+                norm_ward = geo["ward_hint"]
+    elif latitude is not None and longitude is not None and not location_text.strip():
+        rev = reverse_geocode(latitude, longitude)
+        if rev:
+            location_text = rev["display_name"][:250]
+            if not norm_ward and rev.get("ward_hint"):
+                norm_ward = rev["ward_hint"]
+
+    # Optional real Gemini AI triage (skipped cleanly when GEMINI_API_KEY is unset)
+    ai_meta: dict = {}
+    if is_gemini_configured():
+        try:
+            ai_meta = analyze_grievance(title=title, description=description, location_text=location_text)
+            if norm_category == "other" and ai_meta.get("suggested_category"):
+                norm_category = ai_meta["suggested_category"]
+            if norm_priority == "medium" and ai_meta.get("suggested_priority"):
+                norm_priority = ai_meta["suggested_priority"]
+        except Exception:
+            ai_meta = {}
+
     department = resolve_department(db, norm_category)
     officer = assign_officer(db, department.id if department else None, norm_ward)
     sla_due_at = resolve_sla_due_at(db, norm_category)
@@ -59,14 +91,28 @@ def register_grievance(
         latitude=latitude,
         longitude=longitude,
         status=initial_status,
-        priority=(priority or "medium").strip().lower(),
+        priority=norm_priority,
         citizen_id=citizen.id,
         department_id=department.id if department else None,
         assigned_officer_id=officer.id if officer else None,
         sla_due_at=sla_due_at,
+        ai_summary=ai_meta.get("summary", ""),
+        ai_suggested_category=ai_meta.get("suggested_category"),
+        ai_suggested_priority=ai_meta.get("suggested_priority"),
+        ai_confidence=ai_meta.get("confidence"),
     )
     db.add(grievance)
     db.flush()
+
+    # Optional semantic duplicate detection & embedding persistence
+    if is_gemini_configured():
+        try:
+            emb_res = embed_and_check_duplicates(db, grievance)
+            dupes = emb_res.get("duplicates") or []
+            if dupes:
+                grievance.duplicate_of_tracking_id = dupes[0]["tracking_id"]
+        except Exception:
+            pass
 
     db.add(
         GrievanceStatusHistory(

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Citizen Profile — Close the Loop</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -197,32 +198,32 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Identity Card -->
       <section aria-label="Citizen identity" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-lg shadow-sm flex items-center gap-gutter-md">
-        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMUlE6KZ8sprfpRsg7eKtjXOtZCkSzN5-fmfmXKqn_HwBAFF0yiG49BQCfTyXvbG-5CHqwlkE3E2Ca3deFy2Tj23PkaSZ-FCAmkkrMq9NDtsbyDtVPs5Nqj_WsY03uXkHtJ61R_AlY0XH-7OfoQvR7fVaL0HvHtdUs5kkBnaHek29jKlxlf4qyD5FhitMzMSnVOHhFruIpIqln4k0I6quIHspk66HqrXXtFvjLaDlRnrDfBHE44PlZCw" alt="Aarav Sharma" class="w-16 h-16 rounded-full object-cover border-2 border-light-primary-container shrink-0">
+        <div data-ctl-user-initials class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary font-headline text-headline-md flex items-center justify-center border-2 border-light-primary-container shrink-0">C</div>
         <div class="flex-1 min-w-0 flex flex-col gap-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Aarav Sharma</h2>
+            <h2 data-ctl-user-name class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Citizen</h2>
             <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm">
               <span class="material-symbols-outlined text-label-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
-              <span data-design-text-token="label-sm">Verified</span>
+              <span data-ctl-user-role data-design-text-token="label-sm">Verified</span>
             </span>
           </div>
-          <p class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">aarav.sharma@mygov.in</p>
-          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ward 14, New Delhi • Citizen ID #CTZ-8492</p>
+          <p data-ctl-user-email class="font-mono text-mono-sm text-light-primary truncate" data-design-text-token="mono-sm">—</p>
+          <p data-ctl-user-meta class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">—</p>
         </div>
       </section>
 
       <!-- Grievance Activity Summary -->
       <section aria-label="Grievance activity summary" class="grid grid-cols-3 gap-gutter-sm">
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5">
-          <span class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">12</span>
+          <span id="ctl-prof-metric-total" class="font-headline text-headline-md text-light-primary tabular-nums" data-design-text-token="headline-md">0</span>
           <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Filed</span>
         </div>
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5">
-          <span class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">10</span>
+          <span id="ctl-prof-metric-resolved" class="font-headline text-headline-md text-resolved tabular-nums" data-design-text-token="headline-md">0</span>
           <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Resolved</span>
         </div>
         <div class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant/60 p-gutter-md text-center flex flex-col gap-0.5">
-          <span class="font-headline text-headline-md text-pending tabular-nums" data-design-text-token="headline-md">2</span>
+          <span id="ctl-prof-metric-open" class="font-headline text-headline-md text-pending tabular-nums" data-design-text-token="headline-md">0</span>
           <span class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">In Progress</span>
         </div>
       </section>
@@ -236,10 +237,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">mail</span>
             <div class="flex flex-col min-w-0">
               <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Login &amp; OTP Email</span>
-              <span class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">aarav.sharma@mygov.in</span>
+              <span data-ctl-user-email class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">—</span>
             </div>
           </div>
           <span class="font-body text-label-sm text-resolved shrink-0" data-design-text-token="label-sm">Primary</span>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 py-2 border-b border-light-outline-variant/40">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-headline-sm text-light-secondary" aria-hidden="true">call</span>
+            <div class="flex flex-col min-w-0">
+              <span class="font-body text-label-md text-light-on-surface" data-design-text-token="label-md">Mobile Number</span>
+              <span data-ctl-user-mobile class="font-mono text-mono-sm text-light-on-surface-variant truncate" data-design-text-token="mono-sm">—</span>
+            </div>
+          </div>
+          <span data-ctl-user-ward class="font-body text-label-sm text-light-primary shrink-0">—</span>
         </div>
 
         <label class="flex items-center justify-between gap-3 py-1 cursor-pointer">
@@ -340,4 +352,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="../i18n.js"></script>
+  <script src="../citizen-client.js"></script>
+  <script src="../ai-assistant.js"></script>
 </body></html>

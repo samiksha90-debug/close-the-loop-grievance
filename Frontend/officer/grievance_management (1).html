@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Grievance Management — Close the Loop Officer Portal</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="../theme.js"></script>
+  <script src="../api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[884px] flex flex-col bg-light-surface max-w-md mx-auto relative" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -187,9 +188,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary tracking-tight">Grievance Management</h1>
 
-      <div class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">
-        AO
-      </div>
+      <a href="officer_profile%20(1).html" aria-label="Officer Profile" data-ctl-user-initials class="w-8 h-8 rounded-full bg-light-secondary text-light-on-secondary font-headline text-label-md flex items-center justify-center border border-light-primary-container/60">
+        FO
+      </a>
     </header>
 
     <!-- Slide-Over Officer Navigation Drawer -->
@@ -209,6 +210,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <li><a href="officer_dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">dashboard</span><span>Officer Dashboard</span></a></li>
           <li><a href="grievance_management%20(1).html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">assignment</span><span>Grievance Management</span></a></li>
           <li><a href="ai_data_verification%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">smart_toy</span><span>AI Verification</span></a></li>
+          <li><a href="officer_profile%20(1).html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/90 hover:bg-light-secondary/30 font-body text-label-lg"><span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span><span>Officer Profile</span></a></li>
         </ul>
 
         <a href="../login_registration_mobile_linked.html" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-primary/80 hover:bg-light-secondary/30 font-body text-label-lg border-t border-light-on-primary/20 pt-3">
@@ -248,16 +250,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Pending</span>
           </header>
           <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Need better medical facilities and diagnostic stock at Ward 12 clinic.</p>
-          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-2 gap-2">
+          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-1 gap-2">
             <select aria-label="Assign department for CLT20261234" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
               <option selected>Health Dept</option>
               <option>Public Works</option>
               <option>Education</option>
-            </select>
-            <select aria-label="Update status for CLT20261234" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
-              <option selected>Pending</option>
-              <option>Under Review</option>
-              <option>Resolved</option>
             </select>
           </footer>
         </article>
@@ -272,16 +269,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="px-2.5 py-0.5 rounded-full bg-resolved-container text-on-resolved-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Resolved</span>
           </header>
           <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">Road construction delay and pothole resurfacing near Sector 4 junction.</p>
-          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-2 gap-2">
+          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-1 gap-2">
             <select aria-label="Assign department for CLT20261233" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
               <option selected>Public Works</option>
               <option>Health Dept</option>
               <option>Education</option>
-            </select>
-            <select aria-label="Update status for CLT20261233" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
-              <option>Pending</option>
-              <option>Under Review</option>
-              <option selected>Resolved</option>
             </select>
           </footer>
         </article>
@@ -296,16 +288,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="px-2.5 py-0.5 rounded-full bg-overdue-container text-on-overdue-container font-body text-label-sm shrink-0" data-design-text-token="label-sm">Overdue</span>
           </header>
           <p class="font-body text-body-md text-light-on-surface text-pretty" data-design-text-token="body-md">School infrastructure roof repair and drinking water filtration issue.</p>
-          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-2 gap-2">
+          <footer class="pt-2 border-t border-light-outline-variant/40 grid grid-cols-1 gap-2">
             <select aria-label="Assign department for CLT20261232" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
               <option>Public Works</option>
               <option>Health Dept</option>
               <option selected>Education</option>
-            </select>
-            <select aria-label="Update status for CLT20261232" class="px-2.5 py-1.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-sm">
-              <option selected>Overdue</option>
-              <option>Under Review</option>
-              <option>Resolved</option>
             </select>
           </footer>
         </article>
@@ -363,4 +350,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     })();
   </script>
   <script src="../i18n.js"></script>
+  <script src="../officer-client.js"></script>
 </body></html>

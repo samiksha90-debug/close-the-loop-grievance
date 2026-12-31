@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 from datetime import datetime, timezone
 from typing import Any
 
 from sqlalchemy.orm import Session
 
+from config.config import settings
 from database.models import AuditLog
 
 GENESIS_HASH = "0" * 64
@@ -164,4 +166,25 @@ def serialize_audit_block(block: AuditLog) -> dict[str, Any]:
         "prev_hash": block.prev_hash,
         "curr_hash": block.curr_hash,
         "created_at": created_at.isoformat() if created_at else None,
+    }
+
+
+def compute_chain_anchor_hmac(latest_hash: str, total_blocks: int) -> str:
+    """Compute an HMAC-SHA256 anchor signature over the chain tip and block count."""
+    msg = f"{total_blocks}|{latest_hash}".encode("utf-8")
+    key = settings.AUDIT_HMAC_SECRET.encode("utf-8")
+    return hmac.new(key, msg, hashlib.sha256).hexdigest()
+
+
+def export_chain_proof(db: Session) -> dict[str, Any]:
+    """Export an integrity proof snapshot for external auditing or archival."""
+    check = verify_chain(db)
+    last = db.query(AuditLog).order_by(AuditLog.block_index.desc()).first()
+    tip_hash = last.curr_hash if last else GENESIS_HASH
+    return {
+        "exported_at": datetime.now(timezone.utc).isoformat(),
+        "integrity": check,
+        "tip_block_index": last.block_index if last else 0,
+        "tip_hash": tip_hash,
+        "hmac_anchor": compute_chain_anchor_hmac(tip_hash, check["total_blocks"]),
     }

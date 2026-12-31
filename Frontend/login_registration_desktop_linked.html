@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html><html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login &amp; Registration (Desktop) — Close the Loop</title>
@@ -175,6 +175,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     [hidden] { display: none !important; }
   </style>
   <script src="theme.js"></script>
+  <script src="api.js"></script>
 </head>
 <body class="bg-light-surface text-light-on-surface font-body antialiased">
   <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12 bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -182,7 +183,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <!-- Left Civic Brand & Trust Panel -->
     <aside class="lg:col-span-5 bg-light-primary text-light-on-primary p-gutter-xl flex flex-col justify-between gap-gutter-xl relative overflow-hidden">
       <div class="flex flex-col gap-gutter-lg relative z-10">
-        <a href="close_the_loop_civic_portal.html" class="inline-flex items-center gap-1.5 self-start text-body-sm font-body text-light-primary-container hover:text-light-on-primary transition-colors">
+        <a href="index.html" class="inline-flex items-center gap-1.5 self-start text-body-sm font-body text-light-primary-container hover:text-light-on-primary transition-colors">
           <span class="material-symbols-outlined text-body-md" aria-hidden="true">arrow_back</span>
           <span>Back to Civic Portal</span>
         </a>
@@ -686,4 +687,5 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
 
   <script src="i18n.js"></script>
+  <script src="auth-client.js"></script>
 </body></html>

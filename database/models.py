@@ -98,6 +98,11 @@ class Grievance(Base):
     sla_due_at = Column(DateTime, nullable=True)
     citizen_confirmed = Column(Boolean, nullable=True)
     citizen_feedback = Column(Text, default="")
+    ai_summary = Column(Text, default="")
+    ai_suggested_category = Column(String(40), nullable=True)
+    ai_suggested_priority = Column(String(16), nullable=True)
+    ai_confidence = Column(Float, nullable=True)
+    duplicate_of_tracking_id = Column(String(32), nullable=True)
     created_at = Column(DateTime, default=utcnow)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
     resolved_at = Column(DateTime, nullable=True)
@@ -176,6 +181,17 @@ class SLASetting(Base):
     escalation_hours = Column(Integer, default=60, nullable=False)
     auto_escalate = Column(Boolean, default=True, nullable=False)
     updated_at = Column(DateTime, default=utcnow, onupdate=utcnow)
+
+
+class GrievanceEmbedding(Base):
+    __tablename__ = "grievance_embeddings"
+
+    id = Column(Integer, primary_key=True, index=True)
+    grievance_id = Column(Integer, ForeignKey("grievances.id"), unique=True, nullable=False, index=True)
+    model_name = Column(String(80), nullable=False, default="gemini-embedding-001")
+    source_text = Column(Text, default="")
+    embedding_json = Column(Text, nullable=False)
+    created_at = Column(DateTime, default=utcnow)
 
 
 class Notification(Base):
